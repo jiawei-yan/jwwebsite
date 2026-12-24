@@ -1,651 +1,380 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Jiawei Yan works on ultra-high-power hard X-ray attosecond pulses, spatiotemporal shaping of X-ray pulses, fully coherent high-repetition-rate FELs, and AI for Science."
-    />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Jiawei Yan | Attosecond XFEL and Beyond</title>
-    <meta property="og:title" content="Jiawei Yan | Attosecond XFEL and Beyond" />
-    <meta property="og:description" content="Jiawei Yan works on ultra-high-power hard X-ray attosecond pulses, spatiotemporal shaping of X-ray pulses, fully coherent high-repetition-rate FELs, and AI for Science." />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="./styles.css" />
+    <meta name="description" content="Jiawei Yan is a physicist at DESY in Hamburg. His research focuses on attosecond hard X-rays, X-ray pulse shaping and seeded free-electron lasers.">
+    <meta name="theme-color" content="#faf9f5">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Jiawei Yan | Attosecond XFEL and Beyond">
+    <meta property="og:description" content="Research and selected publications on attosecond X-rays and free-electron lasers at DESY in Hamburg.">
+    <meta property="og:image" content="https://www.attoxfel.com/images/attosecond-generation.webp">
+    <meta property="og:url" content="https://www.attoxfel.com/">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="./images/mark.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,40,400;0,40,500;1,40,400&amp;display=swap">
+    <link rel="stylesheet" href="./styles.css">
+    <noscript>
+      <style>
+        .language, [data-email-trigger], .frontispiece, .enlarge::after, .topic h3 button::before, .topic h3 button::after { display: none; }
+        .intro { display: block; }
+        .lead { max-width: 66ch; }
+        .topic h3 button, .enlarge { cursor: auto; }
+        .plate + .plate { margin-top: 24px; }
+        nav { flex-wrap: wrap; }
+      </style>
+    </noscript>
     <script defer src="./main.js"></script>
   </head>
-  <body>
-    <a class="skip-link" href="#content" data-i18n="skip">Skip to content</a>
-
-    <header class="site-header" data-header>
-      <div class="container header-inner">
-        <a class="brand" href="#home">
-          <span class="brand-mark">JY</span>
-          <span class="brand-copy">
-            <strong data-i18n="person.name">Jiawei Yan</strong>
-            <span data-i18n="brand.tagline">Attosecond XFEL and Beyond</span>
-          </span>
+  <body id="home">
+    <a class="skip" href="#content" data-zh="跳到正文">Skip to content</a>
+    <header class="masthead">
+      <div class="wrap bar">
+        <a class="wordmark" href="#home" aria-label="AttoXFEL">
+          <img src="./images/mark.svg" alt="" width="45" height="38">
+          <span><i>Atto</i>XFEL</span>
         </a>
-
-        <div class="header-actions">
-          <div class="lang-switch" role="group" aria-label="Language switcher" data-i18n-aria-label="lang.switcher">
-            <button type="button" class="lang-button" data-lang-button="en" aria-pressed="true">
-              EN
-            </button>
-            <button type="button" class="lang-button" data-lang-button="zh" aria-pressed="false">
-              中文
-            </button>
-          </div>
-
-          <button
-            class="nav-toggle"
-            type="button"
-            aria-expanded="false"
-            aria-controls="site-nav"
-            data-nav-toggle
-          >
-            <span></span>
-            <span></span>
-            <span></span>
-            <span class="visually-hidden" data-i18n="nav.toggle">Toggle navigation</span>
-          </button>
-        </div>
-
-        <nav class="site-nav" id="site-nav" data-nav>
-          <a href="#about" data-i18n="nav.about">About</a>
-          <a href="#research" data-i18n="nav.research">Research</a>
-          <a href="#awards" data-i18n="nav.awards">Recognition</a>
-          <a href="#papers" data-i18n="nav.papers">Papers</a>
-          <a href="#visuals" data-i18n="nav.visuals">Visuals</a>
-          <a href="#contact" data-i18n="nav.contact">Contact</a>
+        <nav id="navigation" aria-label="Main" data-label-zh="主导航">
+          <a href="#research" data-zh="研究">Research</a>
+          <a href="#papers" data-zh="论文">Publications</a>
+          <a href="#about" data-zh="简介">About</a>
+          <a href="#awards" data-zh="荣誉">Honors</a>
+          <a href="#contact" data-zh="联系">Contact</a>
         </nav>
+        <div class="language" role="group" aria-label="Language" data-label-zh="语言">
+          <button type="button" lang="en" data-lang-button="en" aria-pressed="true">EN</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" lang="zh-CN" data-lang-button="zh" aria-pressed="false">中文</button>
+        </div>
+        <button class="menu" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Navigation menu" data-label-zh="导航菜单">
+          <span></span><span></span>
+        </button>
       </div>
     </header>
 
     <main id="content">
-      <section class="hero" id="home">
-        <div class="hero-backdrop" aria-hidden="true"></div>
-        <div class="container hero-grid">
-          <div class="hero-copy">
-            <div class="hero-heading-group" data-reveal>
-              <p class="eyebrow" data-i18n="hero.eyebrow">Attosecond XFEL and Beyond</p>
-              <div class="hero-heading">
-                <figure class="hero-portrait">
-                  <img
-                    src="./images/jiawei-yan.png"
-                    alt="Portrait of Jiawei Yan"
-                  />
-                </figure>
-                <div class="hero-heading-copy">
-                  <h1 data-i18n="person.name">Jiawei Yan</h1>
-                </div>
-              </div>
-            </div>
-            <p class="hero-summary" data-reveal data-i18n="hero.summary">
-              My current main focus is the generation and application of ultra-high-power hard X-ray attosecond pulses. More broadly, I work on advanced X-ray free-electron laser science, especially when source physics can be pushed toward stronger temporal compression, higher peak power, richer pulse structure, and more useful experimental capability.
-            </p>
-            <p class="hero-summary hero-summary-secondary" data-reveal data-i18n="hero.summary2">
-              My research spans attosecond XFELs, spatiotemporal shaping of X-ray pulses, fully coherent high-repetition-rate FELs, and AI for Science. At the center is a broader question: how can we move toward full control over X-ray pulses?
-            </p>
-
-          </div>
-
-          <aside class="hero-visual panel" data-reveal>
-            <div class="visual-header">
-              <span class="panel-kicker" data-i18n="hero.visualKicker">Research Map</span>
-              <span class="visual-tag" data-i18n="hero.visualTag">four themes</span>
-            </div>
-
-            <svg
-              class="hero-diagram"
-              viewBox="0 0 720 500"
-              aria-labelledby="diagram-title diagram-desc"
-              role="img"
-            >
-              <title id="diagram-title" data-i18n="hero.diagramTitle">Research directions in XFEL science</title>
-              <desc id="diagram-desc" data-i18n="hero.diagramDesc">
-                A central pulse core connected to four themes: attosecond XFEL, X-ray pulse shaping, self-modulation seeded FELs, and AI for Science.
-              </desc>
-
-              <defs>
-                <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#d6a46b" stop-opacity="1" />
-                  <stop offset="60%" stop-color="#b87746" stop-opacity="0.65" />
-                  <stop offset="100%" stop-color="#b87746" stop-opacity="0" />
-                </radialGradient>
-                <linearGradient id="beamStroke" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#6fa6b8" />
-                  <stop offset="100%" stop-color="#d6a46b" />
-                </linearGradient>
-                <filter id="outerGlow">
-                  <feGaussianBlur stdDeviation="10" result="blur" />
-                  <feMerge>
-                    <feMergeNode in="blur" />
-                    <feMergeNode in="SourceGraphic" />
-                  </feMerge>
-                </filter>
-              </defs>
-
-              <rect x="28" y="28" width="664" height="444" rx="32" class="diagram-frame" />
-              <circle cx="360" cy="250" r="142" class="diagram-ring ring-one" />
-              <circle cx="360" cy="250" r="92" class="diagram-ring ring-two" />
-              <circle cx="360" cy="250" r="58" class="diagram-core-glow" />
-              <circle cx="360" cy="250" r="20" class="diagram-core" filter="url(#outerGlow)" />
-
-              <path d="M360 250 L190 140" class="diagram-link" />
-              <path d="M360 250 L532 150" class="diagram-link" />
-              <path d="M360 250 L512 360" class="diagram-link" />
-              <path d="M360 250 L196 352" class="diagram-link" />
-
-              <g class="diagram-node node-a">
-                <circle cx="190" cy="140" r="52" />
-                <text x="190" y="132" text-anchor="middle" data-i18n="hero.node1a">Attosecond</text>
-                <text x="190" y="154" text-anchor="middle" data-i18n="hero.node1b">XFEL</text>
-              </g>
-
-              <g class="diagram-node node-b">
-                <circle cx="532" cy="150" r="58" />
-                <text x="532" y="142" text-anchor="middle" data-i18n="hero.node2a">X-ray pulse</text>
-                <text x="532" y="164" text-anchor="middle" data-i18n="hero.node2b">shaping</text>
-              </g>
-
-              <g class="diagram-node node-c">
-                <circle cx="512" cy="360" r="66" />
-                <text x="512" y="350" text-anchor="middle" data-i18n="hero.node3a">Self-modulation</text>
-                <text x="512" y="372" text-anchor="middle" data-i18n="hero.node3b">seeded FELs</text>
-              </g>
-
-              <g class="diagram-node node-d">
-                <circle cx="196" cy="352" r="58" />
-                <text x="196" y="344" text-anchor="middle" data-i18n="hero.node4a">AI for</text>
-                <text x="196" y="366" text-anchor="middle" data-i18n="hero.node4b">Science</text>
-              </g>
-
-              <path
-                d="M246 250 C290 214, 328 206, 360 250 C394 294, 432 286, 480 250"
-                class="diagram-wave"
-              />
-              <path
-                d="M256 272 C300 236, 334 230, 360 272 C392 314, 424 310, 468 274"
-                class="diagram-wave wave-secondary"
-              />
-
-              <text x="360" y="78" text-anchor="middle" class="diagram-caption" data-i18n="hero.caption">
-                toward full control of X-ray pulses
-              </text>
-            </svg>
-
-          </aside>
-        </div>
-      </section>
-
-      <section class="section section-soft" id="about">
-        <div class="container">
-          <div class="section-heading" data-reveal>
-            <p class="eyebrow" data-i18n="about.eyebrow">About</p>
-            <h2 data-i18n="about.title">Advanced XFEL research centered on hard X-ray attosecond science</h2>
-            <p class="section-intro" data-i18n="about.intro">
-              Current work in the MXL group at DESY centers on extending ultra-high-power hard X-ray attosecond pulse generation toward new source concepts, diagnostics, and applications.
-            </p>
-          </div>
-
-          <div class="about-grid">
-            <article class="panel prose" data-reveal>
-              <p data-i18n="about.p1">
-                I am based in Hamburg and work as a Scientist in the DESY MXL group on advanced XFEL science across theory, numerical design, and experimental implementation. My current research program focuses on advancing hard X-ray attosecond pulse generation toward higher peak power, stronger controllability, and broader experimental impact, especially where pulse properties can be deliberately matched to demanding ultrafast measurements.
-              </p>
-              <p data-i18n="about.p2">
-                Around this main line, I work on several connected problems: shaping X-ray pulses in both time and space, developing routes toward fully coherent high-repetition-rate FEL operation, and using AI and optimization methods to make accelerator and light-source physics more efficient and more programmable.
-              </p>
-              <p data-i18n="about.p3">
-                I do not see these as separate topics. They are parts of one broader objective: full control over X-ray pulses, from pulse duration and wavefront structure to coherence, stability, diagnostics, and machine intelligence.
-              </p>
-            </article>
-
-            <article class="panel profile-panel" data-reveal>
-              <div class="profile-role-chip">
-                <div class="monogram monogram-small" aria-hidden="true">JY</div>
-                <p class="profile-role" data-i18n="about.position">Scientist, MXL Group at DESY</p>
-              </div>
-              <h3 data-i18n="about.focusTitle">Current emphasis</h3>
-              <ul class="focus-list">
-                <li data-i18n="about.focus1">Attosecond XFEL</li>
-                <li data-i18n="about.focus2">X-ray pulse shaping</li>
-                <li data-i18n="about.focus3">Fully coherent FEL</li>
-                <li data-i18n="about.focus4">AI for Science</li>
-              </ul>
-
-              <h3 data-i18n="about.serviceTitle">Editorial Appointments</h3>
-              <div class="service-stacked-list">
-                <article class="service-stacked-item">
-                  <p class="service-role" data-i18n="about.service1Role">Editorial Board</p>
-                  <div class="service-journals">
-                    <p class="service-journal" data-i18n="about.service1Journal">Scientific Reports</p>
-                  </div>
-                </article>
-                <article class="service-stacked-item">
-                  <p class="service-role" data-i18n="about.service2Role">Early Career Editorial Board</p>
-                  <div class="service-journals">
-                    <p class="service-journal" data-i18n="about.service2Journal">Advanced Photonics</p>
-                    <p class="service-journal" data-i18n="about.service3Journal">PhotoniX Life</p>
-                  </div>
-                </article>
-              </div>
-
-              <div class="contact-strip">
-                <a
-                  href="https://scholar.google.com/citations?user=3v1JM90AAAAJ&hl=en"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Google Scholar
-                </a>
-                <a
-                  href="https://www.researchgate.net/profile/Jiawei-Yan-11"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  ResearchGate
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/jiawei-yan-67090a227/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  LinkedIn
-                </a>
-                <a
-                  href="https://www.jwyan.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  jwyan.com
-                </a>
-              </div>
-            </article>
+      <section class="intro wrap" aria-labelledby="name">
+        <div class="intro-copy">
+          <h1 id="name"><span lang="en">Jiawei Yan</span> <span lang="zh-CN">颜佳伟</span></h1>
+          <p class="position" data-zh="DESY 科学家，德国汉堡">Scientist at DESY, Hamburg, Germany</p>
+          <p class="lead" data-zh="我研究硬 X 射线阿秒脉冲的产生与调控。在欧洲 XFEL，我和同事们通过整形电子束，获得了峰值功率达太瓦量级、脉宽仅几百阿秒的 X 射线脉冲。">I study how to generate and shape attosecond pulses of hard X‑rays. At the European XFEL, my colleagues and I produce these pulses at terawatt peak powers.</p>
+          <div class="intro-links">
+            <button type="button" class="mail" data-email-trigger>
+              <svg width="19" height="16" viewBox="0 0 22 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <rect x="1.5" y="2" width="19" height="14" rx="1.2"/><path d="m2 3 9 7 9-7"/>
+              </svg>
+              <span data-zh="电子邮件">Email</span>
+            </button>
+            <a class="external" href="https://scholar.google.com/citations?user=3v1JM90AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+            <a class="external" href="https://www.linkedin.com/in/jiawei-yan-67090a227/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           </div>
         </div>
+        <figure class="frontispiece">
+          <canvas width="1600" height="1000" role="img" aria-label="Illustration of two twisting X-ray pulses, not to scale" data-label-zh="两个扭转的 X 射线脉冲示意图，非实测数据"></canvas>
+          <figcaption>
+            <a href="#pulse-pair"><span data-zh="阿秒 X 射线脉冲对">Attosecond X-ray pulse pair</span></a>
+          </figcaption>
+        </figure>
       </section>
 
-      <section class="section" id="research">
-        <div class="container">
-          <div class="section-heading" data-reveal>
-            <p class="eyebrow" data-i18n="research.eyebrow">Research</p>
-            <h2 data-i18n="research.title">Four research themes</h2>
-            <p class="section-intro" data-i18n="research.intro">
-              Attosecond XFELs, X-ray pulse shaping, coherent high-repetition-rate FELs, and AI for Science.
-            </p>
-          </div>
-
-          <div class="research-grid">
-            <article class="research-card" data-reveal>
-              <span class="topic-index">01</span>
-              <h3 data-i18n="research.card1.title">Attosecond XFEL</h3>
-              <p data-i18n="research.card1.p1">
-                Hard X-ray attosecond pulses are a uniquely powerful route to resolving electronic motion and nonequilibrium dynamics on their natural timescales. The challenge is not merely to reach the attosecond regime, but to do so with sufficiently high peak power, higher photon energy, and pulse properties that are actually useful for experiments.
-              </p>
-              <p data-i18n="research.card1.p2">
-                This is a primary focus of the current research program. The work emphasizes beam shaping, electron-beam compression, automatic optimization, diagnostics, and the transition from proof-of-principle generation to robust scientific use.
-              </p>
-            </article>
-
-            <article class="research-card" data-reveal>
-              <span class="topic-index">02</span>
-              <h3 data-i18n="research.card2.title">Spatiotemporal shaping of X-ray pulses</h3>
-              <p data-i18n="research.card2.p1">
-                Once pulse duration becomes controllable, the next question is whether one can also shape waveform, phase, and transverse mode content at the source. This matters because many future X-ray experiments will need not just shorter pulses, but pulses with designed spatiotemporal structure.
-              </p>
-              <p data-i18n="research.card2.p2">
-                This direction studies methods for directly shaping X-ray pulses in time and space, including orbital-angular-momentum control and other routes to wavefront-engineered or waveform-engineered X-ray emission.
-              </p>
-            </article>
-
-            <article class="research-card" data-reveal>
-              <span class="topic-index">03</span>
-              <h3 data-i18n="research.card3.title">Fully coherent high-repetition-rate FEL</h3>
-              <p data-i18n="research.card3.p1">
-                Fully coherent FEL operation at high repetition rate is a major goal for next-generation light sources, but standard seeded FEL schemes run into practical limits, especially in seed-laser power and scalability. More generally, the question is how to retain seeded-FEL coherence while removing those bottlenecks.
-              </p>
-              <p data-i18n="research.card3.p2">
-                A representative line of work is the self-modulation seeded FEL mechanism, developed and experimentally validated in collaboration with colleagues. More broadly, this direction examines how self-modulation HGHG and related mechanisms can support compact, high-average-power EUV FELs as well as more general routes toward coherent high-repetition-rate FEL operation.
-              </p>
-            </article>
-
-            <article class="research-card" data-reveal>
-              <span class="topic-index">04</span>
-              <h3 data-i18n="research.card4.title">AI for Science</h3>
-              <p data-i18n="research.card4.p1">
-                Accelerator and FEL systems are already too high-dimensional and too nonlinear to rely only on manual tuning or brute-force scans. If we want light sources to become more adaptive and more precisely controlled, intelligent optimization must become part of the physics workflow.
-              </p>
-              <p data-i18n="research.card4.p2">
-                This work uses Bayesian optimization, machine learning, and physics-informed algorithms for machine studies, FEL design, and operational optimization, especially where these methods can improve both physical insight and practical controllability.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="awards">
-        <div class="container">
-          <div class="section-heading" data-reveal>
-            <p class="eyebrow" data-i18n="awards.eyebrow">Recognition</p>
-            <h2 data-i18n="awards.title">Selected honors</h2>
-          </div>
-
-          <div class="award-grid">
-            <article class="award-card" data-reveal>
-              <span class="award-year">2025</span>
-              <h3 data-i18n="awards.a1">First Prize, Chinese Nuclear Society Natural Science Award</h3>
-            </article>
-            <article class="award-card" data-reveal>
-              <span class="award-year">2024</span>
-              <h3 data-i18n="awards.a2">European XFEL Young Scientist Award</h3>
-            </article>
-            <article class="award-card" data-reveal>
-              <span class="award-year">2022</span>
-              <h3 data-i18n="awards.a3">Young Investigator FEL Prize</h3>
-            </article>
-            <article class="award-card" data-reveal>
-              <span class="award-year">2022</span>
-              <h3 data-i18n="awards.a4">CAS Excellent Doctoral Dissertation Award</h3>
-            </article>
-            <article class="award-card" data-reveal>
-              <span class="award-year">2022</span>
-              <h3 data-i18n="awards.a5">China's Top 10 Optical Breakthroughs</h3>
-            </article>
-            <article class="award-card" data-reveal>
-              <span class="award-year">2021</span>
-              <h3 data-i18n="awards.a6">CAS President's Special Award</h3>
-            </article>
-          </div>
-
-          <article class="panel coverage-panel" data-reveal>
-            <h3 data-i18n="coverage.title">Selected media coverage</h3>
-            <div class="coverage-grid">
-              <a class="coverage-link" href="https://www.nature.com/articles/s41566-024-01575-z" target="_blank" rel="noopener noreferrer">
-                <span class="coverage-source">Nature Photonics</span>
-                <span class="coverage-title">Attosecond X-ray laser vision</span>
-                <span class="coverage-year">2024</span>
-              </a>
-
-              <a class="coverage-link" href="https://phys.org/news/2024-11-scientists-high-power-attosecond-ray.html" target="_blank" rel="noopener noreferrer">
-                <span class="coverage-source">Phys.org</span>
-                <span class="coverage-title">Scientists produce high-power attosecond X-ray pulses at megahertz repetition rates</span>
-                <span class="coverage-year">2024</span>
-              </a>
-
-              <a class="coverage-link" href="https://www.xfel.eu/news_and_events/news/index_eng.html?openDirectAnchor=2290&two_columns=0" target="_blank" rel="noopener noreferrer">
-                <span class="coverage-source">European XFEL News</span>
-                <span class="coverage-title">European XFEL Young Scientist Award for Jiawei Yan</span>
-                <span class="coverage-year">2024</span>
-              </a>
-
-              <a class="coverage-link" href="https://www.xfel.eu/news_and_events/news/index_eng.html?openDirectAnchor=1994" target="_blank" rel="noopener noreferrer">
-                <span class="coverage-source">European XFEL News</span>
-                <span class="coverage-title">European XFEL scientists awarded FEL Prize</span>
-                <span class="coverage-year">2022</span>
-              </a>
-
-              <a class="coverage-link" href="https://phys.org/news/2021-03-scientists-self-modulation-scheme-seeded-free-electron.html" target="_blank" rel="noopener noreferrer">
-                <span class="coverage-source">Phys.org</span>
-                <span class="coverage-title">Scientists propose novel self-modulation scheme in seeded free-electron lasers</span>
-                <span class="coverage-year">2021</span>
-              </a>
-
-              <a class="coverage-link" href="https://www.eurekalert.org/news-releases/925603" target="_blank" rel="noopener noreferrer">
-                <span class="coverage-source">EurekAlert</span>
-                <span class="coverage-title">Free electron laser insight: laser-beam interaction in a dipole magnet</span>
-                <span class="coverage-year">2021</span>
-              </a>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="section papers-section" id="papers">
-        <div class="container">
-          <div class="section-heading" data-reveal>
-            <p class="eyebrow" data-i18n="papers.eyebrow">Papers</p>
-            <h2 data-i18n="papers.title">Selected papers</h2>
-            <p class="section-intro" data-i18n="papers.intro">
-              Recent work.
-            </p>
-          </div>
-
-          <div class="papers-grid">
-            <article class="panel papers-panel" data-reveal>
-              <ol class="paper-list">
-                <li>
-                  <p class="paper-title">
-                    <a href="https://www.nature.com/articles/s41566-024-01566-0" target="_blank" rel="noopener noreferrer">
-                      Terawatt-attosecond hard X-ray free-electron laser at high repetition rate
-                    </a>
-                  </p>
-                  <p class="paper-meta">J. Yan et al. <em>Nature Photonics</em> 18, 1293–1298 (2024)</p>
-                </li>
-                <li>
-                  <p class="paper-title">
-                    <a href="https://spj.science.org/doi/10.34133/ultrafastscience.0143" target="_blank" rel="noopener noreferrer">
-                      AttoSHINE: Generation of continuous-wave terawatt-scale attosecond X-ray pulses at SHINE
-                    </a>
-                  </p>
-                  <p class="paper-meta">B. Yan, C. Xu, S. Chen, D. Gu, Y. Chen, J. Yan, H. Deng. <em>Ultrafast Science</em> (2026)</p>
-                </li>
-                <li>
-                  <p class="paper-title">
-                    <a href="https://arxiv.org/html/2508.19020v2" target="_blank" rel="noopener noreferrer">
-                      Spatiotemporal shaping of attosecond X-rays with time-dependent orbital angular momentum
-                    </a>
-                  </p>
-                  <p class="paper-meta">C. Xu, J. Yan, G. Geloni, C. Lechner, H. Deng. arXiv:2508.19020v2</p>
-                </li>
-                <li>
-                  <p class="paper-title">
-                    <a href="https://doi.org/10.1117/1.APN.2.3.036001" target="_blank" rel="noopener noreferrer">
-                      Self-seeded free-electron lasers with orbital angular momentum
-                    </a>
-                  </p>
-                  <p class="paper-meta">J. Yan and G. Geloni. <em>Advanced Photonics Nexus</em> 2(3), 036001 (2023)</p>
-                </li>
-                <li>
-                  <p class="paper-title">
-                    <a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.126.084801" target="_blank" rel="noopener noreferrer">
-                      Self-Amplification of Coherent Energy Modulation in Seeded Free-Electron Lasers
-                    </a>
-                  </p>
-                  <p class="paper-meta">J. Yan et al. <em>Physical Review Letters</em> 126, 084801 (2021)</p>
-                </li>
-              </ol>
-            </article>
-
-            <article class="panel papers-panel" data-reveal>
-              <ol class="paper-list" start="6">
-                <li>
-                  <p class="paper-title">
-                    <a href="https://www.spiedigitallibrary.org/journals/advanced-photonics/volume-3/issue-04/045003/First-observation-of-laser-beam-interaction-in-a-dipole-magnet/10.1117/1.AP.3.4.045003.full" target="_blank" rel="noopener noreferrer">
-                      First observation of laser-beam interaction in a dipole magnet
-                    </a>
-                  </p>
-                  <p class="paper-meta">J. Yan et al. <em>Advanced Photonics</em> 3(4), 045003 (2021)</p>
-                </li>
-                <li>
-                  <p class="paper-title">
-                    <a href="https://www.sciencedirect.com/science/article/pii/S2667325824002048" target="_blank" rel="noopener noreferrer">
-                      Self-enhanced coherent harmonic amplification in seeded free-electron lasers
-                    </a>
-                  </p>
-                  <p class="paper-meta">H. Yang, J. Yan, H. Deng. <em>Fundamental Research</em> (2024)</p>
-                </li>
-                <li>
-                  <p class="paper-title">
-                    <a href="https://doi.org/10.1117/1.APN.2.3.036004" target="_blank" rel="noopener noreferrer">
-                      High-repetition-rate seeded free-electron laser enhanced by self-modulation
-                    </a>
-                  </p>
-                  <p class="paper-meta">H. Yang, J. Yan, H. Deng. <em>Advanced Photonics Nexus</em> 2(3), 036004 (2023)</p>
-                </li>
-                <li>
-                  <p class="paper-title">
-                    <a href="https://www.nature.com/articles/s41566-023-01305-x" target="_blank" rel="noopener noreferrer">
-                      Cascaded hard X-ray self-seeded free-electron laser at megahertz repetition rate
-                    </a>
-                  </p>
-                  <p class="paper-meta">S. Liu et al. <em>Nature Photonics</em> 17, 984–991 (2023)</p>
-                </li>
-                <li>
-                  <p class="paper-title">
-                    <a href="https://journals.aps.org/prab/abstract/10.1103/PhysRevAccelBeams.22.090701" target="_blank" rel="noopener noreferrer">
-                      Multi-beam-energy operation for the continuous-wave x-ray free electron laser
-                    </a>
-                  </p>
-                  <p class="paper-meta">J. Yan and H. Deng. <em>Physical Review Accelerators and Beams</em> 22, 090701 (2019)</p>
-                </li>
-              </ol>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section section-soft" id="visuals">
-        <div class="container">
-          <div class="section-heading" data-reveal>
-            <p class="eyebrow" data-i18n="visuals.eyebrow">Visuals</p>
-            <h2 data-i18n="visuals.title">Research visuals</h2>
-            <p class="section-intro" data-i18n="visuals.intro">
-              Selected cover and concept visuals related to recent work.
-            </p>
-          </div>
-
-          <div class="visuals-grid">
-            <article class="panel visual-card" data-reveal>
-              <div class="visual-art-frame">
-                <img src="./images/attosecond-generation.webp" alt="Attosecond XFEL visual" loading="lazy" />
-              </div>
-              <div class="visual-card-body">
-                <span class="visual-source" data-i18n="visuals.card1.source">Nature Photonics 2024</span>
-                <h3 data-i18n="visuals.card1.title">Attosecond XFEL</h3>
-                <p data-i18n="visuals.card1.text">
-                  Concept visual for ultra-high-power hard X-ray attosecond pulse generation.
-                </p>
+      <section id="research" class="section wrap" aria-labelledby="research-title">
+        <h2 id="research-title" data-zh="研究方向">Research</h2>
+        <div class="research-grid">
+          <div class="topics">
+            <article class="topic" data-current>
+              <h3>
+                <button type="button" aria-expanded="true" aria-controls="topic-terawatt" data-zh="硬 X 射线阿秒脉冲">Attosecond hard X-rays</button>
+              </h3>
+              <div id="topic-terawatt" class="topic-text">
+                <p data-zh="在欧洲 XFEL，我们压缩电子束团中的一小段，产生了光子能量为 9 keV 的硬 X 射线脉冲。平均每个脉冲的能量约为 180 µJ，估算的平均脉宽约为 200 阿秒（半高全宽）。">We compressed a short slice of an electron bunch at the European XFEL. The resulting 9 keV X-ray pulses had a mean energy of about 180 µJ. We estimated their average duration at 200 attoseconds (FWHM).</p>
+                <a class="external" href="https://www.nature.com/articles/s41566-024-01566-0" target="_blank" rel="noopener noreferrer"><em>Nature Photonics</em> (2024)</a>
               </div>
             </article>
-
-            <article class="panel visual-card" data-reveal>
-              <div class="visual-art-frame">
-                <img src="./images/self-seeded-oam.webp" alt="Self-seeded OAM visual" loading="lazy" />
-              </div>
-              <div class="visual-card-body">
-                <span class="visual-source" data-i18n="visuals.card2.source">APN 2023</span>
-                <h3 data-i18n="visuals.card2.title">Self-seeded OAM</h3>
-                <p data-i18n="visuals.card2.text">
-                  Structured X-ray pulses with orbital angular momentum.
-                </p>
+            <article class="topic">
+              <h3>
+                <button type="button" aria-expanded="true" aria-controls="topic-oam" data-zh="携带轨道角动量的 X 射线">X-rays with orbital angular momentum</button>
+              </h3>
+              <div id="topic-oam" class="topic-text">
+                <p data-zh="光的波前可以绕传播轴旋转。我们研究如何在自由电子激光中直接产生这样的 X 射线。模拟表明，相隔几百阿秒的两个脉冲可以携带不同的拓扑荷。">We study how to make the wavefront of an X-ray pulse twist as it travels. Our simulations show how two pulses separated by a few hundred attoseconds can carry different topological charges.</p>
+                <a class="external" href="https://doi.org/10.1117/1.APN.2.3.036001" target="_blank" rel="noopener noreferrer"><em>Advanced Photonics Nexus</em> (2023)</a>
+                <a class="external" href="https://doi.org/10.1103/4pgc-gvwm" target="_blank" rel="noopener noreferrer"><em>Physical Review Letters</em> <span data-zh="（已接收）">(accepted)</span></a>
               </div>
             </article>
-
-            <article class="panel visual-card visual-card-tall" data-reveal>
-              <div class="visual-art-frame">
-                <img src="./images/self-modulation-hghg.webp" alt="Self-modulation HGHG visual" loading="lazy" />
-              </div>
-              <div class="visual-card-body">
-                <span class="visual-source" data-i18n="visuals.card3.source">PRL 2021 / APN 2023</span>
-                <h3 data-i18n="visuals.card3.title">Self-modulation HGHG</h3>
-                <p data-i18n="visuals.card3.text">
-                  Visual work related to self-modulation seeded FEL and coherent harmonic control.
-                </p>
+            <article class="topic">
+              <h3>
+                <button type="button" aria-expanded="true" aria-controls="topic-self-modulation" data-zh="高重复频率种子型自由电子激光">Seeding at high repetition rates</button>
+              </h3>
+              <div id="topic-self-modulation" class="topic-text">
+                <p data-zh="高重复频率运行时，种子激光器的平均功率往往是限制因素。我们在实验中验证，电子束可以利用自身的辐射，放大种子激光在束流中引入的微弱能量调制。">At high repetition rates, the power required from the seed laser can limit operation. We showed how the electron beam can amplify the weak energy modulation that the seed laser imprints on it.</p>
+                <a class="external" href="https://doi.org/10.1117/1.APN.2.3.036004" target="_blank" rel="noopener noreferrer"><em>Advanced Photonics Nexus</em> (2023)</a>
+                <a class="external" href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.126.084801" target="_blank" rel="noopener noreferrer"><em>Physical Review Letters</em> (2021)</a>
               </div>
             </article>
-
-            <article class="panel visual-card visual-card-tall" data-reveal>
-              <div class="visual-art-frame">
-                <img src="./images/laser-beam-interaction.webp" alt="Laser-beam interaction visual" loading="lazy" />
-              </div>
-              <div class="visual-card-body">
-                <span class="visual-source" data-i18n="visuals.card4.source">Advanced Photonics 2021</span>
-                <h3 data-i18n="visuals.card4.title">Laser-beam interaction</h3>
-                <p data-i18n="visuals.card4.text">
-                  Concept visual for laser-beam interaction in a dipole magnet.
-                </p>
+            <article class="topic">
+              <h3>
+                <button type="button" aria-expanded="true" aria-controls="topic-dipole" data-zh="激光与电子束相互作用">Laser–electron interactions</button>
+              </h3>
+              <div id="topic-dipole" class="topic-text">
+                <p data-zh="二极磁铁能改变电子束的运动方向。我们在实验中观察到，电子束经过磁铁时，激光可以调制电子的能量。">A dipole magnet bends an electron beam. We showed experimentally that a laser can also modulate the energy of the electrons as they pass through the bend.</p>
+                <a class="external" href="https://www.spiedigitallibrary.org/journals/advanced-photonics/volume-3/issue-04/045003/First-observation-of-laser-beam-interaction-in-a-dipole-magnet/10.1117/1.AP.3.4.045003.full" target="_blank" rel="noopener noreferrer"><em>Advanced Photonics</em> (2021)</a>
               </div>
             </article>
           </div>
-        </div>
-      </section>
-
-      <section class="section contact-section" id="contact">
-        <div class="container">
-          <div class="section-heading" data-reveal>
-            <p class="eyebrow" data-i18n="contact.eyebrow">Contact</p>
-            <h2 data-i18n="contact.title">Contact and profiles</h2>
-            <p class="section-intro" data-i18n="contact.intro">
-              Academic correspondence and collaborations.
-            </p>
-          </div>
-
-          <div class="contact-grid">
-            <article class="panel contact-panel" data-reveal>
-              <h3 data-i18n="contact.card1Title">Email</h3>
-              <p data-i18n="contact.card1Text">
-                Academic correspondence.
-              </p>
-              <button class="email-button" type="button" data-email-trigger data-i18n="contact.emailButton">
-                Open email
+          <div id="visuals" class="plates">
+            <figure class="plate">
+              <button type="button" class="enlarge" aria-label="Enlarge illustration" data-label-zh="放大查看">
+                <img src="./images/attosecond-generation.webp" alt="Attosecond X-ray generation" data-alt-zh="阿秒 X 射线的产生">
               </button>
-            </article>
-            <article class="panel contact-panel" data-reveal>
-              <h3 data-i18n="contact.card2Title">Affiliation</h3>
-              <p data-i18n="contact.card2Text">DESY MXL Group, Hamburg, Germany</p>
-            </article>
-            <article class="panel contact-panel" data-reveal>
-              <h3 data-i18n="contact.card3Title">Profiles</h3>
-              <p class="contact-links">
-                <a
-                  href="https://scholar.google.com/citations?user=3v1JM90AAAAJ&hl=en"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Google Scholar
-                </a>
-                <a
-                  href="https://www.researchgate.net/profile/Jiawei-Yan-11"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  ResearchGate
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/jiawei-yan-67090a227/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  LinkedIn
-                </a>
-                <a
-                  href="https://www.jwyan.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  jwyan.com
-                </a>
-              </p>
-            </article>
+              <figcaption>
+                <span data-zh="阿秒 X 射线的产生">Attosecond X-ray generation</span>
+                <cite>Nature Photonics, 2024</cite>
+              </figcaption>
+            </figure>
+            <figure class="plate">
+              <button type="button" class="enlarge" aria-label="Enlarge illustration" data-label-zh="放大查看">
+                <img src="./images/self-seeded-oam.webp" alt="Self-seeding and orbital angular momentum" data-alt-zh="自种子自由电子激光与轨道角动量" loading="lazy">
+              </button>
+              <figcaption>
+                <span data-zh="自种子自由电子激光与轨道角动量">Self-seeding and orbital angular momentum</span>
+                <cite>Advanced Photonics Nexus, 2023</cite>
+              </figcaption>
+            </figure>
+            <figure class="plate cover">
+              <button type="button" class="enlarge" aria-label="Enlarge illustration" data-label-zh="放大查看">
+                <img src="./images/self-modulation-hghg.webp" alt="Self-modulated seeded free-electron lasers" data-alt-zh="自调制种子型自由电子激光" loading="lazy">
+              </button>
+              <figcaption>
+                <span data-zh="自调制种子型自由电子激光">Self-modulated seeded free-electron lasers</span>
+                <cite>Advanced Photonics Nexus, 2023</cite>
+              </figcaption>
+            </figure>
+            <figure class="plate cover">
+              <button type="button" class="enlarge" aria-label="Enlarge illustration" data-label-zh="放大查看">
+                <img src="./images/laser-beam-interaction.webp" alt="Interaction in a dipole magnet" data-alt-zh="二极磁铁中的激光与电子束相互作用" loading="lazy">
+              </button>
+              <figcaption>
+                <span data-zh="二极磁铁中的激光与电子束相互作用">Interaction in a dipole magnet</span>
+                <cite>Advanced Photonics, 2021</cite>
+              </figcaption>
+            </figure>
           </div>
+        </div>
+      </section>
+
+      <section class="section wrap" id="papers" aria-labelledby="papers-title">
+        <div class="section-heading">
+          <h2 id="papers-title" data-zh="代表论文">Selected publications</h2>
+          <a class="external" href="https://scholar.google.com/citations?user=3v1JM90AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" data-zh="在 Google Scholar 查看全部论文">Full list on Google Scholar</a>
+        </div>
+        <ol class="paper-list" role="list">
+          <li id="pulse-pair" class="first-in-year">
+            <span class="paper-year">2026</span>
+            <div class="citation" lang="en">
+              <h3 class="paper-title"><a href="https://doi.org/10.1103/4pgc-gvwm" target="_blank" rel="noopener noreferrer">Attosecond x-ray pulse pairs carrying distinct topological charges</a></h3>
+              <p class="authors"><span>C.&nbsp;Xu, <strong>J.&nbsp;Yan</strong>, G.&nbsp;Geloni, C.&nbsp;Lechner, H.&nbsp;Deng</span> <a class="preprint" href="https://arxiv.org/abs/2508.19020" target="_blank" rel="noopener noreferrer">arXiv:2508.19020</a></p>
+            </div>
+            <p class="journal">
+              <em lang="en">Physical Review Letters</em>
+              <time datetime="2026-12-01" data-zh="已于 2026 年 12 月 1 日接收">Accepted 1 December 2026</time>
+            </p>
+          </li>
+          <li id="attoshine">
+            <span class="paper-year">2026</span>
+            <div class="citation" lang="en">
+              <h3 class="paper-title"><a href="https://spj.science.org/doi/10.34133/ultrafastscience.0143" target="_blank" rel="noopener noreferrer">AttoSHINE: Generation of continuous-wave terawatt-scale attosecond X-ray pulses at SHINE</a></h3>
+              <p class="authors"><span>B.&nbsp;Yan, C.&nbsp;Xu, S.&nbsp;Chen, D.&nbsp;Gu, Y.&nbsp;Chen, <strong>J.&nbsp;Yan</strong>, H.&nbsp;Deng</span></p>
+            </div>
+            <p class="journal">
+              <em lang="en">Ultrafast Science</em>
+            </p>
+          </li>
+          <li id="terawatt" class="first-in-year">
+            <span class="paper-year">2024</span>
+            <div class="citation" lang="en">
+              <h3 class="paper-title"><a href="https://www.nature.com/articles/s41566-024-01566-0" target="_blank" rel="noopener noreferrer">Terawatt-attosecond hard X-ray free-electron laser at high repetition rate</a></h3>
+              <p class="authors"><span><strong>J.&nbsp;Yan</strong> et al.</span></p>
+            </div>
+            <p class="journal">
+              <em lang="en">Nature Photonics</em>
+              <span>18, 1293–1298</span>
+            </p>
+          </li>
+          <li id="harmonic-amplification">
+            <span class="paper-year">2024</span>
+            <div class="citation" lang="en">
+              <h3 class="paper-title"><a href="https://www.sciencedirect.com/science/article/pii/S2667325824002048" target="_blank" rel="noopener noreferrer">Self-enhanced coherent harmonic amplification in seeded free-electron lasers</a></h3>
+              <p class="authors"><span>H.&nbsp;Yang, <strong>J.&nbsp;Yan</strong>, H.&nbsp;Deng</span></p>
+            </div>
+            <p class="journal">
+              <em lang="en">Fundamental Research</em>
+            </p>
+          </li>
+          <li id="oam" class="first-in-year">
+            <span class="paper-year">2023</span>
+            <div class="citation" lang="en">
+              <h3 class="paper-title"><a href="https://doi.org/10.1117/1.APN.2.3.036001" target="_blank" rel="noopener noreferrer">Self-seeded free-electron lasers with orbital angular momentum</a></h3>
+              <p class="authors"><span><strong>J.&nbsp;Yan</strong> and G.&nbsp;Geloni</span></p>
+            </div>
+            <p class="journal">
+              <em lang="en">Advanced Photonics Nexus</em>
+              <span>2(3), 036001</span>
+            </p>
+          </li>
+          <li id="self-modulation">
+            <span class="paper-year">2023</span>
+            <div class="citation" lang="en">
+              <h3 class="paper-title"><a href="https://doi.org/10.1117/1.APN.2.3.036004" target="_blank" rel="noopener noreferrer">High-repetition-rate seeded free-electron laser enhanced by self-modulation</a></h3>
+              <p class="authors"><span>H.&nbsp;Yang, <strong>J.&nbsp;Yan</strong>, H.&nbsp;Deng</span></p>
+            </div>
+            <p class="journal">
+              <em lang="en">Advanced Photonics Nexus</em>
+              <span>2(3), 036004</span>
+            </p>
+          </li>
+          <li id="cascaded">
+            <span class="paper-year">2023</span>
+            <div class="citation" lang="en">
+              <h3 class="paper-title"><a href="https://www.nature.com/articles/s41566-023-01305-x" target="_blank" rel="noopener noreferrer">Cascaded hard X-ray self-seeded free-electron laser at megahertz repetition rate</a></h3>
+              <p class="authors"><span>S.&nbsp;Liu et al.</span></p>
+            </div>
+            <p class="journal">
+              <em lang="en">Nature Photonics</em>
+              <span>17, 984–991</span>
+            </p>
+          </li>
+          <li id="seeded-fel" class="first-in-year">
+            <span class="paper-year">2021</span>
+            <div class="citation" lang="en">
+              <h3 class="paper-title"><a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.126.084801" target="_blank" rel="noopener noreferrer">Self-Amplification of Coherent Energy Modulation in Seeded Free-Electron Lasers</a></h3>
+              <p class="authors"><span><strong>J.&nbsp;Yan</strong> et al.</span></p>
+            </div>
+            <p class="journal">
+              <em lang="en">Physical Review Letters</em>
+              <span>126, 084801</span>
+            </p>
+          </li>
+          <li id="dipole">
+            <span class="paper-year">2021</span>
+            <div class="citation" lang="en">
+              <h3 class="paper-title"><a href="https://www.spiedigitallibrary.org/journals/advanced-photonics/volume-3/issue-04/045003/First-observation-of-laser-beam-interaction-in-a-dipole-magnet/10.1117/1.AP.3.4.045003.full" target="_blank" rel="noopener noreferrer">First observation of laser-beam interaction in a dipole magnet</a></h3>
+              <p class="authors"><span><strong>J.&nbsp;Yan</strong> et al.</span></p>
+            </div>
+            <p class="journal">
+              <em lang="en">Advanced Photonics</em>
+              <span>3(4), 045003</span>
+            </p>
+          </li>
+          <li id="multi-energy" class="first-in-year">
+            <span class="paper-year">2019</span>
+            <div class="citation" lang="en">
+              <h3 class="paper-title"><a href="https://journals.aps.org/prab/abstract/10.1103/PhysRevAccelBeams.22.090701" target="_blank" rel="noopener noreferrer">Multi-beam-energy operation for the continuous-wave x-ray free electron laser</a></h3>
+              <p class="authors"><span><strong>J.&nbsp;Yan</strong> and H.&nbsp;Deng</span></p>
+            </div>
+            <p class="journal">
+              <em lang="en">Physical Review Accelerators and Beams</em>
+              <span>22, 090701</span>
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <section id="about" class="section wrap profile" aria-labelledby="about-title">
+        <img class="portrait" src="./images/jiawei-yan.png" width="1024" height="1024" alt="Jiawei Yan" data-alt-zh="颜佳伟" loading="lazy">
+        <div class="bio">
+          <h2 id="about-title" data-zh="个人简介">About me</h2>
+          <p data-zh="我在德国汉堡的 DESY MXL 组从事自由电子激光研究。我的工作从束流动力学建模和数值模拟延伸到加速器实验。">I’m a scientist in the MXL group at DESY in Hamburg, Germany. My work takes me from the theory of free-electron lasers and numerical simulations to experiments at the accelerator.</p>
+          <p data-zh="我尤其关心怎样测量阿秒 X 射线脉冲的宽度，以及怎样调节加速器才能得到实验所需的脉冲。我也在研究如何用贝叶斯优化和机器学习缩短调机时间。">I’m interested in how we measure the duration of an X-ray pulse and how we tune the accelerator to produce it. I use Bayesian optimization and machine learning to find useful machine settings in fewer trials.</p>
+        </div>
+        <div class="editorial">
+          <h3 data-zh="期刊任职">Editorial service</h3>
+          <dl>
+            <dt data-zh="编委">Editorial board</dt>
+            <dd><em>Scientific Reports</em></dd>
+            <dt data-zh="青年编委">Early career editorial board</dt>
+            <dd><em>Advanced Photonics</em></dd>
+            <dd><em>PhotoniX Life</em></dd>
+          </dl>
+        </div>
+      </section>
+
+      <section id="awards" class="section wrap honors" aria-labelledby="honors-title">
+        <div>
+          <h2 id="honors-title" data-zh="荣誉与奖励">Honors</h2>
+          <ul class="award-list" role="list">
+            <li><time>2025</time><span data-zh="中国核学会自然科学一等奖">First Prize, Chinese Nuclear Society Natural Science Award</span></li>
+            <li><time>2024</time><span data-zh="欧洲 XFEL 青年科学家奖">European XFEL Young Scientist Award</span></li>
+            <li><time>2022</time><span data-zh="Young Investigator FEL Prize">Young Investigator FEL Prize</span></li>
+            <li><time>2022</time><span data-zh="中国科学院优秀博士学位论文奖">CAS Excellent Doctoral Dissertation Award</span></li>
+            <li><time>2022</time><span data-zh="中国光学十大进展">China’s Top 10 Optical Breakthroughs</span></li>
+            <li><time>2021</time><span data-zh="中国科学院院长特别奖">CAS President’s Special Award</span></li>
+          </ul>
+        </div>
+        <div id="press">
+          <h2 data-zh="媒体报道">In the press</h2>
+          <ul class="press-list" role="list" lang="en">
+            <li>
+              <a href="https://www.nature.com/articles/s41566-024-01575-z" target="_blank" rel="noopener noreferrer">
+                <span>Attosecond X-ray laser vision</span><small>Nature Photonics, 2024</small>
+              </a>
+            </li>
+            <li>
+              <a href="https://phys.org/news/2024-11-scientists-high-power-attosecond-ray.html" target="_blank" rel="noopener noreferrer">
+                <span>Scientists produce high-power attosecond X-ray pulses at megahertz repetition rates</span><small>Phys.org, 2024</small>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.xfel.eu/news_and_events/news/index_eng.html?openDirectAnchor=2290&amp;two_columns=0" target="_blank" rel="noopener noreferrer">
+                <span>European XFEL Young Scientist Award for Jiawei Yan</span><small>European XFEL, 2024</small>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.xfel.eu/news_and_events/news/index_eng.html?openDirectAnchor=1994" target="_blank" rel="noopener noreferrer">
+                <span>European XFEL scientists awarded FEL Prize</span><small>European XFEL, 2022</small>
+              </a>
+            </li>
+            <li>
+              <a href="https://phys.org/news/2021-03-scientists-self-modulation-scheme-seeded-free-electron.html" target="_blank" rel="noopener noreferrer">
+                <span>Scientists propose novel self-modulation scheme in seeded free-electron lasers</span><small>Phys.org, 2021</small>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.eurekalert.org/news-releases/925603" target="_blank" rel="noopener noreferrer">
+                <span>Free electron laser insight: laser-beam interaction in a dipole magnet</span><small>EurekAlert!, 2021</small>
+              </a>
+            </li>
+          </ul>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <p>&copy; <span data-year></span> <span data-i18n="person.name">Jiawei Yan</span></p>
-        <p data-i18n="footer.tagline">Attosecond XFEL and Beyond</p>
+    <footer id="contact">
+      <div class="wrap">
+        <div class="contact-grid">
+          <div>
+            <h2 data-zh="联系我">Contact</h2>
+            <p data-zh="德国汉堡，DESY MXL 组">MXL Group, DESY · Hamburg, Germany</p>
+            <button type="button" class="external" data-email-trigger data-zh="发送邮件">Email me</button>
+          </div>
+          <div class="profiles">
+            <a class="external" href="https://scholar.google.com/citations?user=3v1JM90AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+            <a class="external" href="https://www.researchgate.net/profile/Jiawei-Yan-11" target="_blank" rel="noopener noreferrer">ResearchGate</a>
+            <a class="external" href="https://www.linkedin.com/in/jiawei-yan-67090a227/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="external" href="https://www.jwyan.com/" target="_blank" rel="noopener noreferrer">jwyan.com</a>
+          </div>
+        </div>
+        <div class="colophon">
+          <span>© <span data-year>2026</span> Jiawei Yan</span>
+          <a href="#home" data-zh="回到顶部">Back to top</a>
+        </div>
       </div>
     </footer>
+    <dialog class="viewer" aria-labelledby="viewer-label">
+      <button type="button" class="close" aria-label="Close" data-label-zh="关闭" autofocus></button>
+      <img alt="">
+      <p id="viewer-label"></p>
+    </dialog>
   </body>
 </html>

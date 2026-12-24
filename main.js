@@ -1,466 +1,212 @@
-const header = document.querySelector("[data-header]");
-const nav = document.querySelector("[data-nav]");
-const navToggle = document.querySelector("[data-nav-toggle]");
-const navLinks = Array.from(document.querySelectorAll(".site-nav a"));
-const revealItems = Array.from(document.querySelectorAll("[data-reveal]"));
-const sections = navLinks
-  .map((link) => document.querySelector(link.getAttribute("href")))
-  .filter(Boolean);
-const langButtons = Array.from(document.querySelectorAll("[data-lang-button]"));
-const translatableNodes = Array.from(document.querySelectorAll("[data-i18n]"));
-const ariaLabelNodes = Array.from(document.querySelectorAll("[data-i18n-aria-label]"));
-const emailTrigger = document.querySelector("[data-email-trigger]");
-const descriptionMeta = document.querySelector('meta[name="description"]');
+const root = document.documentElement;
+const bar = document.querySelector(".bar");
+const menu = bar.querySelector(".menu");
+const nav = bar.querySelector("nav");
+const navigation = [...nav.querySelectorAll("a")];
+const languages = [...bar.querySelectorAll("[data-lang-button]")];
+const preference = "jwyan-site-language";
+const viewer = document.querySelector(".viewer");
 
-const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const LANGUAGE_KEY = "jwyan-site-language";
-
-const translations = {
-  en: {
-    "meta.title": "Jiawei Yan | Attosecond XFEL and Beyond",
-    "meta.description":
-      "Jiawei Yan works on ultra-high-power hard X-ray attosecond pulses, spatiotemporal shaping of X-ray pulses, fully coherent high-repetition-rate FELs, and AI for Science.",
-    "skip": "Skip to content",
-    "lang.switcher": "Language switcher",
-    "person.name": "Jiawei Yan",
-    "brand.tagline": "Attosecond XFEL and Beyond",
-    "nav.toggle": "Toggle navigation",
-    "nav.about": "About",
-    "nav.research": "Research",
-    "nav.awards": "Recognition",
-    "nav.papers": "Papers",
-    "nav.visuals": "Visuals",
-    "nav.contact": "Contact",
-    "hero.eyebrow": "Attosecond XFEL and Beyond",
-    "hero.summary":
-      "My current main focus is the generation and application of ultra-high-power hard X-ray attosecond pulses. More broadly, I work on advanced X-ray free-electron laser science, especially when source physics can be pushed toward stronger temporal compression, higher peak power, richer pulse structure, and more useful experimental capability.",
-    "hero.summary2":
-      "My research spans attosecond XFELs, spatiotemporal shaping of X-ray pulses, fully coherent high-repetition-rate FELs, and AI for Science. At the center is a broader question: how can we move toward full control over X-ray pulses?",
-    "hero.visualKicker": "Research Map",
-    "hero.visualTag": "four themes",
-    "hero.diagramTitle": "Research directions in XFEL science",
-    "hero.diagramDesc":
-      "A central pulse core connected to four themes: attosecond XFEL, X-ray pulse shaping, self-modulation seeded FELs, and AI for Science.",
-    "hero.node1a": "Attosecond",
-    "hero.node1b": "XFEL",
-    "hero.node2a": "X-ray pulse",
-    "hero.node2b": "shaping",
-    "hero.node3a": "Self-modulation",
-    "hero.node3b": "seeded FELs",
-    "hero.node4a": "AI for",
-    "hero.node4b": "Science",
-    "hero.caption": "toward full control of X-ray pulses",
-    "about.eyebrow": "About",
-    "about.title":
-      "Advanced XFEL research centered on hard X-ray attosecond science",
-    "about.intro":
-      "Current work in the MXL group at DESY centers on extending ultra-high-power hard X-ray attosecond pulse generation toward new source concepts, diagnostics, and applications.",
-    "about.p1":
-      "I am based in Hamburg and work as a Scientist in the DESY MXL group on advanced XFEL science across theory, numerical design, and experimental implementation. My current research program focuses on advancing hard X-ray attosecond pulse generation toward higher peak power, stronger controllability, and broader experimental impact, especially where pulse properties can be deliberately matched to demanding ultrafast measurements.",
-    "about.p2":
-      "Around this main line, I work on several connected problems: shaping X-ray pulses in both time and space, developing routes toward fully coherent high-repetition-rate FEL operation, and using AI and optimization methods to make accelerator and light-source physics more efficient and more programmable.",
-    "about.p3":
-      "I do not see these as separate topics. They are parts of one broader objective: full control over X-ray pulses, from pulse duration and wavefront structure to coherence, stability, diagnostics, and machine intelligence.",
-    "about.position": "Scientist, MXL Group at DESY",
-    "about.focusTitle": "Current emphasis",
-    "about.focus1": "Attosecond XFEL",
-    "about.focus2": "X-ray pulse shaping",
-    "about.focus3": "Fully coherent FEL",
-    "about.focus4": "AI for Science",
-    "about.serviceTitle": "Editorial Appointments",
-    "about.service1Role": "Editorial Board",
-    "about.service1Journal": "Scientific Reports",
-    "about.service2Role": "Early Career Editorial Board",
-    "about.service2Journal": "Advanced Photonics",
-    "about.service3Journal": "PhotoniX Life",
-    "research.eyebrow": "Research",
-    "research.title": "Four research themes",
-    "research.intro":
-      "Attosecond XFELs, X-ray pulse shaping, coherent high-repetition-rate FELs, and AI for Science.",
-    "research.card1.title": "Attosecond XFEL",
-    "research.card1.p1":
-      "Hard X-ray attosecond pulses are a uniquely powerful route to resolving electronic motion and nonequilibrium dynamics on their natural timescales. The challenge is not merely to reach the attosecond regime, but to do so with sufficiently high peak power, higher photon energy, and pulse properties that are actually useful for experiments.",
-    "research.card1.p2":
-      "This is a primary focus of the current research program. The work emphasizes beam shaping, electron-beam compression, automatic optimization, diagnostics, and the transition from proof-of-principle generation to robust scientific use.",
-    "research.card2.title": "Spatiotemporal shaping of X-ray pulses",
-    "research.card2.p1":
-      "Once pulse duration becomes controllable, the next question is whether one can also shape waveform, phase, and transverse mode content as part of pulse generation itself. This matters because many future X-ray experiments will need not just shorter pulses, but pulses with designed spatiotemporal structure.",
-    "research.card2.p2":
-      "This direction studies methods for directly shaping X-ray pulses in time and space, including orbital-angular-momentum control and other routes to wavefront-engineered or waveform-engineered X-ray emission.",
-    "research.card3.title": "Fully coherent high-repetition-rate FEL",
-    "research.card3.p1":
-      "Fully coherent FEL operation at high repetition rate is a major goal for next-generation light sources, but standard seeded FEL schemes run into practical limits, especially in seed-laser power and scalability. More generally, the question is how to retain seeded-FEL coherence while removing those bottlenecks.",
-    "research.card3.p2":
-      "A representative line of work is the self-modulation seeded FEL mechanism, developed and experimentally validated in collaboration with colleagues. More broadly, this direction examines how self-modulation HGHG and related mechanisms can support compact, high-average-power EUV FELs as well as more general routes toward coherent high-repetition-rate FEL operation.",
-    "research.card4.title": "AI for Science",
-    "research.card4.p1":
-      "Accelerator and FEL systems are already too high-dimensional and too nonlinear to rely only on manual tuning or brute-force scans. If we want light sources to become more adaptive and more precisely controlled, intelligent optimization must become part of the physics workflow.",
-    "research.card4.p2":
-      "This work uses Bayesian optimization, machine learning, and physics-informed algorithms for machine studies, FEL design, and operational optimization, especially where these methods can improve both physical insight and practical controllability.",
-    "papers.eyebrow": "Papers",
-    "papers.title": "Selected papers",
-    "papers.intro":
-      "Recent work.",
-    "visuals.eyebrow": "Visuals",
-    "visuals.title": "Research visuals",
-    "visuals.intro":
-      "Selected cover and concept visuals related to recent work.",
-    "visuals.card1.source": "Nature Photonics 2024",
-    "visuals.card1.title": "Attosecond XFEL",
-    "visuals.card1.text":
-      "Concept visual for ultra-high-power hard X-ray attosecond pulse generation.",
-    "visuals.card2.source": "APN 2023",
-    "visuals.card2.title": "Self-seeded OAM",
-    "visuals.card2.text":
-      "Structured X-ray pulses with orbital angular momentum.",
-    "visuals.card3.source": "PRL 2021 / APN 2023",
-    "visuals.card3.title": "Self-modulation HGHG",
-    "visuals.card3.text":
-      "Visual work related to self-modulation seeded FEL and coherent harmonic control.",
-    "visuals.card4.source": "Advanced Photonics 2021",
-    "visuals.card4.title": "Laser-beam interaction",
-    "visuals.card4.text":
-      "Concept visual for laser-beam interaction in a dipole magnet.",
-    "awards.eyebrow": "Recognition",
-    "awards.title": "Selected honors",
-    "awards.a1": "First Prize, Chinese Nuclear Society Natural Science Award",
-    "awards.a2": "European XFEL Young Scientist Award",
-    "awards.a3": "Young Investigator FEL Prize",
-    "awards.a4": "CAS Excellent Doctoral Dissertation Award",
-    "awards.a5": "China's Top 10 Optical Breakthroughs",
-    "awards.a6": "CAS President's Special Award",
-    "coverage.title": "Selected media coverage",
-    "contact.eyebrow": "Contact",
-    "contact.title": "Contact and profiles",
-    "contact.intro":
-      "Academic correspondence and collaborations.",
-    "contact.card1Title": "Email",
-    "contact.card1Text":
-      "Academic correspondence.",
-    "contact.emailButton": "Open email",
-    "contact.card2Title": "Affiliation",
-    "contact.card2Text": "DESY MXL Group, Hamburg, Germany",
-    "contact.card3Title": "Profiles",
-    "footer.tagline": "Attosecond XFEL and Beyond",
-  },
-  zh: {
-    "meta.title": "颜佳伟 | 阿秒 XFEL 及其未来",
-    "meta.description":
-      "颜佳伟的研究聚焦于超高功率硬X射线阿秒脉冲、X射线脉冲时空整形、全相干高重复频率FEL，以及 AI for Science。",
-    "skip": "跳到正文",
-    "lang.switcher": "语言切换",
-    "person.name": "颜佳伟",
-    "brand.tagline": "阿秒 XFEL 及其未来",
-    "nav.toggle": "切换导航",
-    "nav.about": "关于",
-    "nav.research": "研究方向",
-    "nav.awards": "荣誉",
-    "nav.papers": "论文",
-    "nav.visuals": "图像",
-    "nav.contact": "联系",
-    "hero.eyebrow": "阿秒 XFEL 及其未来",
-    "hero.summary":
-      "我当前最主要的研究重点，是超高功率硬X射线阿秒脉冲的产生及其应用。更广义地说，我关注那些能够把X射线自由电子激光推进到更强时域压缩、更高峰值功率、更丰富脉冲结构以及更高实验可用性的源物理问题。",
-    "hero.summary2":
-      "我的研究涵盖阿秒XFEL、X射线脉冲时空整形、全相干高重复频率FEL，以及 AI for Science。贯穿其中的核心问题是：我们如何完全地操控X射线脉冲？",
-    "hero.visualKicker": "研究图谱",
-    "hero.visualTag": "四个主题",
-    "hero.diagramTitle": "XFEL 科学中的研究方向",
-    "hero.diagramDesc":
-      "一个中心脉冲核心连接四个主题：阿秒XFEL、X射线脉冲整形、自调制 seeded FEL，以及 AI for Science。",
-    "hero.node1a": "阿秒",
-    "hero.node1b": "XFEL",
-    "hero.node2a": "X射线脉冲",
-    "hero.node2b": "整形",
-    "hero.node3a": "自调制",
-    "hero.node3b": "seeded FEL",
-    "hero.node4a": "AI for",
-    "hero.node4b": "Science",
-    "hero.caption": "迈向X射线脉冲的完全操控",
-    "about.eyebrow": "关于",
-    "about.title": "以硬X射线阿秒科学为核心的先进XFEL研究",
-    "about.intro":
-      "目前在 DESY MXL 组的研究重心，是把超高功率硬X射线阿秒脉冲推进到新的产生机制、诊断能力和应用场景。",
-    "about.p1":
-      "我目前在汉堡作为DESY MXL组的Scientist从事先进XFEL科学研究，工作内容横跨理论、数值设计和实验实现。现阶段的主要研究重点，是推动硬X射线阿秒脉冲向更高峰值功率、更强可控性以及更明确的实验影响力发展，尤其关注那些能够与高要求超快测量真正匹配的脉冲性质。",
-    "about.p2":
-      "围绕这一主线，我也研究若干紧密相关的问题：如何在时间和空间两个维度上整形X射线脉冲，如何推动全相干高重复频率FEL方案的发展，以及如何把AI和优化方法更深入地带入加速器与光源物理。",
-    "about.p3":
-      "在我看来，这些并不是彼此孤立的课题，而是同一个更大目标的不同部分：完全操控X射线脉冲，从脉冲时长、波前结构、相干性与稳定性，一直到诊断能力和机器智能。",
-    "about.position": "DESY MXL组 Scientist",
-    "about.focusTitle": "当前关注",
-    "about.focus1": "阿秒XFEL",
-    "about.focus2": "X射线脉冲整形",
-    "about.focus3": "全相干FEL",
-    "about.focus4": "AI for Science",
-    "about.serviceTitle": "期刊任职",
-    "about.service1Role": "编委",
-    "about.service1Journal": "Scientific Reports",
-    "about.service2Role": "青年编委",
-    "about.service2Journal": "Advanced Photonics",
-    "about.service3Journal": "PhotoniX Life",
-    "research.eyebrow": "研究方向",
-    "research.title": "四个研究主题",
-    "research.intro":
-      "阿秒XFEL、X射线脉冲整形、全相干高重复频率FEL，以及 AI for Science。",
-    "research.card1.title": "阿秒 XFEL",
-    "research.card1.p1":
-      "硬X射线阿秒脉冲是研究电子运动和非平衡动力学自然时间尺度的独特工具。关键难点不仅是进入阿秒尺度，更在于同时获得足够高的峰值功率、更高的光子能量，以及真正对实验有用的脉冲性质。",
-    "research.card1.p2":
-      "这是当前研究计划中的核心主线之一。相关工作聚焦于超高功率硬X射线阿秒脉冲的产生及应用，尤其强调束流整形、电子束压缩、自动优化、阿秒XFEL诊断，以及从原理验证走向稳定科学应用的全过程。",
-    "research.card2.title": "X射线脉冲的时空整形",
-    "research.card2.p1":
-      "当脉冲持续时间开始变得可控之后，下一步问题就是：我们是否还能把波形、相位以及横向模态结构也作为脉冲产生过程的一部分来控制？这很重要，因为未来很多X射线实验需要的不是“更短”的脉冲，而是“被设计过”的脉冲。",
-    "research.card2.p2":
-      "这一方向研究直接实现X射线脉冲时空整形的方法，包括轨道角动量调控，以及其他能够实现波前工程或波形工程的X射线产生方案。",
-    "research.card3.title": "全相干高重复频率 FEL",
-    "research.card3.p1":
-      "对下一代光源而言，全相干高重复频率FEL是一个重要目标，但标准 seeded FEL 方案往往受限于种子激光功率和可扩展性。更一般地说，核心问题是如何在保留 seeded FEL 相干性优势的同时，去掉这些现实瓶颈。",
-    "research.card3.p2":
-      "这一方向的代表性进展之一，是与合作者提出并实验验证了 self-modulation seeded FEL 机制。更广泛地，这一研究也关注 self-modulation HGHG 及相关机制是否能够支持紧凑型、高平均功率 EUV-FEL，以及更一般意义上的高重复频率相干FEL发展。",
-    "research.card4.title": "AI for Science",
-    "research.card4.p1":
-      "加速器和FEL系统已经高度高维且强非线性，单靠人工调节或暴力扫描越来越不现实。如果我们希望光源系统更自适应、更精确可控，那么智能优化必须成为物理工作流的一部分。",
-    "research.card4.p2":
-      "这一方向使用贝叶斯优化、机器学习和物理约束算法来处理机器研究、FEL设计和运行优化问题，尤其关注这些方法如何同时提升物理理解和实际可控性。",
-    "papers.eyebrow": "论文",
-    "papers.title": "近期论文",
-    "papers.intro":
-      "近期工作。",
-    "visuals.eyebrow": "图像",
-    "visuals.title": "研究图像",
-    "visuals.intro":
-      "与近期工作相关的部分封面与概念图像。",
-    "visuals.card1.source": "Nature Photonics 2024",
-    "visuals.card1.title": "阿秒 XFEL",
-    "visuals.card1.text":
-      "对应超高功率硬X射线阿秒脉冲产生的概念图像。",
-    "visuals.card2.source": "APN 2023",
-    "visuals.card2.title": "Self-seeded OAM",
-    "visuals.card2.text":
-      "对应携带轨道角动量的结构化X射线脉冲图像。",
-    "visuals.card3.source": "PRL 2021 / APN 2023",
-    "visuals.card3.title": "Self-modulation HGHG",
-    "visuals.card3.text":
-      "围绕 self-modulation seeded FEL 与相干谐波控制的图像表达。",
-    "visuals.card4.source": "Advanced Photonics 2021",
-    "visuals.card4.title": "Laser-beam interaction",
-    "visuals.card4.text":
-      "对应 dipole magnet 中 laser-beam interaction 的概念图像。",
-    "awards.eyebrow": "荣誉",
-    "awards.title": "部分荣誉",
-    "awards.a1": "中国核学会自然科学一等奖",
-    "awards.a2": "European XFEL Young Scientist Award",
-    "awards.a3": "Young Investigator FEL Prize",
-    "awards.a4": "中国科学院优秀博士学位论文奖",
-    "awards.a5": "中国光学十大进展",
-    "awards.a6": "中国科学院院长特别奖",
-    "coverage.title": "媒体报道",
-    "contact.eyebrow": "联系",
-    "contact.title": "联系方式与学术主页",
-    "contact.intro":
-      "用于学术交流与合作联系。",
-    "contact.card1Title": "电子邮件",
-    "contact.card1Text":
-      "学术交流联系。",
-    "contact.emailButton": "打开邮件",
-    "contact.card2Title": "单位",
-    "contact.card2Text": "DESY MXL组，德国汉堡",
-    "contact.card3Title": "主页与链接",
-    "footer.tagline": "阿秒 XFEL 及其未来",
-  },
-};
-
-function setHeaderState() {
-  if (!header) {
-    return;
-  }
-
-  header.classList.toggle("is-scrolled", window.scrollY > 12);
-}
-
-function closeNav() {
-  if (!nav || !navToggle) {
-    return;
-  }
-
-  nav.classList.remove("is-open");
-  navToggle.setAttribute("aria-expanded", "false");
-}
-
-function openNav() {
-  if (!nav || !navToggle) {
-    return;
-  }
-
-  nav.classList.add("is-open");
-  navToggle.setAttribute("aria-expanded", "true");
-}
-
-function resolveInitialLanguage() {
-  const stored = window.localStorage.getItem(LANGUAGE_KEY);
-  if (stored === "en" || stored === "zh") {
-    return stored;
-  }
-
-  return navigator.language.toLowerCase().startsWith("zh") ? "zh" : "en";
-}
-
-function applyTranslations(language) {
-  const locale = translations[language] ?? translations.en;
-
-  translatableNodes.forEach((node) => {
-    const key = node.dataset.i18n;
-    if (!key || !(key in locale)) {
-      return;
-    }
-    node.textContent = locale[key];
-  });
-
-  ariaLabelNodes.forEach((node) => {
-    const key = node.dataset.i18nAriaLabel;
-    if (!key || !(key in locale)) {
-      return;
-    }
-    node.setAttribute("aria-label", locale[key]);
-  });
-
-  document.title = locale["meta.title"];
-  if (descriptionMeta) {
-    descriptionMeta.setAttribute("content", locale["meta.description"]);
-  }
-
-  document.documentElement.lang = language === "zh" ? "zh-CN" : "en";
-  document.documentElement.dataset.language = language;
-
-  langButtons.forEach((button) => {
-    const active = button.dataset.langButton === language;
-    button.setAttribute("aria-pressed", active ? "true" : "false");
-  });
-}
-
-function setLanguage(language) {
-  const nextLanguage = language === "zh" ? "zh" : "en";
-  applyTranslations(nextLanguage);
-  window.localStorage.setItem(LANGUAGE_KEY, nextLanguage);
-  closeNav();
-}
-
-if (navToggle && nav) {
-  navToggle.addEventListener("click", () => {
-    const isOpen = nav.classList.contains("is-open");
-    if (isOpen) {
-      closeNav();
-      return;
-    }
-    openNav();
-  });
-}
-
-navLinks.forEach((link) => {
-  link.addEventListener("click", () => {
-    closeNav();
-  });
+// The English fallback and Chinese translation live beside one another in the HTML.
+const translatable = [...document.querySelectorAll("[data-zh]")].map(node => ({
+  node, en: node.textContent, zh: node.dataset.zh,
+}));
+const labels = [...document.querySelectorAll("[data-label-zh], [data-alt-zh]")].map(node => {
+  const name = node.hasAttribute("data-alt-zh") ? "alt" : "aria-label";
+  return { node, name, en: node.getAttribute(name), zh: node.dataset.altZh || node.dataset.labelZh };
 });
+const description = document.querySelector('meta[name="description"]');
+const enTitle = document.title;
+const enDescription = description.content;
 
-langButtons.forEach((button) => {
+function setMenu(open) {
+  menu.setAttribute("aria-expanded", String(open));
+  nav.classList.toggle("open", open);
+}
+
+function setLanguage(lang) {
+  const chinese = lang === "zh";
+  root.lang = chinese ? "zh-CN" : "en";
+  for (const item of translatable) item.node.textContent = item[lang];
+  for (const item of labels) item.node.setAttribute(item.name, item[lang]);
+  for (const button of languages) {
+    button.setAttribute("aria-pressed", String(button.dataset.langButton === lang));
+  }
+  document.title = chinese ? "颜佳伟 | 阿秒 X 射线与自由电子激光" : enTitle;
+  description.content = chinese
+    ? "颜佳伟，德国电子同步加速器研究所（DESY）科学家。研究方向包括硬 X 射线阿秒脉冲、X 射线时空整形和种子型自由电子激光。"
+    : enDescription;
+  setMenu(false);
+}
+
+let initial = navigator.language.toLowerCase().startsWith("zh") ? "zh" : "en";
+try {
+  const stored = localStorage.getItem(preference);
+  if (stored === "zh" || stored === "en") initial = stored;
+} catch { /* Private browsing can disable local storage. */ }
+setLanguage(initial);
+
+for (const button of languages) {
   button.addEventListener("click", () => {
-    setLanguage(button.dataset.langButton ?? "en");
+    const lang = button.dataset.langButton;
+    setLanguage(lang);
+    try { localStorage.setItem(preference, lang); } catch { /* Optional preference. */ }
+  });
+}
+
+menu.addEventListener("click", event => {
+  const opening = !nav.classList.contains("open");
+  setMenu(opening);
+  if (opening && event.detail === 0) navigation[0].focus();
+});
+document.addEventListener("click", event => {
+  if (!menu.contains(event.target)) setMenu(false);
+});
+document.addEventListener("focusin", event => {
+  if (!bar.contains(event.target)) setMenu(false);
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && nav.classList.contains("open")) {
+    setMenu(false);
+    menu.focus();
+  }
+});
+window.matchMedia("(min-width: 861px)").addEventListener("change", () => setMenu(false));
+
+const sections = navigation.map(link => document.querySelector(link.hash));
+let currentSection;
+function updateNavigation() {
+  const bottom = window.scrollY + window.innerHeight >= root.scrollHeight - 3;
+  const line = bar.offsetHeight + Math.min(window.innerHeight * 0.19, 150);
+  const position = bottom ? sections.length - 1
+    : sections.reduce((last, section, i) => section.getBoundingClientRect().top <= line ? i : last, -1);
+  if (position === currentSection) return;
+  currentSection = position;
+  for (const [i, link] of navigation.entries()) {
+    if (i === position) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  }
+}
+window.addEventListener("scroll", updateNavigation, { passive: true });
+window.addEventListener("resize", updateNavigation);
+
+// Each research topic has one matching illustration. On narrow screens the
+// illustration stays inside the open topic so it never scrolls out of context.
+const topics = [...document.querySelectorAll(".topic")];
+const plates = [...document.querySelectorAll(".plate")];
+const gallery = document.querySelector(".plates");
+const narrow = window.matchMedia("(max-width: 860px)");
+let selected = 0;
+let visiblePlate = 0;
+function showTopic(index) {
+  selected = index;
+  if (index >= 0) visiblePlate = index;
+  topics.forEach((topic, i) => {
+    const active = i === selected;
+    topic.toggleAttribute("data-current", active);
+    topic.querySelector("button").setAttribute("aria-expanded", String(active));
+    topic.querySelector(".topic-text").hidden = !active;
+    plates[i].hidden = i !== visiblePlate;
+  });
+}
+function arrangeIllustrations() {
+  plates.forEach((plate, i) => {
+    const target = narrow.matches ? topics[i].querySelector(".topic-text") : gallery;
+    target.appendChild(plate);
+  });
+}
+topics.forEach((topic, i) => {
+  const button = topic.querySelector("button");
+  button.addEventListener("click", () => {
+    showTopic(selected === i ? -1 : i);
+    if (button.getBoundingClientRect().top < bar.offsetHeight) {
+      button.scrollIntoView({ block: "start", behavior: "instant" });
+    }
   });
 });
-
-document.addEventListener("click", (event) => {
-  if (!nav || !navToggle) {
+function visitAnchor() {
+  if (location.hash === "#visuals") {
+    if (selected < 0) showTopic(visiblePlate);
+    if (narrow.matches) plates[selected].scrollIntoView({ block: "center" });
     return;
   }
-
-  const target = event.target;
-  if (!(target instanceof Node)) {
-    return;
+  const i = topics.findIndex(topic => "#" + topic.querySelector(".topic-text").id === location.hash);
+  if (i !== -1) {
+    showTopic(i);
+    topics[i].scrollIntoView({ block: "start" });
   }
+}
+showTopic(selected);
+arrangeIllustrations();
+narrow.addEventListener("change", arrangeIllustrations);
+window.addEventListener("hashchange", visitAnchor);
+if (location.hash) requestAnimationFrame(visitAnchor);
 
-  if (!nav.contains(target) && !navToggle.contains(target)) {
-    closeNav();
-  }
+for (const plate of plates) {
+  plate.querySelector("button").addEventListener("click", () => {
+    const source = plate.querySelector("img");
+    const large = viewer.querySelector("img");
+    large.src = source.src;
+    large.alt = source.alt;
+    viewer.querySelector("p").textContent = source.alt + " · " + plate.querySelector("cite").textContent;
+    viewer.showModal();
+  });
+}
+viewer.querySelector("button").addEventListener("click", () => viewer.close());
+viewer.addEventListener("click", event => {
+  if (event.target === viewer) viewer.close();
 });
 
-if (prefersReducedMotion.matches) {
-  revealItems.forEach((item) => item.classList.add("revealed"));
-} else {
-  revealItems.forEach((item, index) => {
-    item.style.setProperty("--reveal-delay", `${Math.min(index * 0.04, 0.32)}s`);
-  });
-
-  const revealObserver = new IntersectionObserver(
-    (entries, observer) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) {
-          return;
-        }
-        entry.target.classList.add("revealed");
-        observer.unobserve(entry.target);
-      });
-    },
-    {
-      threshold: 0.15,
-      rootMargin: "0px 0px -8% 0px",
-    },
-  );
-
-  revealItems.forEach((item) => revealObserver.observe(item));
-}
-
-if (sections.length > 0) {
-  const sectionObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) {
-          return;
-        }
-
-        const id = `#${entry.target.id}`;
-        navLinks.forEach((link) => {
-          const current = link.getAttribute("href") === id;
-          if (current) {
-            link.setAttribute("aria-current", "true");
-          } else {
-            link.removeAttribute("aria-current");
-          }
-        });
-      });
-    },
-    {
-      threshold: 0.45,
-      rootMargin: "-10% 0px -45% 0px",
-    },
-  );
-
-  sections.forEach((section) => sectionObserver.observe(section));
-}
-
-if (emailTrigger) {
-  emailTrigger.addEventListener("click", () => {
-    const codePoints = [
-      106, 105, 97, 119, 101, 105, 46, 121, 97, 110, 64, 100, 101, 115, 121,
-      46, 100, 101,
-    ];
-    const email = String.fromCharCode(...codePoints);
-    const subject = encodeURIComponent("Website contact");
-    window.location.href = `mailto:${email}?subject=${subject}`;
+document.querySelector("[data-year]").textContent = new Date().getFullYear();
+for (const button of document.querySelectorAll("[data-email-trigger]")) {
+  button.addEventListener("click", () => {
+    const address = String.fromCharCode(106, 105, 97, 119, 101, 105, 46, 121, 97, 110, 64, 100, 101, 115, 121, 46, 100, 101);
+    location.href = "mailto:" + address + "?subject=" + encodeURIComponent("Website contact");
   });
 }
 
-const yearNode = document.querySelector("[data-year]");
-if (yearNode) {
-  yearNode.textContent = new Date().getFullYear();
+// Decorative line drawing. Two Gaussian envelopes set the amplitude of the
+// projected curves. The drawing is not a measurement or a simulated field.
+function drawPulsePair(canvas) {
+  const width = Math.min(2560, Math.round(canvas.clientWidth * window.devicePixelRatio));
+  if (!width) return;
+  const lines = Math.min(64, Math.max(34, Math.round(width / 9)));
+  canvas.width = width;
+  canvas.height = Math.round(width * 5 / 8);
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  ctx.scale(canvas.width / 800, canvas.height / 500);
+  ctx.translate(398, 253);
+  ctx.rotate(-0.27);
+  const ink = ctx.createLinearGradient(-407, 0, 407, 0);
+  ink.addColorStop(0, "#11265c00");
+  ink.addColorStop(0.125, "#143d9b40");
+  ink.addColorStop(0.3, "#122e81");
+  ink.addColorStop(0.54, "#0a409c");
+  ink.addColorStop(0.78, "#1d58c9");
+  ink.addColorStop(0.91, "#1f50b688");
+  ink.addColorStop(1, "#164adf00");
+  ctx.strokeStyle = ink;
+  ctx.lineWidth = 82 / lines;
+  const envelope = x => 154 * Math.exp(-(((x + 134) / 91) ** 2))
+    + 181 * Math.exp(-(((x - 121) / 93) ** 2));
+  for (let i = lines; i >= 0; i--) {
+    ctx.beginPath();
+    for (let x = -410; x <= 410; x += 1.2) {
+      const phase = 0.034 * x + i / lines * Math.PI * 1.02;
+      const r = envelope(x);
+      ctx.lineTo(x + 0.48 * r * Math.cos(phase), r * Math.sin(phase));
+    }
+    ctx.globalAlpha = 0.98 - 0.7 * i / lines;
+    ctx.stroke();
+  }
 }
-
-window.addEventListener("scroll", setHeaderState, { passive: true });
+const canvas = document.querySelector(".frontispiece canvas");
+drawPulsePair(canvas);
 window.addEventListener("resize", () => {
-  if (window.innerWidth > 860) {
-    closeNav();
+  if (canvas.width !== Math.min(2560, Math.round(canvas.clientWidth * window.devicePixelRatio))) {
+    drawPulsePair(canvas);
   }
 });
-
-applyTranslations(resolveInitialLanguage());
-setHeaderState();
+root.classList.add("ready");
+updateNavigation();
