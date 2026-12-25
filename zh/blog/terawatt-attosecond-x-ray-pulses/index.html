@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>欧洲 XFEL 的太瓦级阿秒硬 X 射线脉冲 | 颜佳伟</title>
+    <title>欧洲 XFEL 的太瓦级阿秒硬 X 射线脉冲 | AttoXFEL</title>
     <meta name="description" content="让密集的电子束团自己压缩自己，我们在欧洲 XFEL 产生了约 200 阿秒、峰值功率达太瓦量级的硬 X 射线脉冲。">
     <meta name="theme-color" content="#173160">
     <link rel="canonical" href="https://www.attoxfel.com/zh/blog/terawatt-attosecond-x-ray-pulses/">
@@ -11,7 +11,7 @@
     <link rel="alternate" hreflang="zh-CN" href="https://www.attoxfel.com/zh/blog/terawatt-attosecond-x-ray-pulses/">
     <link rel="alternate" hreflang="x-default" href="https://www.attoxfel.com/blog/terawatt-attosecond-x-ray-pulses/">
     <meta property="og:type" content="article">
-    <meta property="og:title" content="欧洲 XFEL 的太瓦级阿秒硬 X 射线脉冲 | 颜佳伟">
+    <meta property="og:title" content="欧洲 XFEL 的太瓦级阿秒硬 X 射线脉冲 | AttoXFEL">
     <meta property="og:description" content="让密集的电子束团自己压缩自己，我们在欧洲 XFEL 产生了约 200 阿秒、峰值功率达太瓦量级的硬 X 射线脉冲。">
     <meta property="og:image" content="https://www.attoxfel.com/images/share.jpg">
     <meta property="og:url" content="https://www.attoxfel.com/zh/blog/terawatt-attosecond-x-ray-pulses/">
@@ -63,10 +63,12 @@
           <p>X 射线自由电子激光由一台加速器和一长排磁铁组成，这排磁铁叫作波荡器。接近光速的电子束团在其中左右摆动，发出 X 射线。束团里只要足够密集的部分都会发光，通常情况下，这几乎是整个束团，闪光会持续几十飞秒。它的光谱像一片密林，有二十多根细尖峰，说明束团的许多部分在各自独立地发光。</p>
           <p>要得到阿秒闪光，就只能让极小的一段电子发光。常见的做法是只用很少的电子，再把它们狠狠压缩。这样做可行，但电子少，光子也少。此前的硬 X 射线阿秒脉冲只有几微焦，最多十微焦左右，每秒最多约一百次。对许多实验来说，光太弱，次数也太少。</p>
           <h2>把“麻烦”变成工具</h2>
+          <p>这个方法是我从 2021 年的<a href="/zh/blog/self-modulation-seeded-x-ray-laser/">自调制工作</a>出发构思的。在那项实验中，弱激光先在电子束上留下很浅的花纹，电子发出的光再反过来作用于电子束，把花纹加深。这一次的思路是一致的：先给电子束一个起点，再让它自己产生的场去放大。</p>
           <p>我们保留了较多的电子，电荷量为 250 皮库，改变的是束团的形状。通过调节加速器前段的射频场，我们让束团前端形成一个密集的尖峰。</p>
           <p>电子之间互相排斥。在这样的尖峰里，排斥力很强：靠前的电子被往前推，能量升高；靠后的电子被往回拉，能量降低。束团经过弯转磁铁时发出的辐射，还会进一步加大这种差别。能量沿着束团前后变化，叫作“啁啾”。这里的啁啾是电子束自己产生的，所以我们把这种方法叫作“自啁啾”。平时，过大的啁啾是个麻烦，调机时总要设法压低。</p>
           <figure class="paper wide"><a href="/images/papers/terawatt-1.webp" aria-label="查看大图"><img src="/images/papers/terawatt-1.webp" width="2000" height="840" loading="lazy" alt="加速器布局和模拟得到的电子束。束团先形成密集的尖峰（a），尖峰自己积累起能量啁啾（b），波荡器之前的弧区再把它压短（c）。d 和 e 是一个模拟脉冲及其光谱。"></a><figcaption>加速器布局和模拟得到的电子束。束团先形成密集的尖峰（a），尖峰自己积累起能量啁啾（b），波荡器之前的弧区再把它压短（c）。d 和 e 是一个模拟脉冲及其光谱。 <span>图源：<a href="https://doi.org/10.1038/s41566-024-01566-0" rel="noopener noreferrer" target="_blank"><i>Nature Photonics</i> 18, 1293 (2024)</a>，图 1，<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer" target="_blank">CC BY 4.0</a>。</span></figcaption></figure>
           <p>但啁啾可以转化为压缩。在进入波荡器之前，欧洲 XFEL 的电子束要经过一段弧形束线，它原本只负责把束流引到相应的隧道。我们调整了其中四极磁铁的参数，让能量高的电子走稍长一点的路。于是尖峰前端的电子落后一些，后端的电子赶上来，尖峰就在发光之前变得更短、更密。束团的其余部分则略微偏离轴线进入波荡器，几乎不贡献光。</p>
+          <p>可以说，自啁啾就是单个电流尖峰尺度上的自调制。在自调制中，每个激光波长内的电子都被电子束自己产生的场加上一段啁啾，再由磁铁压缩成一片薄层，整个束团里有许多这样的薄层。自啁啾把同样的过程用在一个孤立的尖峰上，得到的就是一个孤立的阿秒脉冲。</p>
           <h2>从光谱读出脉宽</h2>
           <p>我们逐发测量了 X 射线的光谱。光谱里的尖峰越少，脉冲就越短。常规运行时有二十多根；自啁啾之后只剩四五根；再把弧段调到压缩状态，大多数脉冲只有一两根，其中 31% 恰好是一根。</p>
           <figure class="paper"><a href="/images/papers/terawatt-2.webp" aria-label="查看大图"><img src="/images/papers/terawatt-2.webp" width="2000" height="1357" loading="lazy" alt="实测光谱：常规运行（上）、自啁啾之后（中）、再经弧区压缩之后（下）。从左到右依次为连续 100 个脉冲、一个典型脉冲，以及不同尖峰数目出现的比例。"></a><figcaption>实测光谱：常规运行（上）、自啁啾之后（中）、再经弧区压缩之后（下）。从左到右依次为连续 100 个脉冲、一个典型脉冲，以及不同尖峰数目出现的比例。 <span>图源：<a href="https://doi.org/10.1038/s41566-024-01566-0" rel="noopener noreferrer" target="_blank"><i>Nature Photonics</i> 18, 1293 (2024)</a>，图 2，<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer" target="_blank">CC BY 4.0</a>。</span></figcaption></figure>
