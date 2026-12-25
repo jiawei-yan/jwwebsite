@@ -17,7 +17,7 @@ const description = document.querySelector('meta[name="description"]');
 const english = { title: document.title, description: description.content };
 const chinese = {
   title: "颜佳伟 | X 射线脉冲操控与阿秒科学",
-  description: "颜佳伟，德国 DESY 科学家。从加速器物理和自由电子激光物理出发，实现对 X 射线脉冲的完全操控，探索 XFEL 的前沿科学应用，尤其是阿秒科学。",
+  description: "颜佳伟，德国 DESY 科学家。从加速器物理和自由电子激光物理出发，实现对 X 射线脉冲的完全操控，用阿秒科学探测和操控物质，并借助人工智能加速这些研究。",
 };
 
 function setMenu(open) {
