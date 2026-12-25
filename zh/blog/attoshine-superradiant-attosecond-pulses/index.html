@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AttoSHINE：为 SHINE 设计太瓦级阿秒 X 射线脉冲 | 颜佳伟</title>
+    <meta name="description" content="SHINE 的束线怎样设置才能产生太瓦级阿秒 X 射线脉冲，以及为什么饱和之后的超辐射决定了脉冲的功率和长度。">
+    <meta name="theme-color" content="#173160">
+    <link rel="canonical" href="https://www.attoxfel.com/zh/blog/attoshine-superradiant-attosecond-pulses/">
+    <link rel="alternate" hreflang="en" href="https://www.attoxfel.com/blog/attoshine-superradiant-attosecond-pulses/">
+    <link rel="alternate" hreflang="zh-CN" href="https://www.attoxfel.com/zh/blog/attoshine-superradiant-attosecond-pulses/">
+    <link rel="alternate" hreflang="x-default" href="https://www.attoxfel.com/blog/attoshine-superradiant-attosecond-pulses/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="AttoSHINE：为 SHINE 设计太瓦级阿秒 X 射线脉冲 | 颜佳伟">
+    <meta property="og:description" content="SHINE 的束线怎样设置才能产生太瓦级阿秒 X 射线脉冲，以及为什么饱和之后的超辐射决定了脉冲的功率和长度。">
+    <meta property="og:image" content="https://www.attoxfel.com/images/share.jpg">
+    <meta property="og:url" content="https://www.attoxfel.com/zh/blog/attoshine-superradiant-attosecond-pulses/">
+    <meta property="og:locale" content="zh_CN">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/images/mark.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&amp;display=swap">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"为 SHINE 设计太瓦级阿秒脉冲","alternativeHeadline":"AttoSHINE：为 SHINE 设计太瓦级阿秒 X 射线脉冲","description":"SHINE 的束线怎样设置才能产生太瓦级阿秒 X 射线脉冲，以及为什么饱和之后的超辐射决定了脉冲的功率和长度。","inLanguage":"zh-CN","url":"https://www.attoxfel.com/zh/blog/attoshine-superradiant-attosecond-pulses/","mainEntityOfPage":"https://www.attoxfel.com/zh/blog/attoshine-superradiant-attosecond-pulses/","datePublished":"2026-12-25","dateModified":"2026-12-25","image":"https://www.attoxfel.com/images/share.jpg","author":{"@type":"Person","name":"Jiawei Yan","alternateName":"颜佳伟","url":"https://www.attoxfel.com/","affiliation":{"@type":"Organization","name":"Deutsches Elektronen-Synchrotron DESY"}},"citation":{"@type":"ScholarlyArticle","name":"AttoSHINE: Generation of continuous-wave terawatt-scale attosecond X-ray pulses at SHINE","sameAs":"https://doi.org/10.34133/ultrafastscience.0143","isPartOf":{"@type":"Periodical","name":"Ultrafast Science"}}}</script>
+    <script defer src="/blog.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">跳到正文</a>
+    <header class="masthead">
+      <div class="wrap bar">
+        <a class="wordmark" href="/">AttoXFEL</a>
+        <nav id="navigation" aria-label="主导航">
+          <a href="/#control">脉冲操控</a>
+          <a href="/#science">阿秒科学</a>
+          <a href="/#papers">论文</a>
+          <a href="/zh/blog/" aria-current="true">博客</a>
+          <a href="/#about">简介</a>
+          <a href="/#press">报道</a>
+        </nav>
+        <div class="language" role="group" aria-label="语言"><a href="/blog/attoshine-superradiant-attosecond-pulses/" lang="en" hreflang="en">EN</a> <a href="/zh/blog/attoshine-superradiant-attosecond-pulses/" lang="zh-CN" aria-current="true">中文</a></div>
+        <button class="menu" type="button" aria-controls="navigation" aria-expanded="false">菜单</button>
+      </div>
+    </header>
+
+    <main id="content">
+      <article class="wrap post">
+        <header>
+          <h1>为 SHINE 设计<wbr>太瓦级阿秒脉冲</h1>
+          <p class="lead">我们为上海的 X 射线激光装置 SHINE 设计了一种阿秒运行模式，只使用规划中已有的设备。脉冲的好坏取决于两件事：电子在进入波荡器之前怎样压缩，以及光在通常的饱和点之后还能继续增长多远。</p>
+          <p class="byline">颜佳伟，2026 年 12 月</p>
+        </header>
+        <aside aria-label="对应论文">
+          <h2>对应论文</h2>
+          <p lang="en"><a href="https://doi.org/10.34133/ultrafastscience.0143" target="_blank" rel="noopener noreferrer">AttoSHINE: Generation of continuous-wave terawatt-scale attosecond X-ray pulses at SHINE</a></p>
+          <p class="where"><cite lang="en">Ultrafast Science</cite> 6, 0143 (2026)</p>
+          <p class="role">共同通讯作者</p>
+          <p><a href="https://arxiv.org/abs/2506.07213" target="_blank" rel="noopener noreferrer">arXiv:2506.07213</a></p>
+        </aside>
+        <div class="text">
+          <p>阿秒 X 射线脉冲来自电子束团中一个又短又密的尖峰。我们在汉堡已经证明，这样的尖峰可以<a href="/zh/blog/terawatt-attosecond-x-ray-pulses/">借助自身的场来压缩自己</a>。电子互相排斥，电流峰前方的电子能量升高，后方的电子能量降低。接下来只要有一段磁铁，使电子走过的路程随能量而变，就能把这种能量差变成压缩。</p>
+          <p>SHINE 的束线与汉堡不同，设计中每个束团的电荷量为 100 皮库，而我们在汉堡用的是 250 皮库。我们要回答的是：这台机器应该怎样设置，又应该追求什么样的尖峰。</p>
+          <figure class="paper wide"><a href="/images/papers/attoshine-1.webp" aria-label="查看大图"><img src="/images/papers/attoshine-1.webp" width="2000" height="812" loading="lazy" alt="AttoSHINE 布局。L1 到 L4 是加速段，LH 工作在三倍频率，BC1 和 BC2 压缩束团，LTU1 把束团横向引到波荡器 FEL1。方框内是这段弯转束线的磁铁排布。"></a><figcaption>AttoSHINE 布局。L1 到 L4 是加速段，LH 工作在三倍频率，BC1 和 BC2 压缩束团，LTU1 把束团横向引到波荡器 FEL1。方框内是这段弯转束线的磁铁排布。 <span>图源：<a href="https://arxiv.org/abs/2506.07213" rel="noopener noreferrer" target="_blank">arXiv:2506.07213</a>，图 2。</span></figcaption></figure>
+          <h2>先做出合适的尖峰</h2>
+          <p>束团的形状在加速器前段就已决定。我们调节前几段加速腔 L1、LH 和 L2 的相位，让能量沿束团呈弯曲分布，再经过两级磁压缩，形成电流尖峰。这时尖峰长约 10 飞秒，电流 6 千安。它还不是最后发光的那个尖峰，它的任务是在后面加速到 8.7 GeV 的途中积累能量差。</p>
+          <figure class="paper wide"><a href="/images/papers/attoshine-2.webp" aria-label="查看大图"><img src="/images/papers/attoshine-2.webp" width="1516" height="622" loading="lazy" alt="自啁啾的原理。彩色图是电子能量沿束团的分布，灰线是电流，左侧为束团前端。磁压缩之后出现尖峰（a），尖峰自身的场给它加上能量啁啾（b），再由弯转段把它压短（c）。"></a><figcaption>自啁啾的原理。彩色图是电子能量沿束团的分布，灰线是电流，左侧为束团前端。磁压缩之后出现尖峰（a），尖峰自身的场给它加上能量啁啾（b），再由弯转段把它压短（c）。 <span>图源：<a href="https://arxiv.org/abs/2506.07213" rel="noopener noreferrer" target="_blank">arXiv:2506.07213</a>，图 1。</span></figcaption></figure>
+          <p>相位必须很准，LH 的相位改变 0.1 度，峰值电流就会变化约 1 千安。换一组相位，尖峰会出现在束团靠近尾部的位置，而不是前端。这适合多级放大的方案，因为光随后会向前移到新鲜的电子上。</p>
+          <h2>只压缩，不错位</h2>
+          <p>在加速器与波荡器之间，电子束要经过一对方向相反的弯转段，横向平移一段距离。通常这一段会调成让不同能量的电子用时相同，我们需要的恰好相反。描述路程随能量变化快慢的量叫作 R<sub>56</sub>，它必须足够大。</p>
+          <p>这往往带来副作用：能给出大 R<sub>56</sub> 的磁铁参数，也会把不同能量的电子送到不同的横向位置。在汉堡，我们接受了这一点，它甚至有助于抑制束团其余部分发光，但也让尖峰更难准确地穿过波荡器。对 SHINE，我们希望把这两种效应分开。我们关掉平时用来补偿路程差的一小组磁铁，放宽聚焦上的一个条件，再调节弯转段里的四极磁铁。这样 R<sub>56</sub> 可以达到 2.1 毫米，而不同能量的电子离开弯转段时仍在同一条直线上。</p>
+          <figure class="paper wide"><a href="/images/papers/attoshine-3.webp" aria-label="查看大图"><img src="/images/papers/attoshine-3.webp" width="2000" height="1022" loading="lazy" alt="弯转段的磁聚焦结构，调整前（a）与调整后（b）。虚线表示不同能量的电子横向错开的程度，两种情况下最后都回到零。下图为 R56：原设计最后为零，新设计为 2.1 毫米。"></a><figcaption>弯转段的磁聚焦结构，调整前（a）与调整后（b）。虚线表示不同能量的电子横向错开的程度，两种情况下最后都回到零。下图为 R<sub>56</sub>：原设计最后为零，新设计为 2.1 毫米。 <span>图源：<a href="https://arxiv.org/abs/2506.07213" rel="noopener noreferrer" target="_blank">arXiv:2506.07213</a>，图 3。</span></figcaption></figure>
+          <p>阿秒模式只用到其中一部分：尖峰在前端时为 0.38 毫米，在尾部时约为 0.6 毫米。压得更狠并不一定更好，因为电子在弯转时发出的辐射会扰动尖峰，并增大能散。在这组参数下，前端尖峰达到 14 千安，长 2.6 飞秒；尾部尖峰达到 16 千安，长 1.9 飞秒。</p>
+          <h2>饱和之后的光</h2>
+          <p>在波荡器里，光先按指数增长。对普通的 X 射线激光来说，电子有序地交出它们所能给的能量之后，增长就到头了，这叫作饱和。</p>
+          <p>足够强的阿秒脉冲可以继续往前走。它的场非常强，遇到的电子很快把能量交给脉冲前沿，而脉冲后沿又把能量还给电子。前沿不断增长，后沿不断被削去，脉冲于是同时变强、变短，峰值的移动速度也接近光速。这就是超辐射。</p>
+          <figure class="paper tall"><a href="/images/papers/attoshine-4.webp" aria-label="查看大图"><img src="/images/papers/attoshine-4.webp" width="2000" height="1857" loading="lazy" alt="一个 6 keV 模拟脉冲在波荡器中的演化。（a）脉冲在时间上的位置，功率在每个位置分别归一化。（b）峰值功率（蓝）与脉宽（红）。（c、d）脉冲在开始变短的 c 点和在波荡器出口 d 点的形状。"></a><figcaption>一个 6 keV 模拟脉冲在波荡器中的演化。（a）脉冲在时间上的位置，功率在每个位置分别归一化。（b）峰值功率（蓝）与脉宽（红）。（c、d）脉冲在开始变短的 c 点和在波荡器出口 d 点的形状。 <span>图源：<a href="https://arxiv.org/abs/2506.07213" rel="noopener noreferrer" target="_blank">arXiv:2506.07213</a>，图 10。</span></figcaption></figure>
+          <p>在图中这个模拟脉冲里，转折出现在大约 25 米处。那时脉冲长 202 阿秒，功率不到 15 吉瓦；到波荡器出口，它只剩 94 阿秒，功率超过 1 太瓦。也就是说，几乎全部功率都是在指数增长结束之后获得的。</p>
+          <p>过去，这一阶段大多是在多级方案中讨论的。在我们的模拟里，从噪声起步的单级波荡器中同样会出现超辐射，而且起着核心作用。</p>
+          <h2>工作点应该选在哪里</h2>
+          <p>这也改变了我们对电子束的要求。直觉上，尖峰应该越短越好，其实不然。光比电子快，每经过一个波荡器周期就向前超出一个波长。如果尖峰太短，光在饱和之前就跑出了尖峰，根本进入不了超辐射阶段。</p>
+          <p>所以，尖峰既要有足够高的电流，让光迅速增长，又要有足够的长度，让光能一直与电子重叠。这正是自啁啾方案的长处：它使用电荷量较大的束团，不必在电流和长度之间二选一。后来，我们又<a href="/zh/blog/physics-of-attosecond-x-ray-lasers/">系统研究了这种平衡</a>。</p>
+          <h2>计入实际误差</h2>
+          <p>加速场的微小误差会让尖峰逐个束团发生变化。对每种设计，我们都按照 SHINE 预期的误差模拟了 100 个束团。</p>
+          <p>在 6 keV、尖峰位于前端的情况下，脉冲平均长 308 阿秒，平均峰值功率为 0.79 太瓦。尖峰位于尾部时，脉冲更短、更弱，为 255 阿秒和 0.52 太瓦，对误差也更敏感。最好的脉冲超过 1 太瓦，且短于 100 阿秒；也有少数束团压缩过头，只给出几吉瓦。</p>
+          <figure class="paper wide"><a href="/images/papers/attoshine-5.webp" aria-label="查看大图"><img src="/images/papers/attoshine-5.webp" width="2000" height="996" loading="lazy" alt="6 keV、尖峰位于束团前端、计入实际误差的 100 次模拟：脉宽（a）、峰值功率（b）和两个单独的脉冲（c、d）。"></a><figcaption>6 keV、尖峰位于束团前端、计入实际误差的 100 次模拟：脉宽（a）、峰值功率（b）和两个单独的脉冲（c、d）。 <span>图源：<a href="https://arxiv.org/abs/2506.07213" rel="noopener noreferrer" target="_blank">arXiv:2506.07213</a>，图 8。</span></figcaption></figure>
+          <p>同样的电子束也可以用在第二条波荡器线上，产生软 X 射线。在 1 keV 时，平均得到 469 阿秒和 0.82 太瓦。</p>
+          <h2>这个设计的意义</h2>
+          <p>我们得到了一组具体的工作点，硬 X 射线和软 X 射线都适用，而且不需要新增设备。它说明自啁啾并不依赖汉堡的布局，也说明阿秒 X 射线激光从设计之初就应该围绕超辐射来考虑。</p>
+          <p>目前这些还是模拟结果，下一步是到装置上去试。由于工作点对相位的微小变化很敏感，我们还专门为这种模式训练了<a href="/zh/blog/neural-network-electron-beam/">一个能预测电子束形状的神经网络</a>。</p>
+          <p class="onward"><span>下一篇</span> <a href="/zh/blog/twisted-x-rays-self-seeding/">趁 X 射线还弱时，<wbr>先把它拧成螺旋</a></p>
+          <p class="onward"><a href="/zh/blog/">全部文章</a></p>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div>
+          <h2>联系</h2>
+          <p>德国汉堡 DESY，MXL 组</p>
+          <p><a class="address" href="/#contact" data-email>发送邮件</a></p>
+        </div>
+        <ul role="list">
+          <li><a href="https://scholar.google.com/citations?user=3v1JM90AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a></li>
+          <li><a href="https://www.researchgate.net/profile/Jiawei-Yan-11" target="_blank" rel="noopener noreferrer">ResearchGate</a></li>
+          <li><a href="https://www.linkedin.com/in/jiawei-yan-67090a227/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://www.jwyan.com/" target="_blank" rel="noopener noreferrer">jwyan.com</a></li>
+        </ul>
+        <p class="copyright">© <span data-year>2026</span> Jiawei Yan</p>
+      </div>
+    </footer>
+  </body>
+</html>

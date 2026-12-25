@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>博客：通俗讲解阿秒 X 射线与自由电子激光 | 颜佳伟</title>
+    <meta name="description" content="颜佳伟撰写的通俗文章，讲解阿秒 X 射线脉冲、X 射线自由电子激光以及背后的电子束物理。">
+    <meta name="theme-color" content="#173160">
+    <link rel="canonical" href="https://www.attoxfel.com/zh/blog/">
+    <link rel="alternate" hreflang="en" href="https://www.attoxfel.com/blog/">
+    <link rel="alternate" hreflang="zh-CN" href="https://www.attoxfel.com/zh/blog/">
+    <link rel="alternate" hreflang="x-default" href="https://www.attoxfel.com/blog/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="博客：通俗讲解阿秒 X 射线与自由电子激光 | 颜佳伟">
+    <meta property="og:description" content="颜佳伟撰写的通俗文章，讲解阿秒 X 射线脉冲、X 射线自由电子激光以及背后的电子束物理。">
+    <meta property="og:image" content="https://www.attoxfel.com/images/share.jpg">
+    <meta property="og:url" content="https://www.attoxfel.com/zh/blog/">
+    <meta property="og:locale" content="zh_CN">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/images/mark.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&amp;display=swap">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"博客：通俗讲解阿秒 X 射线与自由电子激光 | 颜佳伟","description":"颜佳伟撰写的通俗文章，讲解阿秒 X 射线脉冲、X 射线自由电子激光以及背后的电子束物理。","inLanguage":"zh-CN","url":"https://www.attoxfel.com/zh/blog/","author":{"@type":"Person","name":"Jiawei Yan","alternateName":"颜佳伟","url":"https://www.attoxfel.com/","affiliation":{"@type":"Organization","name":"Deutsches Elektronen-Synchrotron DESY"}},"blogPost":[{"@type":"BlogPosting","headline":"一次只亮 200 阿秒的闪光灯","url":"https://www.attoxfel.com/zh/blog/terawatt-attosecond-x-ray-pulses/"},{"@type":"BlogPosting","headline":"让铜原子来证明一项强度纪录","url":"https://www.attoxfel.com/zh/blog/record-intensity-attosecond-x-rays/"},{"@type":"BlogPosting","headline":"十年间的各种阿秒方案，一个解释","url":"https://www.attoxfel.com/zh/blog/physics-of-attosecond-x-ray-lasers/"},{"@type":"BlogPosting","headline":"相隔约 700 阿秒、形状不同的两次闪光","url":"https://www.attoxfel.com/zh/blog/attosecond-x-ray-pulse-pairs/"},{"@type":"BlogPosting","headline":"让电子束替激光出力","url":"https://www.attoxfel.com/zh/blog/self-modulation-seeded-x-ray-laser/"},{"@type":"BlogPosting","headline":"为 SHINE 设计太瓦级阿秒脉冲","url":"https://www.attoxfel.com/zh/blog/attoshine-superradiant-attosecond-pulses/"},{"@type":"BlogPosting","headline":"趁 X 射线还弱时，先把它拧成螺旋","url":"https://www.attoxfel.com/zh/blog/twisted-x-rays-self-seeding/"},{"@type":"BlogPosting","headline":"光与电子交换能量的最简单场所","url":"https://www.attoxfel.com/zh/blog/laser-electron-interaction-dipole-magnet/"},{"@type":"BlogPosting","headline":"用一束温和的激光抵达“水窗”","url":"https://www.attoxfel.com/zh/blog/seeded-laser-water-window/"},{"@type":"BlogPosting","headline":"一台加速器，同时供应多种能量","url":"https://www.attoxfel.com/zh/blog/x-ray-laser-several-beam-energies/"},{"@type":"BlogPosting","headline":"教神经网络“看见”电子束","url":"https://www.attoxfel.com/zh/blog/neural-network-electron-beam/"},{"@type":"BlogPosting","headline":"让 X 射线激光同时带上多种“颜色”","url":"https://www.attoxfel.com/zh/blog/large-bandwidth-x-ray-laser/"},{"@type":"BlogPosting","headline":"给电子束一条更平稳的弯路","url":"https://www.attoxfel.com/zh/blog/triple-bend-electron-delay/"}]}</script>
+    <script defer src="/blog.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">跳到正文</a>
+    <header class="masthead">
+      <div class="wrap bar">
+        <a class="wordmark" href="/">AttoXFEL</a>
+        <nav id="navigation" aria-label="主导航">
+          <a href="/#control">脉冲操控</a>
+          <a href="/#science">阿秒科学</a>
+          <a href="/#papers">论文</a>
+          <a href="/zh/blog/" aria-current="page">博客</a>
+          <a href="/#about">简介</a>
+          <a href="/#press">报道</a>
+        </nav>
+        <div class="language" role="group" aria-label="语言"><a href="/blog/" lang="en" hreflang="en">EN</a> <a href="/zh/blog/" lang="zh-CN" aria-current="true">中文</a></div>
+        <button class="menu" type="button" aria-controls="navigation" aria-expanded="false">菜单</button>
+      </div>
+    </header>
+
+    <main id="content">
+      <div class="wrap block aside index">
+        <header>
+          <h1>博客</h1>
+          <p class="lead">用通俗的语言讲我的论文：为什么做、怎么做、得到了什么，还有哪些问题没有解决。</p>
+        </header>
+        <div>
+          <a class="cover" href="/zh/blog/terawatt-attosecond-x-ray-pulses/" tabindex="-1" aria-hidden="true"><img src="/images/attosecond-generation.webp" width="1800" height="1191" alt=""></a>
+          <ol class="posts" role="list">
+            <li>
+              <h2><a href="/zh/blog/terawatt-attosecond-x-ray-pulses/">一次只亮 200 阿秒的<wbr>闪光灯</a></h2>
+              <p>让密集的电子束团自己压缩自己，我们在欧洲 XFEL 产生了约 200 阿秒、峰值功率达太瓦量级的硬 X 射线脉冲。这篇文章用通俗的语言讲解其中的原理和结果。</p>
+              <p class="where"><cite lang="en">Nature Photonics</cite> 2024</p>
+            </li>
+            <li>
+              <h2><a href="/zh/blog/record-intensity-attosecond-x-rays/">让铜原子来证明<wbr>一项强度纪录</a></h2>
+              <p>我们把欧洲 XFEL 的硬 X 射线阿秒脉冲聚焦到 2.1 × 10<sup>20</sup> W/cm<sup>2</sup> 的强度，并利用铜原子发出的 X 射线来检验这一结果。</p>
+              <p class="where"><cite lang="en">Optica</cite> 2026</p>
+            </li>
+            <li>
+              <h2><a href="/zh/blog/physics-of-attosecond-x-ray-lasers/">十年间的各种阿秒方案，<wbr>一个解释</a></h2>
+              <p>为什么更长的电子尖峰反而能产生更短、更强的 X 射线脉冲？这篇文章讲解电子束如何决定阿秒 XFEL 脉冲的脉宽、功率和干净程度。</p>
+              <p class="where"><cite lang="en">Physical Review Accelerators and Beams</cite> 2026</p>
+            </li>
+            <li>
+              <h2><a href="/zh/blog/attosecond-x-ray-pulse-pairs/">相隔约 700 阿秒、<wbr>形状不同的两次闪光</a></h2>
+              <p>我们提出一种 X 射线自由电子激光方案，可以产生相隔约 700 阿秒的两个阿秒脉冲，前一个波前扭转，后一个不扭转。</p>
+              <p class="where"><cite lang="en">Physical Review Letters</cite> 2026</p>
+            </li>
+            <li>
+              <h2><a href="/zh/blog/self-modulation-seeded-x-ray-laser/">让电子束<wbr>替激光出力</a></h2>
+              <p>上海的一项实验表明，电子束可以自己放大激光留下的微弱印记，使种子型自由电子激光所需的激光功率降低十倍以上。</p>
+              <p class="where"><cite lang="en">Physical Review Letters</cite> 2021</p>
+            </li>
+            <li>
+              <h2><a href="/zh/blog/attoshine-superradiant-attosecond-pulses/">为 SHINE 设计<wbr>太瓦级阿秒脉冲</a></h2>
+              <p>SHINE 的束线怎样设置才能产生太瓦级阿秒 X 射线脉冲，以及为什么饱和之后的超辐射决定了脉冲的功率和长度。</p>
+              <p class="where"><cite lang="en">Ultrafast Science</cite> 2026</p>
+            </li>
+            <li>
+              <h2><a href="/zh/blog/twisted-x-rays-self-seeding/">趁 X 射线还弱时，<wbr>先把它拧成螺旋</a></h2>
+              <p>一种产生强涡旋 X 射线的方案：趁光还弱的时候用螺旋薄片给它加上扭转，再在激光装置的后半段把它放大。</p>
+              <p class="where"><cite lang="en">Advanced Photonics Nexus</cite> 2023</p>
+            </li>
+            <li>
+              <h2><a href="/zh/blog/laser-electron-interaction-dipole-magnet/">光与电子交换能量的<wbr>最简单场所</a></h2>
+              <p>我们首次观察到，激光可以在单块弯转磁铁中改变电子的能量，而这正是自由电子激光最基本的组成单元。</p>
+              <p class="where"><cite lang="en">Advanced Photonics</cite> 2021</p>
+            </li>
+            <li>
+              <h2><a href="/zh/blog/seeded-laser-water-window/">用一束温和的激光<wbr>抵达“水窗”</a></h2>
+              <p>兆瓦级的种子激光如何驱动“水窗”波段的全相干软 X 射线脉冲：针对上海装置的模拟与初步实验。</p>
+              <p class="where"><cite lang="en">Fundamental Research</cite> 2026</p>
+            </li>
+            <li>
+              <h2><a href="/zh/blog/x-ray-laser-several-beam-energies/">一台加速器，<wbr>同时供应多种能量</a></h2>
+              <p>在最后一段加速器之前加入最多 11.5 厘米的绕行，就能让一台 X 射线激光逐个束团地提供 1.48 到 8.74 GeV 的电子。</p>
+              <p class="where"><cite lang="en">Physical Review Accelerators and Beams</cite> 2019</p>
+            </li>
+            <li>
+              <h2><a href="/zh/blog/neural-network-electron-beam/">教神经网络<wbr>“看见”电子束</a></h2>
+              <p>用 10200 次模拟训练的 U-Net，只需三个加速器参数，不到一秒就能画出电子束团完整的相空间图像。</p>
+              <p class="where"><cite lang="en">European Physical Journal D</cite> 2026</p>
+            </li>
+            <li>
+              <h2><a href="/zh/blog/large-bandwidth-x-ray-laser/">让 X 射线激光<wbr>同时带上多种“颜色”</a></h2>
+              <p>进化算法如何为上海软 X 射线装置的现有设计找到一组参数，在 2 纳米波长处得到全带宽 4.6% 的 X 射线激光脉冲。</p>
+              <p class="where"><cite lang="en">Physical Review Accelerators and Beams</cite> 2019</p>
+            </li>
+            <li>
+              <h2><a href="/zh/blog/triple-bend-electron-delay/">给电子束一条<wbr>更平稳的弯路</a></h2>
+              <p>每个弯道用三块弯转磁铁代替两块，能更好地保持束流品质，让一台 X 射线激光逐个束团地提供 1.39 到 8.0 GeV 的电子。</p>
+              <p class="where"><cite lang="en">Photonics</cite> 2025</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div>
+          <h2>联系</h2>
+          <p>德国汉堡 DESY，MXL 组</p>
+          <p><a class="address" href="/#contact" data-email>发送邮件</a></p>
+        </div>
+        <ul role="list">
+          <li><a href="https://scholar.google.com/citations?user=3v1JM90AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a></li>
+          <li><a href="https://www.researchgate.net/profile/Jiawei-Yan-11" target="_blank" rel="noopener noreferrer">ResearchGate</a></li>
+          <li><a href="https://www.linkedin.com/in/jiawei-yan-67090a227/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://www.jwyan.com/" target="_blank" rel="noopener noreferrer">jwyan.com</a></li>
+        </ul>
+        <p class="copyright">© <span data-year>2026</span> Jiawei Yan</p>
+      </div>
+    </footer>
+  </body>
+</html>

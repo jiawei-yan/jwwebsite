@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The physics of high-power attosecond X-ray free-electron lasers | Jiawei Yan</title>
+    <meta name="description" content="Why a longer electron spike can give a shorter and stronger X-ray pulse, and how the electron beam decides the duration, power and cleanliness of attosecond XFEL pulses.">
+    <meta name="theme-color" content="#173160">
+    <link rel="canonical" href="https://www.attoxfel.com/blog/physics-of-attosecond-x-ray-lasers/">
+    <link rel="alternate" hreflang="en" href="https://www.attoxfel.com/blog/physics-of-attosecond-x-ray-lasers/">
+    <link rel="alternate" hreflang="zh-CN" href="https://www.attoxfel.com/zh/blog/physics-of-attosecond-x-ray-lasers/">
+    <link rel="alternate" hreflang="x-default" href="https://www.attoxfel.com/blog/physics-of-attosecond-x-ray-lasers/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="The physics of high-power attosecond X-ray free-electron lasers | Jiawei Yan">
+    <meta property="og:description" content="Why a longer electron spike can give a shorter and stronger X-ray pulse, and how the electron beam decides the duration, power and cleanliness of attosecond XFEL pulses.">
+    <meta property="og:image" content="https://www.attoxfel.com/images/share.jpg">
+    <meta property="og:url" content="https://www.attoxfel.com/blog/physics-of-attosecond-x-ray-lasers/">
+    <meta property="og:locale" content="en_GB">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/images/mark.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&amp;display=swap">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Ten years of attosecond schemes, one explanation","alternativeHeadline":"The physics of high-power attosecond X-ray free-electron lasers","description":"Why a longer electron spike can give a shorter and stronger X-ray pulse, and how the electron beam decides the duration, power and cleanliness of attosecond XFEL pulses.","inLanguage":"en","url":"https://www.attoxfel.com/blog/physics-of-attosecond-x-ray-lasers/","mainEntityOfPage":"https://www.attoxfel.com/blog/physics-of-attosecond-x-ray-lasers/","datePublished":"2026-12-25","dateModified":"2026-12-25","image":"https://www.attoxfel.com/images/share.jpg","author":{"@type":"Person","name":"Jiawei Yan","alternateName":"颜佳伟","url":"https://www.attoxfel.com/","affiliation":{"@type":"Organization","name":"Deutsches Elektronen-Synchrotron DESY"}},"citation":{"@type":"ScholarlyArticle","name":"High-power attosecond x-ray free-electron lasers: Physics and design strategy","sameAs":"https://doi.org/10.1103/hqjn-r9k9","isPartOf":{"@type":"Periodical","name":"Physical Review Accelerators and Beams"}}}</script>
+    <script defer src="/blog.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="masthead">
+      <div class="wrap bar">
+        <a class="wordmark" href="/">AttoXFEL</a>
+        <nav id="navigation" aria-label="Main">
+          <a href="/#control">Pulse control</a>
+          <a href="/#science">Attosecond science</a>
+          <a href="/#papers">Publications</a>
+          <a href="/blog/" aria-current="true">Blog</a>
+          <a href="/#about">About</a>
+          <a href="/#press">Press</a>
+        </nav>
+        <div class="language" role="group" aria-label="Language"><a href="/blog/physics-of-attosecond-x-ray-lasers/" lang="en" aria-current="true">EN</a> <a href="/zh/blog/physics-of-attosecond-x-ray-lasers/" lang="zh-CN" hreflang="zh-CN">中文</a></div>
+        <button class="menu" type="button" aria-controls="navigation" aria-expanded="false">Menu</button>
+      </div>
+    </header>
+
+    <main id="content">
+      <article class="wrap post">
+        <header>
+          <h1>Ten years of attosecond schemes, one explanation</h1>
+          <p class="lead">Many methods have been invented to make attosecond pulses with X‑ray lasers. We asked what they have in common, and found that one property of the electron beam explains most of their behaviour. It also led to a result that sounds wrong at first: a longer electron spike can give a shorter X‑ray pulse.</p>
+          <p class="byline">Jiawei Yan, December 2026</p>
+        </header>
+        <aside aria-label="The paper">
+          <h2>The paper</h2>
+          <p lang="en"><a href="https://doi.org/10.1103/hqjn-r9k9" target="_blank" rel="noopener noreferrer">High-power attosecond x-ray free-electron lasers: Physics and design strategy</a></p>
+          <p class="where"><cite lang="en">Physical Review Accelerators and Beams</cite> 29, 103406 (2026)</p>
+          <p class="role">Co-corresponding author</p>
+          <p><a href="https://arxiv.org/abs/2604.18447" target="_blank" rel="noopener noreferrer">arXiv:2604.18447</a></p>
+        </aside>
+        <div class="text">
+          <p>Over the past ten years, groups in the United States, Europe and Asia have found many ways to make attosecond pulses with X‑ray lasers. Some shape the electron beam with an additional optical laser. Others shape the laser pulse that creates the electrons, or use the accelerator alone, as we did with <a href="/blog/terawatt-attosecond-x-ray-pulses/">self-chirping</a>. Each method came with its own explanation and its own rules for tuning.</p>
+          <p>That makes simple questions hard to answer. If you could build a facility for attosecond pulses from scratch, which properties of the beam should you spend your money on?</p>
+          <h2>One spike, however it is made</h2>
+          <p>Look at the end of each method and the differences fade. In nearly every case there is a short stretch of the bunch in which the electrons are packed very densely, and only this spike produces strong X‑rays. So we left aside how the spike is made. We placed ideal spikes into three-dimensional simulations and changed one property at a time, first of all the length. Because the light starts from random noise, every setting was repeated for at least 50 shots.</p>
+          <h2>The light outruns the electrons</h2>
+          <p>Light is slightly faster than electrons. In an undulator it moves ahead by one wavelength for every period of the magnets. For a long bunch this hardly matters. For a spike that lasts a few hundred attoseconds it decides everything, because the light may leave the spike before it has been amplified enough.</p>
+          <p>If the spike is much too short, that is exactly what happens. With a spike of 200 attoseconds the light escaped early, and we were left with a peak power of 2 gigawatts and a ragged pulse of about 350 attoseconds.</p>
+          <p>If the spike is long enough, something more interesting takes place. The light first grows exponentially until the electrons can give no more in the usual way. Textbooks call this saturation. A strong spike of light can go on from there. It slides onto electrons that have not yet radiated, and its leading edge takes energy from them, while its trailing edge gives energy back. The front grows, the back is eaten away, and the peak becomes higher and narrower at the same time. In one example we followed, the light peak shrank from 115 to 67 attoseconds while its power rose from 72 gigawatts to 1.3 terawatts.</p>
+          <p>This stage is known as superradiance. It had been discussed mostly for schemes with several stages. It also occurs in a simple single-stage X‑ray laser, if the electron spike gives the light enough room.</p>
+          <figure class="paper wide"><a href="/images/papers/prab-1.webp" aria-label="Open the figure in full size"><img src="/images/papers/prab-1.webp" width="2000" height="1175" loading="lazy" alt="Light growing along the undulator in a long electron bunch (a), chosen to show all stages at once. Panel b follows one spike of light. Panel d shows its peak power (blue) and its width (red): beyond point e it goes on growing and becomes shorter."></a><figcaption>Light growing along the undulator in a long electron bunch (a), chosen to show all stages at once. Panel b follows one spike of light. Panel d shows its peak power (blue) and its width (red): beyond point e it goes on growing and becomes shorter. <span>Fig. 1 in <a href="https://arxiv.org/abs/2604.18447" rel="noopener noreferrer" target="_blank">arXiv:2604.18447</a>.</span></figcaption></figure>
+          <p>That explains the surprising result. Stretching the electron spike from 500 attoseconds to 1 femtosecond narrowed the X‑ray peak from 122 to 89 attoseconds on average, and the mean peak power rose to 676 gigawatts.</p>
+          <figure class="paper tall"><a href="/images/papers/prab-2.webp" aria-label="Open the figure in full size"><img src="/images/papers/prab-2.webp" width="2000" height="2213" loading="lazy" alt="What the length of the electron spike changes: (a) peak power and width of the main peak, (b) share of shots with a single peak and duration of the whole pulse. Averages over 50 simulated shots per length."></a><figcaption>What the length of the electron spike changes: (a) peak power and width of the main peak, (b) share of shots with a single peak and duration of the whole pulse. Averages over 50 simulated shots per length. <span>Fig. 2 in <a href="https://arxiv.org/abs/2604.18447" rel="noopener noreferrer" target="_blank">arXiv:2604.18447</a>.</span></figcaption></figure>
+          <h2>There is a price</h2>
+          <p>More room for the main peak also means more room for others. With spikes of 300 to 500 attoseconds, more than 60 percent of the shots contained a single peak. With longer spikes this share falls, and small companions appear next to the main peak.</p>
+          <p>An intermediate length of 650 attoseconds is a good compromise. In 200 simulated shots, 37 had a single peak, and these averaged 557 gigawatts and 100 attoseconds.</p>
+          <p>The other properties of the beam fit into the same picture. A colder beam, with less spread in energy and direction, amplifies the light faster and gives more power, but it also lets more side peaks grow. A slightly warmer beam is weaker and cleaner. With soft X‑rays at 1 keV everything takes place on a longer scale. There, spikes of around 1.3 femtoseconds gave more than a terawatt, and single peaks were far more common.</p>
+          <h2>A warning for the control room</h2>
+          <p>One finding matters for daily operation. Since hard X‑ray attosecond pulses cannot yet be measured directly in time, operators tune the machine until the spectrum shows a single clean spike. In our simulations the pulse went on becoming shorter and stronger after its spectrum had already broken up into several spikes. If you tune by the spectrum alone, you may stop too early and miss the most powerful pulses. Better measurements in the time domain are needed.</p>
+          <h2>What to take from it</h2>
+          <p>There is no best spike length, only one that suits the experiment. If you need a single clean flash, choose a spike of 300 to 500 attoseconds at hard X‑ray energies. If you need as many photons or as much power as possible, go towards one femtosecond and accept some extra structure.</p>
+          <p>These rules come from simulations with idealised beams, and real beams are less tidy. But they allow different methods to be compared on the same terms, and they tell the designers of future facilities what to aim for.</p>
+          <p class="onward"><span>Next article</span> <a href="/blog/attosecond-x-ray-pulse-pairs/">Two flashes of different shape, 700 attoseconds apart</a></p>
+          <p class="onward"><a href="/blog/">All articles</a></p>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div>
+          <h2>Contact</h2>
+          <p>MXL group, DESY, Hamburg, Germany</p>
+          <p><a class="address" href="/#contact" data-email>Send an email</a></p>
+        </div>
+        <ul role="list">
+          <li><a href="https://scholar.google.com/citations?user=3v1JM90AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a></li>
+          <li><a href="https://www.researchgate.net/profile/Jiawei-Yan-11" target="_blank" rel="noopener noreferrer">ResearchGate</a></li>
+          <li><a href="https://www.linkedin.com/in/jiawei-yan-67090a227/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://www.jwyan.com/" target="_blank" rel="noopener noreferrer">jwyan.com</a></li>
+        </ul>
+        <p class="copyright">© <span data-year>2026</span> Jiawei Yan</p>
+      </div>
+    </footer>
+  </body>
+</html>

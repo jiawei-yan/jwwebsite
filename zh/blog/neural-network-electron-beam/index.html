@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>预测阿秒 X 射线激光电子束的神经网络 | 颜佳伟</title>
+    <meta name="description" content="用 10200 次模拟训练的 U-Net，只需三个加速器参数，不到一秒就能画出电子束团完整的相空间图像。">
+    <meta name="theme-color" content="#173160">
+    <link rel="canonical" href="https://www.attoxfel.com/zh/blog/neural-network-electron-beam/">
+    <link rel="alternate" hreflang="en" href="https://www.attoxfel.com/blog/neural-network-electron-beam/">
+    <link rel="alternate" hreflang="zh-CN" href="https://www.attoxfel.com/zh/blog/neural-network-electron-beam/">
+    <link rel="alternate" hreflang="x-default" href="https://www.attoxfel.com/blog/neural-network-electron-beam/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="预测阿秒 X 射线激光电子束的神经网络 | 颜佳伟">
+    <meta property="og:description" content="用 10200 次模拟训练的 U-Net，只需三个加速器参数，不到一秒就能画出电子束团完整的相空间图像。">
+    <meta property="og:image" content="https://www.attoxfel.com/images/share.jpg">
+    <meta property="og:url" content="https://www.attoxfel.com/zh/blog/neural-network-electron-beam/">
+    <meta property="og:locale" content="zh_CN">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/images/mark.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&amp;display=swap">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"教神经网络“看见”电子束","alternativeHeadline":"预测阿秒 X 射线激光电子束的神经网络","description":"用 10200 次模拟训练的 U-Net，只需三个加速器参数，不到一秒就能画出电子束团完整的相空间图像。","inLanguage":"zh-CN","url":"https://www.attoxfel.com/zh/blog/neural-network-electron-beam/","mainEntityOfPage":"https://www.attoxfel.com/zh/blog/neural-network-electron-beam/","datePublished":"2026-12-25","dateModified":"2026-12-25","image":"https://www.attoxfel.com/images/share.jpg","author":{"@type":"Person","name":"Jiawei Yan","alternateName":"颜佳伟","url":"https://www.attoxfel.com/","affiliation":{"@type":"Organization","name":"Deutsches Elektronen-Synchrotron DESY"}},"citation":{"@type":"ScholarlyArticle","name":"U-Net-based surrogate modeling for attosecond X-ray free-electron lasers","sameAs":"https://doi.org/10.1140/epjd/s10053-026-01163-6","isPartOf":{"@type":"Periodical","name":"European Physical Journal D"}}}</script>
+    <script defer src="/blog.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">跳到正文</a>
+    <header class="masthead">
+      <div class="wrap bar">
+        <a class="wordmark" href="/">AttoXFEL</a>
+        <nav id="navigation" aria-label="主导航">
+          <a href="/#control">脉冲操控</a>
+          <a href="/#science">阿秒科学</a>
+          <a href="/#papers">论文</a>
+          <a href="/zh/blog/" aria-current="true">博客</a>
+          <a href="/#about">简介</a>
+          <a href="/#press">报道</a>
+        </nav>
+        <div class="language" role="group" aria-label="语言"><a href="/blog/neural-network-electron-beam/" lang="en" hreflang="en">EN</a> <a href="/zh/blog/neural-network-electron-beam/" lang="zh-CN" aria-current="true">中文</a></div>
+        <button class="menu" type="button" aria-controls="navigation" aria-expanded="false">菜单</button>
+      </div>
+    </header>
+
+    <main id="content">
+      <article class="wrap post">
+        <header>
+          <h1>教神经网络<wbr>“看见”电子束</h1>
+          <p class="lead">要产生阿秒脉冲，必须知道电子束团的形状，可是测量会毁掉它，模拟又要花好几分钟。我们训练了一个神经网络，不到一秒就能把它画出来。</p>
+          <p class="byline">颜佳伟，2026 年 12 月</p>
+        </header>
+        <aside aria-label="对应论文">
+          <h2>对应论文</h2>
+          <p lang="en"><a href="https://doi.org/10.1140/epjd/s10053-026-01163-6" target="_blank" rel="noopener noreferrer">U-Net-based surrogate modeling for attosecond X-ray free-electron lasers</a></p>
+          <p class="where"><cite lang="en">European Physical Journal D</cite> 80, 53 (2026)</p>
+          <p class="role">共同通讯作者</p>
+          <p><a href="https://arxiv.org/abs/2601.10898" target="_blank" rel="noopener noreferrer">arXiv:2601.10898</a></p>
+        </aside>
+        <div class="text">
+          <p>把 X 射线激光调到阿秒模式，有点像给一件听不见声音的乐器调音。X 射线脉冲取决于电子束团中一个只有几飞秒甚至更短的尖峰。加速场稍有变化，尖峰就会移动、变高或者消失。调机的人转动旋钮，却只能在最末端的 X 射线上看到结果。</p>
+          <p>如果能看见束团本身，就好办多了。最有用的一张图有两个坐标：电子在束团中的位置和它们的能量，专业上叫作纵向相空间。只要看一眼，就知道尖峰在不在、有多强，以及它接下来会不会<a href="/zh/blog/terawatt-attosecond-x-ray-pulses/">进一步压缩自己</a>。</p>
+          <h2>为什么不能直接看</h2>
+          <p>有些仪器可以记录这张图：用强场把束团横向扫开，再打到屏幕上。但束团也就此报废。实验正在使用 X 射线时，不可能用同一批束团来做这件事。</p>
+          <p>模拟可以在不碰电子束的情况下给出这张图。好的模拟要追踪十万个甚至更多粒子走完整台加速器，在单个处理器核心上，每组参数约需六分钟。用来做设计没有问题，但控制室里的人想试二十组参数时，就太慢了。</p>
+          <h2>从一万次模拟中学习</h2>
+          <p>我们让神经网络去学习参数与图像之间的关系。选用的类型叫 U-Net，最初是为了在医学图像中寻找细胞和器官而发明的。它擅长把图像的整体形状与精细结构结合起来，而相空间里又细又弯的结构正需要这两方面。</p>
+          <figure class="paper tall"><a href="/images/papers/unet-1.webp" aria-label="查看大图"><img src="/images/papers/unet-1.webp" width="2000" height="1541" loading="lazy" alt="网络结构。左侧把图像逐级缩小，右侧再逐级重建，横向的长箭头把细节直接传过去。"></a><figcaption>网络结构。左侧把图像逐级缩小，右侧再逐级重建，横向的长箭头把细节直接传过去。 <span>图源：<a href="https://arxiv.org/abs/2601.10898" rel="noopener noreferrer" target="_blank">arXiv:2601.10898</a>，图 1。</span></figcaption></figure>
+          <p>它的输入非常少，只有三个数，即三组加速腔的相位；输出则是一张 256 × 256 像素的图像。我们针对<a href="/zh/blog/attoshine-superradiant-attosecond-pulses/">此前为 SHINE 设计的阿秒模式</a>做了 10200 次模拟作为素材，其中 8000 次用于训练，2000 次用于监控训练过程，200 次留作最后的测试。</p>
+          <p>如果只是逐个像素地比较，网络往往会画出模糊的图，因为模糊总不会错得太离谱。所以我们还额外奖励它把边缘画在正确的位置。</p>
+          <h2>它有多准</h2>
+          <p>在 200 个测试算例上，网络画出的图与模拟几乎看不出区别，包括那个狭窄的尖峰。最重要的是由图像得到的电流：峰值电流与完整模拟平均相差 0.95%，尖峰宽度平均相差 1.8%。</p>
+          <figure class="paper tall"><a href="/images/papers/unet-2.webp" aria-label="查看大图"><img src="/images/papers/unet-2.webp" width="2000" height="1590" loading="lazy" alt="三个测试算例，从上到下误差依次增大，最下面是误差最大的一个：模拟的相空间、网络的预测，以及两者的电流分布。"></a><figcaption>三个测试算例，从上到下误差依次增大，最下面是误差最大的一个：模拟的相空间、网络的预测，以及两者的电流分布。 <span>图源：<a href="https://arxiv.org/abs/2601.10898" rel="noopener noreferrer" target="_blank">arXiv:2601.10898</a>，图 5。</span></figcaption></figure>
+          <p>逐个像素比较，平均偏差约为 14%。这听起来大一些，但这个指标很严格，陡峭的边缘稍微移动一点就会计为误差。</p>
+          <p>在同一个处理器核心上，模拟需要六分钟，网络做一次预测只要 0.15 秒，快了两千多倍。</p>
+          <p>我们还逐个拆掉网络的某些部件，看它们各有什么贡献。最重要的是一种让网络自行挑选的机制：由它决定把前面各层的哪些细节留到后面使用。</p>
+          <h2>它还做不到什么</h2>
+          <p>网络只知道它见过的东西。它只覆盖三个参数，每个参数的范围都不到一度，而且只见过模拟数据。真实的加速器会漂移，有模型里没有的缺陷，可调的旋钮也多得多。一旦超出训练范围，网络可能出错而不自知。</p>
+          <p>下一步是把它与真实机器的测量结合起来。如果成功，它可以充当虚拟仪器，在实验进行的同时显示束团的样子。它还可以与寻找最佳参数的优化程序配合，先在网络上试几千组设置，再去动加速器。</p>
+          <p class="onward"><span>下一篇</span> <a href="/zh/blog/large-bandwidth-x-ray-laser/">让 X 射线激光<wbr>同时带上多种“颜色”</a></p>
+          <p class="onward"><a href="/zh/blog/">全部文章</a></p>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div>
+          <h2>联系</h2>
+          <p>德国汉堡 DESY，MXL 组</p>
+          <p><a class="address" href="/#contact" data-email>发送邮件</a></p>
+        </div>
+        <ul role="list">
+          <li><a href="https://scholar.google.com/citations?user=3v1JM90AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a></li>
+          <li><a href="https://www.researchgate.net/profile/Jiawei-Yan-11" target="_blank" rel="noopener noreferrer">ResearchGate</a></li>
+          <li><a href="https://www.linkedin.com/in/jiawei-yan-67090a227/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://www.jwyan.com/" target="_blank" rel="noopener noreferrer">jwyan.com</a></li>
+        </ul>
+        <p class="copyright">© <span data-year>2026</span> Jiawei Yan</p>
+      </div>
+    </footer>
+  </body>
+</html>

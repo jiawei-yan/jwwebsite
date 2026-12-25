@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>高功率阿秒 X 射线自由电子激光的物理 | 颜佳伟</title>
+    <meta name="description" content="为什么更长的电子尖峰反而能产生更短、更强的 X 射线脉冲？这篇文章讲解电子束如何决定阿秒 XFEL 脉冲的脉宽、功率和干净程度。">
+    <meta name="theme-color" content="#173160">
+    <link rel="canonical" href="https://www.attoxfel.com/zh/blog/physics-of-attosecond-x-ray-lasers/">
+    <link rel="alternate" hreflang="en" href="https://www.attoxfel.com/blog/physics-of-attosecond-x-ray-lasers/">
+    <link rel="alternate" hreflang="zh-CN" href="https://www.attoxfel.com/zh/blog/physics-of-attosecond-x-ray-lasers/">
+    <link rel="alternate" hreflang="x-default" href="https://www.attoxfel.com/blog/physics-of-attosecond-x-ray-lasers/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="高功率阿秒 X 射线自由电子激光的物理 | 颜佳伟">
+    <meta property="og:description" content="为什么更长的电子尖峰反而能产生更短、更强的 X 射线脉冲？这篇文章讲解电子束如何决定阿秒 XFEL 脉冲的脉宽、功率和干净程度。">
+    <meta property="og:image" content="https://www.attoxfel.com/images/share.jpg">
+    <meta property="og:url" content="https://www.attoxfel.com/zh/blog/physics-of-attosecond-x-ray-lasers/">
+    <meta property="og:locale" content="zh_CN">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/images/mark.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&amp;display=swap">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"十年间的各种阿秒方案，一个解释","alternativeHeadline":"高功率阿秒 X 射线自由电子激光的物理","description":"为什么更长的电子尖峰反而能产生更短、更强的 X 射线脉冲？这篇文章讲解电子束如何决定阿秒 XFEL 脉冲的脉宽、功率和干净程度。","inLanguage":"zh-CN","url":"https://www.attoxfel.com/zh/blog/physics-of-attosecond-x-ray-lasers/","mainEntityOfPage":"https://www.attoxfel.com/zh/blog/physics-of-attosecond-x-ray-lasers/","datePublished":"2026-12-25","dateModified":"2026-12-25","image":"https://www.attoxfel.com/images/share.jpg","author":{"@type":"Person","name":"Jiawei Yan","alternateName":"颜佳伟","url":"https://www.attoxfel.com/","affiliation":{"@type":"Organization","name":"Deutsches Elektronen-Synchrotron DESY"}},"citation":{"@type":"ScholarlyArticle","name":"High-power attosecond x-ray free-electron lasers: Physics and design strategy","sameAs":"https://doi.org/10.1103/hqjn-r9k9","isPartOf":{"@type":"Periodical","name":"Physical Review Accelerators and Beams"}}}</script>
+    <script defer src="/blog.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">跳到正文</a>
+    <header class="masthead">
+      <div class="wrap bar">
+        <a class="wordmark" href="/">AttoXFEL</a>
+        <nav id="navigation" aria-label="主导航">
+          <a href="/#control">脉冲操控</a>
+          <a href="/#science">阿秒科学</a>
+          <a href="/#papers">论文</a>
+          <a href="/zh/blog/" aria-current="true">博客</a>
+          <a href="/#about">简介</a>
+          <a href="/#press">报道</a>
+        </nav>
+        <div class="language" role="group" aria-label="语言"><a href="/blog/physics-of-attosecond-x-ray-lasers/" lang="en" hreflang="en">EN</a> <a href="/zh/blog/physics-of-attosecond-x-ray-lasers/" lang="zh-CN" aria-current="true">中文</a></div>
+        <button class="menu" type="button" aria-controls="navigation" aria-expanded="false">菜单</button>
+      </div>
+    </header>
+
+    <main id="content">
+      <article class="wrap post">
+        <header>
+          <h1>十年间的各种阿秒方案，<wbr>一个解释</h1>
+          <p class="lead">用 X 射线激光产生阿秒脉冲的方法已经有很多。我们想知道它们有什么共同点，结果发现，电子束的一个性质就能解释它们的大部分行为。由此还得到一个乍听不合常理的结论：更长的电子尖峰，可以产生更短的 X 射线脉冲。</p>
+          <p class="byline">颜佳伟，2026 年 12 月</p>
+        </header>
+        <aside aria-label="对应论文">
+          <h2>对应论文</h2>
+          <p lang="en"><a href="https://doi.org/10.1103/hqjn-r9k9" target="_blank" rel="noopener noreferrer">High-power attosecond x-ray free-electron lasers: Physics and design strategy</a></p>
+          <p class="where"><cite lang="en">Physical Review Accelerators and Beams</cite> 29, 103406 (2026)</p>
+          <p class="role">共同通讯作者</p>
+          <p><a href="https://arxiv.org/abs/2604.18447" target="_blank" rel="noopener noreferrer">arXiv:2604.18447</a></p>
+        </aside>
+        <div class="text">
+          <p>过去十年，美国、欧洲和亚洲的团队找到了许多用 X 射线激光产生阿秒脉冲的办法。有的用额外的激光来塑造电子束，有的改变产生电子的那束激光的形状，有的像我们的<a href="/zh/blog/terawatt-attosecond-x-ray-pulses/">自啁啾方法</a>那样只靠加速器本身。每种方法都有自己的解释和自己的调节规则。</p>
+          <p>这样一来，简单的问题反而难以回答。如果可以从零开始建造一台阿秒装置，应该把钱花在电子束的哪些性质上？</p>
+          <h2>不管怎么来，都是一个尖峰</h2>
+          <p>只看每种方法的最后一步，差别就淡了。几乎在所有情况下，束团中都有很短的一段，电子挤得非常密，只有这个尖峰能发出强 X 射线。于是我们不再管尖峰是怎样产生的，直接把理想的尖峰放进三维模拟，每次只改变一个性质，首先是长度。由于光从随机噪声起步，每组参数都至少重复 50 次。</p>
+          <h2>光会跑到电子前面</h2>
+          <p>光比电子略快。在波荡器里，电子每走过一个磁铁周期，光就超前一个波长。对长束团来说，这几乎没有影响；对只有几百阿秒的尖峰来说，它决定一切，因为光可能还没放大到足够强，就已经离开了尖峰。</p>
+          <p>如果尖峰太短，情况就是这样。当尖峰只有 200 阿秒时，光过早逃逸，最后只剩 2 吉瓦的峰值功率，脉冲支离破碎，长约 350 阿秒。</p>
+          <p>如果尖峰足够长，就会发生更有趣的事。光先按指数增长，直到电子再也无法以通常的方式提供能量，教科书把这叫作饱和。但足够强的光峰还能继续增长：它滑到还没有发过光的电子上，前沿从电子那里吸收能量，后沿则把能量还给电子。前面不断长高，后面不断被削去，光峰于是同时变得更高、更窄。在我们追踪的一个例子里，光峰从 115 阿秒缩短到 67 阿秒，功率却从 72 吉瓦升到 1.3 太瓦。</p>
+          <p>这个阶段叫作超辐射。过去人们大多在多级方案中讨论它。其实在简单的单级 X 射线激光里，只要电子尖峰给光留出足够的空间，它同样会出现。</p>
+          <figure class="paper wide"><a href="/images/papers/prab-1.webp" aria-label="查看大图"><img src="/images/papers/prab-1.webp" width="2000" height="1175" loading="lazy" alt="光在波荡器中的增长过程（a），这里特意用较长的束团，以便同时看到各个阶段。b 跟踪其中一个光峰，d 是它的峰值功率（蓝）和宽度（红）：过了 e 点，它继续增强，同时变短。"></a><figcaption>光在波荡器中的增长过程（a），这里特意用较长的束团，以便同时看到各个阶段。b 跟踪其中一个光峰，d 是它的峰值功率（蓝）和宽度（红）：过了 e 点，它继续增强，同时变短。 <span>图源：<a href="https://arxiv.org/abs/2604.18447" rel="noopener noreferrer" target="_blank">arXiv:2604.18447</a>，图 1。</span></figcaption></figure>
+          <p>那个意外的结论由此得到了解释：把电子尖峰从 500 阿秒加长到 1 飞秒，X 射线主峰的平均宽度从 122 阿秒缩短到 89 阿秒，平均峰值功率升至 676 吉瓦。</p>
+          <figure class="paper tall"><a href="/images/papers/prab-2.webp" aria-label="查看大图"><img src="/images/papers/prab-2.webp" width="2000" height="2213" loading="lazy" alt="电子尖峰长度带来的变化：（a）峰值功率和主峰宽度，（b）单峰脉冲的比例和整个脉冲的长度。每个长度取 50 次模拟的平均。"></a><figcaption>电子尖峰长度带来的变化：（a）峰值功率和主峰宽度，（b）单峰脉冲的比例和整个脉冲的长度。每个长度取 50 次模拟的平均。 <span>图源：<a href="https://arxiv.org/abs/2604.18447" rel="noopener noreferrer" target="_blank">arXiv:2604.18447</a>，图 2。</span></figcaption></figure>
+          <h2>代价</h2>
+          <p>给主峰更多空间，也就给了别的峰更多空间。尖峰长 300 到 500 阿秒时，超过 60% 的脉冲只有一个峰。尖峰再长，这个比例就会下降，主峰旁边会冒出小的伴峰。</p>
+          <p>650 阿秒是一个不错的折中。在 200 次模拟中，有 37 次只有一个峰，它们平均为 557 吉瓦、100 阿秒。</p>
+          <p>电子束的其他性质也能放进同一幅图像。电子束越“冷”，也就是能量和方向越一致，光放大得越快，功率越高，但伴峰也更容易长出来。稍“热”一点的电子束，光弱一些，却更干净。对 1 keV 的软 X 射线来说，一切都发生在更长的尺度上：尖峰约 1.3 飞秒时，平均峰值功率超过 1 太瓦，单峰脉冲也常见得多。</p>
+          <h2>给控制室的提醒</h2>
+          <p>有一个发现与日常运行直接相关。硬 X 射线阿秒脉冲目前还不能直接在时间上测量，所以调机时通常以光谱出现单根干净的尖峰为目标。而在我们的模拟中，光谱已经分裂成几根尖峰之后，脉冲仍在继续变短、变强。只看光谱来调机，可能会停得太早，错过功率最高的脉冲。因此需要更好的时域测量手段。</p>
+          <h2>可以带走的结论</h2>
+          <p>没有一种长度对所有实验都是最好的，要看实验需要什么。在硬 X 射线波段，如果需要单个干净的闪光，应选 300 到 500 阿秒的尖峰；如果需要尽可能多的光子或尽可能高的功率，就向 1 飞秒靠近，并接受一些多余的结构。</p>
+          <p>这些规律来自理想化电子束的模拟，真实的电子束没有这么规整。但它们让不同的方法可以放在同一把尺子下比较，也告诉未来装置的设计者应该朝哪里努力。</p>
+          <p class="onward"><span>下一篇</span> <a href="/zh/blog/attosecond-x-ray-pulse-pairs/">相隔约 700 阿秒、<wbr>形状不同的两次闪光</a></p>
+          <p class="onward"><a href="/zh/blog/">全部文章</a></p>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div>
+          <h2>联系</h2>
+          <p>德国汉堡 DESY，MXL 组</p>
+          <p><a class="address" href="/#contact" data-email>发送邮件</a></p>
+        </div>
+        <ul role="list">
+          <li><a href="https://scholar.google.com/citations?user=3v1JM90AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a></li>
+          <li><a href="https://www.researchgate.net/profile/Jiawei-Yan-11" target="_blank" rel="noopener noreferrer">ResearchGate</a></li>
+          <li><a href="https://www.linkedin.com/in/jiawei-yan-67090a227/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://www.jwyan.com/" target="_blank" rel="noopener noreferrer">jwyan.com</a></li>
+        </ul>
+        <p class="copyright">© <span data-year>2026</span> Jiawei Yan</p>
+      </div>
+    </footer>
+  </body>
+</html>

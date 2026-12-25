@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>A large-bandwidth X-ray laser found by evolutionary optimisation | Jiawei Yan</title>
+    <meta name="description" content="How an evolutionary algorithm found accelerator settings for X-ray laser pulses with 4.6 percent bandwidth at 2 nanometres, using the existing design of the Shanghai facility.">
+    <meta name="theme-color" content="#173160">
+    <link rel="canonical" href="https://www.attoxfel.com/blog/large-bandwidth-x-ray-laser/">
+    <link rel="alternate" hreflang="en" href="https://www.attoxfel.com/blog/large-bandwidth-x-ray-laser/">
+    <link rel="alternate" hreflang="zh-CN" href="https://www.attoxfel.com/zh/blog/large-bandwidth-x-ray-laser/">
+    <link rel="alternate" hreflang="x-default" href="https://www.attoxfel.com/blog/large-bandwidth-x-ray-laser/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="A large-bandwidth X-ray laser found by evolutionary optimisation | Jiawei Yan">
+    <meta property="og:description" content="How an evolutionary algorithm found accelerator settings for X-ray laser pulses with 4.6 percent bandwidth at 2 nanometres, using the existing design of the Shanghai facility.">
+    <meta property="og:image" content="https://www.attoxfel.com/images/share.jpg">
+    <meta property="og:url" content="https://www.attoxfel.com/blog/large-bandwidth-x-ray-laser/">
+    <meta property="og:locale" content="en_GB">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/images/mark.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&amp;display=swap">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"An X-ray laser with many colours at once","alternativeHeadline":"A large-bandwidth X-ray laser found by evolutionary optimisation","description":"How an evolutionary algorithm found accelerator settings for X-ray laser pulses with 4.6 percent bandwidth at 2 nanometres, using the existing design of the Shanghai facility.","inLanguage":"en","url":"https://www.attoxfel.com/blog/large-bandwidth-x-ray-laser/","mainEntityOfPage":"https://www.attoxfel.com/blog/large-bandwidth-x-ray-laser/","datePublished":"2026-12-25","dateModified":"2026-12-25","image":"https://www.attoxfel.com/images/share.jpg","author":{"@type":"Person","name":"Jiawei Yan","alternateName":"颜佳伟","url":"https://www.attoxfel.com/","affiliation":{"@type":"Organization","name":"Deutsches Elektronen-Synchrotron DESY"}},"citation":{"@type":"ScholarlyArticle","name":"Generation of large-bandwidth x-ray free electron laser with evolutionary many-objective optimization algorithm","sameAs":"https://doi.org/10.1103/PhysRevAccelBeams.22.020703","isPartOf":{"@type":"Periodical","name":"Physical Review Accelerators and Beams"}}}</script>
+    <script defer src="/blog.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="masthead">
+      <div class="wrap bar">
+        <a class="wordmark" href="/">AttoXFEL</a>
+        <nav id="navigation" aria-label="Main">
+          <a href="/#control">Pulse control</a>
+          <a href="/#science">Attosecond science</a>
+          <a href="/#papers">Publications</a>
+          <a href="/blog/" aria-current="true">Blog</a>
+          <a href="/#about">About</a>
+          <a href="/#press">Press</a>
+        </nav>
+        <div class="language" role="group" aria-label="Language"><a href="/blog/large-bandwidth-x-ray-laser/" lang="en" aria-current="true">EN</a> <a href="/zh/blog/large-bandwidth-x-ray-laser/" lang="zh-CN" hreflang="zh-CN">中文</a></div>
+        <button class="menu" type="button" aria-controls="navigation" aria-expanded="false">Menu</button>
+      </div>
+    </header>
+
+    <main id="content">
+      <article class="wrap post">
+        <header>
+          <h1>An X‑ray laser with many colours at once</h1>
+          <p class="lead">Lasers are valued for their pure colour. Some X‑ray experiments would like the opposite, a flash that contains many colours at once. We let an evolutionary algorithm search for a way to get it from an existing accelerator design.</p>
+          <p class="byline">Jiawei Yan, December 2026</p>
+        </header>
+        <aside aria-label="The paper">
+          <h2>The paper</h2>
+          <p lang="en"><a href="https://doi.org/10.1103/PhysRevAccelBeams.22.020703" target="_blank" rel="noopener noreferrer">Generation of large-bandwidth x-ray free electron laser with evolutionary many-objective optimization algorithm</a></p>
+          <p class="where"><cite lang="en">Physical Review Accelerators and Beams</cite> 22, 020703 (2019)</p>
+          <p class="role">First author</p>
+          <p><a href="https://arxiv.org/abs/1806.04993" target="_blank" rel="noopener noreferrer">arXiv:1806.04993</a></p>
+        </aside>
+        <div class="text">
+          <p>An X‑ray flash from a free-electron laser contains a narrow range of wavelengths, about a thousandth of the central value. For most purposes that is an advantage.</p>
+          <p>For some it is a restriction. In spectroscopy one wants to know how strongly a sample absorbs at each wavelength. With a narrow flash you have to measure one wavelength after another and hope that the sample stays the same. With a broad flash you get the whole curve in a single shot. In crystallography a broad flash catches more reflections of the crystal at once, so fewer crystals are needed.</p>
+          <h2>Colour follows energy</h2>
+          <p>The wavelength an electron emits depends on its energy. If the front and the back of a bunch have different energies, they emit different colours, and the flash as a whole becomes broad. A given relative difference in energy produces twice that relative difference in wavelength.</p>
+          <p>Accelerators usually do everything to keep the energy the same along the bunch. We need the opposite, a large and even slope. One way to get it is to compress the bunch too far. In a magnetic compressor the rear electrons catch up with the front ones. If you go on beyond the shortest point, they overtake them, and the order is reversed. After that, the fields the bunch leaves behind in the narrow accelerating structures no longer reduce the slope in energy. They make it larger.</p>
+          <h2>Too many goals for one knob</h2>
+          <p>This over-compression is a violent process. While the bunch passes through its shortest point it radiates strongly and can be spoiled. A good solution has to fulfil several wishes at once: a large slope, a high current, a small energy spread within each slice, and a current that is even along the bunch. They contradict one another. A setting with a wonderful slope may have its electrons in the wrong place.</p>
+          <p>With five accelerator settings acting on all four goals, trial and error leads nowhere. We used an evolutionary algorithm called NSGA-III. It begins with 300 random settings, simulates them, keeps the better ones, mixes and mutates them, and repeats this for 100 generations. It does not look for a single winner. It delivers a whole family of the best compromises, from which a person can choose. As far as we know it was the first time that this algorithm, made for problems with four or more goals, was used for electron beams in an accelerator.</p>
+          <figure class="paper wide"><a href="/images/papers/bandwidth-1.webp" aria-label="Open the figure in full size"><img src="/images/papers/bandwidth-1.webp" width="2000" height="259" loading="lazy" alt="The accelerator of the Shanghai facility. The five settings that we optimised are written above it: voltage and phase of L1 and of the linearizer, and the angle of the first compressor."></a><figcaption>The accelerator of the Shanghai facility. The five settings that we optimised are written above it: voltage and phase of L1 and of the linearizer, and the angle of the first compressor. <span>Fig. 1 in <a href="https://arxiv.org/abs/1806.04993" rel="noopener noreferrer" target="_blank">arXiv:1806.04993</a>.</span></figcaption></figure>
+          <h2>The best number was not the best solution</h2>
+          <p>The family contained a lesson. The solutions with the steepest slope, 4.4 percent, had a sharp current peak at the front and a long, thin tail. Most of the slope lay in the tail, where there were too few electrons to shine. On paper the value was a record, in practice it was useless. Solutions with an even current had about half the slope and gave much better X‑rays.</p>
+          <p>Even then something was missing. A bunch with a slope of 2.4 percent should give a bandwidth of nearly 4.8 percent, but the simulation gave only 3.1. The reason was the radiation in the compressor. It had shifted the slices of the bunch sideways against each other, like a pack of cards that has been pushed, so that not all of them ran through the undulator on the right path.</p>
+          <p>We added the straightness of the bunch as a fifth goal and gave the algorithm two more magnets to work with. Now it found a solution with a slope of 2.5 percent in which the slices were well aligned. The result was X‑rays at 2 nanometres with a full bandwidth of 4.6 percent and 286 microjoules per pulse. We then varied the machine settings at random a thousand times, within the errors one has to expect. The energy slope stayed stable to better than 1 percent. The peak current varied by 15 percent.</p>
+          <figure class="paper pair"><a href="/images/papers/bandwidth-2a.webp" aria-label="Open the figure in full size"><img src="/images/papers/bandwidth-2a.webp" width="1000" height="750" loading="lazy" alt="The solution we chose: an even slope of energy along the bunch (left) and the broad X-ray spectrum it gives around 2 nanometres (right)."></a><a href="/images/papers/bandwidth-3b.webp" aria-label="Open the figure in full size"><img src="/images/papers/bandwidth-3b.webp" width="1000" height="750" loading="lazy" alt=""></a><figcaption>The solution we chose: an even slope of energy along the bunch (left) and the broad X‑ray spectrum it gives around 2 nanometres (right). <span>Fig. 6, 7 in <a href="https://arxiv.org/abs/1806.04993" rel="noopener noreferrer" target="_blank">arXiv:1806.04993</a>.</span></figcaption></figure>
+          <h2>What remains</h2>
+          <p>All of this was done by simulation, for the design of the Shanghai soft X‑ray facility. It shows that a broadband mode can be obtained by settings alone, without new equipment.</p>
+          <p>The way of working carried over into later projects. Beam dynamics is full of problems with many conflicting goals, and optimisation algorithms and <a href="/blog/neural-network-electron-beam/">machine learning</a> are good tools for them. The sharp current peak that we had to reject here also has its place. It is close to what one needs for very short pulses, which became the subject of <a href="/blog/terawatt-attosecond-x-ray-pulses/">our later work on attosecond X‑rays</a>.</p>
+          <p class="onward"><span>Next article</span> <a href="/blog/triple-bend-electron-delay/">A gentler detour for electrons</a></p>
+          <p class="onward"><a href="/blog/">All articles</a></p>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div>
+          <h2>Contact</h2>
+          <p>MXL group, DESY, Hamburg, Germany</p>
+          <p><a class="address" href="/#contact" data-email>Send an email</a></p>
+        </div>
+        <ul role="list">
+          <li><a href="https://scholar.google.com/citations?user=3v1JM90AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a></li>
+          <li><a href="https://www.researchgate.net/profile/Jiawei-Yan-11" target="_blank" rel="noopener noreferrer">ResearchGate</a></li>
+          <li><a href="https://www.linkedin.com/in/jiawei-yan-67090a227/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://www.jwyan.com/" target="_blank" rel="noopener noreferrer">jwyan.com</a></li>
+        </ul>
+        <p class="copyright">© <span data-year>2026</span> Jiawei Yan</p>
+      </div>
+    </footer>
+  </body>
+</html>

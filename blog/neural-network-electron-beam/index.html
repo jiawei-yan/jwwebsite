@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>A neural network that predicts the electron beam of an attosecond X-ray laser | Jiawei Yan</title>
+    <meta name="description" content="A U-Net trained on 10,200 simulations predicts the full phase-space image of an electron bunch from three accelerator settings in a fraction of a second.">
+    <meta name="theme-color" content="#173160">
+    <link rel="canonical" href="https://www.attoxfel.com/blog/neural-network-electron-beam/">
+    <link rel="alternate" hreflang="en" href="https://www.attoxfel.com/blog/neural-network-electron-beam/">
+    <link rel="alternate" hreflang="zh-CN" href="https://www.attoxfel.com/zh/blog/neural-network-electron-beam/">
+    <link rel="alternate" hreflang="x-default" href="https://www.attoxfel.com/blog/neural-network-electron-beam/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="A neural network that predicts the electron beam of an attosecond X-ray laser | Jiawei Yan">
+    <meta property="og:description" content="A U-Net trained on 10,200 simulations predicts the full phase-space image of an electron bunch from three accelerator settings in a fraction of a second.">
+    <meta property="og:image" content="https://www.attoxfel.com/images/share.jpg">
+    <meta property="og:url" content="https://www.attoxfel.com/blog/neural-network-electron-beam/">
+    <meta property="og:locale" content="en_GB">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/images/mark.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&amp;display=swap">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Teaching a neural network to see the electron beam","alternativeHeadline":"A neural network that predicts the electron beam of an attosecond X-ray laser","description":"A U-Net trained on 10,200 simulations predicts the full phase-space image of an electron bunch from three accelerator settings in a fraction of a second.","inLanguage":"en","url":"https://www.attoxfel.com/blog/neural-network-electron-beam/","mainEntityOfPage":"https://www.attoxfel.com/blog/neural-network-electron-beam/","datePublished":"2026-12-25","dateModified":"2026-12-25","image":"https://www.attoxfel.com/images/share.jpg","author":{"@type":"Person","name":"Jiawei Yan","alternateName":"颜佳伟","url":"https://www.attoxfel.com/","affiliation":{"@type":"Organization","name":"Deutsches Elektronen-Synchrotron DESY"}},"citation":{"@type":"ScholarlyArticle","name":"U-Net-based surrogate modeling for attosecond X-ray free-electron lasers","sameAs":"https://doi.org/10.1140/epjd/s10053-026-01163-6","isPartOf":{"@type":"Periodical","name":"European Physical Journal D"}}}</script>
+    <script defer src="/blog.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="masthead">
+      <div class="wrap bar">
+        <a class="wordmark" href="/">AttoXFEL</a>
+        <nav id="navigation" aria-label="Main">
+          <a href="/#control">Pulse control</a>
+          <a href="/#science">Attosecond science</a>
+          <a href="/#papers">Publications</a>
+          <a href="/blog/" aria-current="true">Blog</a>
+          <a href="/#about">About</a>
+          <a href="/#press">Press</a>
+        </nav>
+        <div class="language" role="group" aria-label="Language"><a href="/blog/neural-network-electron-beam/" lang="en" aria-current="true">EN</a> <a href="/zh/blog/neural-network-electron-beam/" lang="zh-CN" hreflang="zh-CN">中文</a></div>
+        <button class="menu" type="button" aria-controls="navigation" aria-expanded="false">Menu</button>
+      </div>
+    </header>
+
+    <main id="content">
+      <article class="wrap post">
+        <header>
+          <h1>Teaching a neural network to see the electron beam</h1>
+          <p class="lead">To make attosecond pulses you have to know the shape of the electron bunch, but a measurement destroys it and a simulation takes minutes. We trained a neural network that draws the picture in a fraction of a second.</p>
+          <p class="byline">Jiawei Yan, December 2026</p>
+        </header>
+        <aside aria-label="The paper">
+          <h2>The paper</h2>
+          <p lang="en"><a href="https://doi.org/10.1140/epjd/s10053-026-01163-6" target="_blank" rel="noopener noreferrer">U-Net-based surrogate modeling for attosecond X-ray free-electron lasers</a></p>
+          <p class="where"><cite lang="en">European Physical Journal D</cite> 80, 53 (2026)</p>
+          <p class="role">Co-corresponding author</p>
+          <p><a href="https://arxiv.org/abs/2601.10898" target="_blank" rel="noopener noreferrer">arXiv:2601.10898</a></p>
+        </aside>
+        <div class="text">
+          <p>Tuning an X‑ray laser for attosecond pulses is a little like tuning an instrument that you cannot hear. The X‑ray pulse depends on a sharp spike in the electron bunch that is a few femtoseconds long or less. Small changes of the accelerating fields move this spike, make it higher or destroy it. The operator turns a knob and sees the result only at the very end, in the X‑rays.</p>
+          <p>It would be better to see the bunch itself. The most useful picture has two axes: the position of the electrons along the bunch and their energy. Experts call it the longitudinal phase space. A single image of it shows whether the spike is there, how strong it is and whether it will <a href="/blog/terawatt-attosecond-x-ray-pulses/">compress itself further</a> on its way.</p>
+          <h2>Why one cannot simply look</h2>
+          <p>There are instruments that record this image by sweeping the bunch sideways with a strong field and catching it on a screen. The bunch is lost in the process. While an experiment is using the X‑rays, this cannot be done with the same bunches.</p>
+          <p>Simulations give the image without touching the beam. A good one follows a hundred thousand or more particles through the whole accelerator. On one processor core this took about six minutes per setting. For planning that is fine. For somebody in the control room who wants to try twenty settings it is too slow.</p>
+          <h2>Learning from ten thousand simulations</h2>
+          <p>We let a neural network learn the relation between settings and image. The type we chose, a U-Net, was invented to find cells and organs in medical images. It is good at combining the overall shape of an image with fine detail, and the thin, curved structures of the phase space need both.</p>
+          <figure class="paper tall"><a href="/images/papers/unet-1.webp" aria-label="Open the figure in full size"><img src="/images/papers/unet-1.webp" width="2000" height="1541" loading="lazy" alt="Structure of the network. The image is made smaller step by step on the left and rebuilt on the right. The long arrows carry fine detail directly across."></a><figcaption>Structure of the network. The image is made smaller step by step on the left and rebuilt on the right. The long arrows carry fine detail directly across. <span>Fig. 1 in <a href="https://arxiv.org/abs/2601.10898" rel="noopener noreferrer" target="_blank">arXiv:2601.10898</a>.</span></figcaption></figure>
+          <p>Its input is very small: three numbers, the phases of three groups of accelerating cavities. Its output is an image of 256 by 256 pixels. As training material we ran 10,200 simulations of the attosecond mode <a href="/blog/attoshine-superradiant-attosecond-pulses/">that we had designed for SHINE</a>. The network learned from 8,000 of them, 2,000 were used to monitor the training, and 200 were kept aside for the final test.</p>
+          <p>An ordinary comparison of pixels makes a network draw blurred images, because blur is never very wrong. We therefore also rewarded it for putting edges in the right place.</p>
+          <h2>How good is it?</h2>
+          <p>On the 200 test cases the network drew images that look almost the same as the simulated ones, including the narrow spike. What matters most is the electron current that can be read from them. The peak current differed from the full simulation by 0.95 percent on average and the width of the spike by 1.8 percent.</p>
+          <figure class="paper tall"><a href="/images/papers/unet-2.webp" aria-label="Open the figure in full size"><img src="/images/papers/unet-2.webp" width="2000" height="1590" loading="lazy" alt="Three test cases, from a typical one to the worst: the simulated phase space, the prediction of the network, and the current profiles from both."></a><figcaption>Three test cases, from a typical one to the worst: the simulated phase space, the prediction of the network, and the current profiles from both. <span>Fig. 5 in <a href="https://arxiv.org/abs/2601.10898" rel="noopener noreferrer" target="_blank">arXiv:2601.10898</a>.</span></figcaption></figure>
+          <p>Pixel by pixel the mean deviation was about 14 percent. That sounds like more, but the measure is strict: a slight shift of a steep edge already counts as an error.</p>
+          <p>One prediction takes 0.15 seconds on the same processor core that needs six minutes for the simulation. That is more than two thousand times faster.</p>
+          <p>We also removed parts of the network to see what they contribute. The most important one was a mechanism that lets the network choose which fine details from early layers it uses later.</p>
+          <h2>What it cannot do yet</h2>
+          <p>The network knows only what it has been shown. It covers three settings in a narrow range of less than one degree each, and it has seen simulations only. A real accelerator drifts, has imperfections that are not in the model and offers many more knobs. Outside its training range the network can be wrong without noticing.</p>
+          <p>The next step is to combine it with measurements from a real machine. If that works, it could serve as a virtual instrument that shows the bunch while the experiment is running. It could also work with an optimisation program that searches for good settings and tries thousands of them on the network before it touches the accelerator.</p>
+          <p class="onward"><span>Next article</span> <a href="/blog/large-bandwidth-x-ray-laser/">An X‑ray laser with many colours at once</a></p>
+          <p class="onward"><a href="/blog/">All articles</a></p>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div>
+          <h2>Contact</h2>
+          <p>MXL group, DESY, Hamburg, Germany</p>
+          <p><a class="address" href="/#contact" data-email>Send an email</a></p>
+        </div>
+        <ul role="list">
+          <li><a href="https://scholar.google.com/citations?user=3v1JM90AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a></li>
+          <li><a href="https://www.researchgate.net/profile/Jiawei-Yan-11" target="_blank" rel="noopener noreferrer">ResearchGate</a></li>
+          <li><a href="https://www.linkedin.com/in/jiawei-yan-67090a227/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://www.jwyan.com/" target="_blank" rel="noopener noreferrer">jwyan.com</a></li>
+        </ul>
+        <p class="copyright">© <span data-year>2026</span> Jiawei Yan</p>
+      </div>
+    </footer>
+  </body>
+</html>

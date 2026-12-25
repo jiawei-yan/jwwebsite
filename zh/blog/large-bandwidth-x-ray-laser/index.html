@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>用进化算法找到的大带宽 X 射线激光 | 颜佳伟</title>
+    <meta name="description" content="进化算法如何为上海软 X 射线装置的现有设计找到一组参数，在 2 纳米波长处得到全带宽 4.6% 的 X 射线激光脉冲。">
+    <meta name="theme-color" content="#173160">
+    <link rel="canonical" href="https://www.attoxfel.com/zh/blog/large-bandwidth-x-ray-laser/">
+    <link rel="alternate" hreflang="en" href="https://www.attoxfel.com/blog/large-bandwidth-x-ray-laser/">
+    <link rel="alternate" hreflang="zh-CN" href="https://www.attoxfel.com/zh/blog/large-bandwidth-x-ray-laser/">
+    <link rel="alternate" hreflang="x-default" href="https://www.attoxfel.com/blog/large-bandwidth-x-ray-laser/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="用进化算法找到的大带宽 X 射线激光 | 颜佳伟">
+    <meta property="og:description" content="进化算法如何为上海软 X 射线装置的现有设计找到一组参数，在 2 纳米波长处得到全带宽 4.6% 的 X 射线激光脉冲。">
+    <meta property="og:image" content="https://www.attoxfel.com/images/share.jpg">
+    <meta property="og:url" content="https://www.attoxfel.com/zh/blog/large-bandwidth-x-ray-laser/">
+    <meta property="og:locale" content="zh_CN">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/images/mark.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&amp;display=swap">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"让 X 射线激光同时带上多种“颜色”","alternativeHeadline":"用进化算法找到的大带宽 X 射线激光","description":"进化算法如何为上海软 X 射线装置的现有设计找到一组参数，在 2 纳米波长处得到全带宽 4.6% 的 X 射线激光脉冲。","inLanguage":"zh-CN","url":"https://www.attoxfel.com/zh/blog/large-bandwidth-x-ray-laser/","mainEntityOfPage":"https://www.attoxfel.com/zh/blog/large-bandwidth-x-ray-laser/","datePublished":"2026-12-25","dateModified":"2026-12-25","image":"https://www.attoxfel.com/images/share.jpg","author":{"@type":"Person","name":"Jiawei Yan","alternateName":"颜佳伟","url":"https://www.attoxfel.com/","affiliation":{"@type":"Organization","name":"Deutsches Elektronen-Synchrotron DESY"}},"citation":{"@type":"ScholarlyArticle","name":"Generation of large-bandwidth x-ray free electron laser with evolutionary many-objective optimization algorithm","sameAs":"https://doi.org/10.1103/PhysRevAccelBeams.22.020703","isPartOf":{"@type":"Periodical","name":"Physical Review Accelerators and Beams"}}}</script>
+    <script defer src="/blog.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">跳到正文</a>
+    <header class="masthead">
+      <div class="wrap bar">
+        <a class="wordmark" href="/">AttoXFEL</a>
+        <nav id="navigation" aria-label="主导航">
+          <a href="/#control">脉冲操控</a>
+          <a href="/#science">阿秒科学</a>
+          <a href="/#papers">论文</a>
+          <a href="/zh/blog/" aria-current="true">博客</a>
+          <a href="/#about">简介</a>
+          <a href="/#press">报道</a>
+        </nav>
+        <div class="language" role="group" aria-label="语言"><a href="/blog/large-bandwidth-x-ray-laser/" lang="en" hreflang="en">EN</a> <a href="/zh/blog/large-bandwidth-x-ray-laser/" lang="zh-CN" aria-current="true">中文</a></div>
+        <button class="menu" type="button" aria-controls="navigation" aria-expanded="false">菜单</button>
+      </div>
+    </header>
+
+    <main id="content">
+      <article class="wrap post">
+        <header>
+          <h1>让 X 射线激光<wbr>同时带上多种“颜色”</h1>
+          <p class="lead">激光的可贵之处在于颜色纯。有些 X 射线实验却希望相反，要一次闪光同时包含许多种颜色。我们让进化算法去寻找办法，从现有的加速器设计中得到这样的光。</p>
+          <p class="byline">颜佳伟，2026 年 12 月</p>
+        </header>
+        <aside aria-label="对应论文">
+          <h2>对应论文</h2>
+          <p lang="en"><a href="https://doi.org/10.1103/PhysRevAccelBeams.22.020703" target="_blank" rel="noopener noreferrer">Generation of large-bandwidth x-ray free electron laser with evolutionary many-objective optimization algorithm</a></p>
+          <p class="where"><cite lang="en">Physical Review Accelerators and Beams</cite> 22, 020703 (2019)</p>
+          <p class="role">第一作者</p>
+          <p><a href="https://arxiv.org/abs/1806.04993" target="_blank" rel="noopener noreferrer">arXiv:1806.04993</a></p>
+        </aside>
+        <div class="text">
+          <p>自由电子激光的一次 X 射线闪光只包含很窄的波长范围，约为中心波长的千分之一。对大多数用途来说，这是优点。</p>
+          <p>对另一些用途来说，这却是限制。做谱学时，人们想知道样品在每个波长上吸收多少。光谱窄，就只能一个波长一个波长地测，还得指望样品始终不变；光谱宽，一次闪光就能得到整条曲线。在晶体学中，较宽的光谱能同时捕捉到晶体的更多反射，所需的晶体也就更少。</p>
+          <h2>颜色由能量决定</h2>
+          <p>电子发出的波长取决于它的能量。如果束团前后的能量不同，发出的颜色也就不同，整个闪光的光谱就变宽了。能量的相对差别是多少，波长的相对差别就是它的两倍。</p>
+          <p>加速器通常想方设法让整个束团的能量保持一致。我们却要一个又大又均匀的能量斜坡。一种办法是把束团压缩过头。在磁压缩器里，后面的电子会追上前面的电子，如果过了最短点还继续压，后面的就会超到前面去，次序颠倒过来。此后，束团在狭窄的加速结构中留下的场不再减小能量斜坡，反而会把它加大。</p>
+          <h2>目标太多，单靠试探不行</h2>
+          <p>这种“过压缩”相当剧烈。束团经过最短点时会强烈辐射，品质可能因此受损。好的方案要同时满足好几个愿望：能量斜坡大、电流高、每一小片内部的能散小、电流沿束团分布均匀。它们又互相矛盾，斜坡很漂亮的参数，电子可能都待在错误的位置。</p>
+          <p>五个加速器参数同时影响四个目标，靠反复试探是走不通的。我们用了一种叫 NSGA-III 的进化算法。它从 300 组随机参数开始，逐一模拟，留下较好的，让它们混合、变异，如此重复 100 代。它不会只挑出一个优胜者，给出的是一整族最好的折中方案，再由人来选择。据我们所知，这是这种专为四个以上目标而设计的算法首次用于加速器中的电子束。</p>
+          <figure class="paper wide"><a href="/images/papers/bandwidth-1.webp" aria-label="查看大图"><img src="/images/papers/bandwidth-1.webp" width="2000" height="259" loading="lazy" alt="上海装置的加速器。上方标出了我们优化的五个参数：L1 和线性化器（Linearizer）的电压与相位，以及第一个压缩器的角度。"></a><figcaption>上海装置的加速器。上方标出了我们优化的五个参数：L1 和线性化器（Linearizer）的电压与相位，以及第一个压缩器的角度。 <span>图源：<a href="https://arxiv.org/abs/1806.04993" rel="noopener noreferrer" target="_blank">arXiv:1806.04993</a>，图 1。</span></figcaption></figure>
+          <h2>数字最好的，并不是最好的方案</h2>
+          <p>这一族方案给我们上了一课。斜坡最大的方案达到 4.4%，但它们的电流在前端有一个尖锐的峰，后面拖着又长又稀的尾巴。斜坡大部分落在尾部，而那里的电子太少，发不出足够的光。纸面上创了纪录，实际上没有用处。电流均匀的方案斜坡只有一半左右，得到的 X 射线却好得多。</p>
+          <p>即便如此，还是差了一点。斜坡为 2.4% 的束团本应给出接近 4.8% 的带宽，模拟结果却只有 3.1%。原因是压缩器里的辐射让束团的各个薄片左右错开，像一叠被推歪的扑克牌，结果并不是每一片都能沿着正确的路线穿过波荡器。</p>
+          <p>于是我们把束团的“整齐程度”作为第五个目标，再交给算法两块磁铁去调节。这一次，它找到了斜坡为 2.5%、各薄片又对得很齐的方案，在 2 纳米波长处得到 4.6% 的全带宽，每个脉冲 286 微焦。随后，我们在预期的误差范围内随机改变机器参数一千次。能量斜坡很稳定，涨落不到 1%；峰值电流的涨落则为 15%。</p>
+          <figure class="paper pair"><a href="/images/papers/bandwidth-2a.webp" aria-label="查看大图"><img src="/images/papers/bandwidth-2a.webp" width="1000" height="750" loading="lazy" alt="我们选定的解：能量沿束团均匀倾斜（左），由此得到 2 纳米附近的宽光谱（右）。"></a><a href="/images/papers/bandwidth-3b.webp" aria-label="查看大图"><img src="/images/papers/bandwidth-3b.webp" width="1000" height="750" loading="lazy" alt=""></a><figcaption>我们选定的解：能量沿束团均匀倾斜（左），由此得到 2 纳米附近的宽光谱（右）。 <span>图源：<a href="https://arxiv.org/abs/1806.04993" rel="noopener noreferrer" target="_blank">arXiv:1806.04993</a>，图 6, 7。</span></figcaption></figure>
+          <h2>留下了什么</h2>
+          <p>以上全部是模拟结果，针对的是上海软 X 射线装置的设计。它说明，不增加设备，只靠调整参数，就有可能得到宽带模式。</p>
+          <p>这种工作方式也延续到了后来的项目中。束流动力学里到处是目标互相冲突的问题，优化算法和<a href="/zh/blog/neural-network-electron-beam/">机器学习</a>正适合处理它们。这里不得不放弃的那个尖锐电流峰，也自有用处：它很接近产生极短脉冲所需要的形状，而极短脉冲后来成了<a href="/zh/blog/terawatt-attosecond-x-ray-pulses/">我们阿秒 X 射线工作的主题</a>。</p>
+          <p class="onward"><span>下一篇</span> <a href="/zh/blog/triple-bend-electron-delay/">给电子束一条<wbr>更平稳的弯路</a></p>
+          <p class="onward"><a href="/zh/blog/">全部文章</a></p>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div>
+          <h2>联系</h2>
+          <p>德国汉堡 DESY，MXL 组</p>
+          <p><a class="address" href="/#contact" data-email>发送邮件</a></p>
+        </div>
+        <ul role="list">
+          <li><a href="https://scholar.google.com/citations?user=3v1JM90AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a></li>
+          <li><a href="https://www.researchgate.net/profile/Jiawei-Yan-11" target="_blank" rel="noopener noreferrer">ResearchGate</a></li>
+          <li><a href="https://www.linkedin.com/in/jiawei-yan-67090a227/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://www.jwyan.com/" target="_blank" rel="noopener noreferrer">jwyan.com</a></li>
+        </ul>
+        <p class="copyright">© <span data-year>2026</span> Jiawei Yan</p>
+      </div>
+    </footer>
+  </body>
+</html>

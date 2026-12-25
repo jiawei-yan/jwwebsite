@@ -4,13 +4,14 @@ const menu = bar.querySelector(".menu");
 const nav = bar.querySelector("nav");
 const preference = "jwyan-site-language";
 
-// English is in the page. The Chinese text sits next to it in data-zh, data-alt-zh or data-label-zh.
+// English is in the page. The Chinese text sits next to it in data-zh, data-alt-zh or data-label-zh, and
+// data-href-zh holds the address of the Chinese page for links to the blog.
 const texts = [...document.querySelectorAll("[data-zh]")].map(node => ({
   node, en: node.innerHTML, zh: node.dataset.zh,
 }));
-const labels = [...document.querySelectorAll("[data-alt-zh], [data-label-zh]")].map(node => {
-  const name = node.hasAttribute("data-alt-zh") ? "alt" : "aria-label";
-  return { node, name, en: node.getAttribute(name), zh: node.dataset.altZh || node.dataset.labelZh };
+const labels = [...document.querySelectorAll("[data-alt-zh], [data-label-zh], [data-href-zh]")].map(node => {
+  const name = node.hasAttribute("data-alt-zh") ? "alt" : node.hasAttribute("data-href-zh") ? "href" : "aria-label";
+  return { node, name, en: node.getAttribute(name), zh: node.dataset.altZh || node.dataset.hrefZh || node.dataset.labelZh };
 });
 const description = document.querySelector('meta[name="description"]');
 const english = { title: document.title, description: description.content };
@@ -65,7 +66,7 @@ document.addEventListener("keydown", event => {
 });
 
 // Mark the section being read.
-const links = [...nav.querySelectorAll("a")];
+const links = [...nav.querySelectorAll('a[href^="#"]')];
 const sections = links.map(link => document.querySelector(link.hash));
 function markSection() {
   const line = bar.offsetHeight + window.innerHeight * 0.25;
