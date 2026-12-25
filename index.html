@@ -3,378 +3,811 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Jiawei Yan | Attosecond XFEL and Beyond</title>
-    <meta name="description" content="Jiawei Yan is a physicist at DESY in Hamburg. His research focuses on attosecond hard X-rays, X-ray pulse shaping and seeded free-electron lasers.">
-    <meta name="theme-color" content="#faf9f5">
+    <title>Jiawei Yan | X-ray Pulse Control and Attosecond Science</title>
+    <meta name="description" content="Jiawei Yan is a scientist at DESY in Hamburg. He works on accelerator and free-electron laser physics for full control of X-ray pulses, and on frontier applications of XFELs, especially attosecond science.">
+    <meta name="theme-color" content="#173160">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Jiawei Yan | Attosecond XFEL and Beyond">
-    <meta property="og:description" content="Research and selected publications on attosecond X-rays and free-electron lasers at DESY in Hamburg.">
-    <meta property="og:image" content="https://www.attoxfel.com/images/attosecond-generation.webp">
+    <meta property="og:title" content="Jiawei Yan | X-ray Pulse Control and Attosecond Science">
+    <meta property="og:description" content="Full control of X-ray pulses, and the attosecond science it makes possible. Research and publications of Jiawei Yan, DESY, Hamburg.">
+    <meta property="og:image" content="https://www.attoxfel.com/images/share.jpg">
     <meta property="og:url" content="https://www.attoxfel.com/">
     <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://www.attoxfel.com/">
     <link rel="icon" href="./images/mark.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,40,400;0,40,500;1,40,400&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&amp;display=swap">
     <link rel="stylesheet" href="./styles.css">
-    <noscript>
-      <style>
-        .language, [data-email-trigger], .frontispiece, .enlarge::after, .topic h3 button::before, .topic h3 button::after { display: none; }
-        .intro { display: block; }
-        .lead { max-width: 66ch; }
-        .topic h3 button, .enlarge { cursor: auto; }
-        .plate + .plate { margin-top: 24px; }
-        nav { flex-wrap: wrap; }
-      </style>
-    </noscript>
+    <noscript><style>.language, [data-email], .close { display: none; } dialog:target { display: block; position: static; }</style></noscript>
     <script defer src="./main.js"></script>
   </head>
   <body id="home">
     <a class="skip" href="#content" data-zh="跳到正文">Skip to content</a>
     <header class="masthead">
       <div class="wrap bar">
-        <a class="wordmark" href="#home" aria-label="AttoXFEL">
-          <img src="./images/mark.svg" alt="" width="45" height="38">
-          <span><i>Atto</i>XFEL</span>
-        </a>
+        <a class="wordmark" href="#home">AttoXFEL</a>
         <nav id="navigation" aria-label="Main" data-label-zh="主导航">
-          <a href="#research" data-zh="研究">Research</a>
+          <a href="#control" data-zh="脉冲操控">Pulse control</a>
+          <a href="#science" data-zh="阿秒科学">Attosecond science</a>
           <a href="#papers" data-zh="论文">Publications</a>
           <a href="#about" data-zh="简介">About</a>
-          <a href="#awards" data-zh="荣誉">Honors</a>
-          <a href="#contact" data-zh="联系">Contact</a>
+          <a href="#press" data-zh="报道">Press</a>
         </nav>
         <div class="language" role="group" aria-label="Language" data-label-zh="语言">
           <button type="button" lang="en" data-lang-button="en" aria-pressed="true">EN</button>
-          <span aria-hidden="true">/</span>
           <button type="button" lang="zh-CN" data-lang-button="zh" aria-pressed="false">中文</button>
         </div>
-        <button class="menu" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Navigation menu" data-label-zh="导航菜单">
-          <span></span><span></span>
-        </button>
+        <button class="menu" type="button" aria-controls="navigation" aria-expanded="false" data-zh="菜单">Menu</button>
       </div>
     </header>
 
     <main id="content">
-      <section class="intro wrap" aria-labelledby="name">
-        <div class="intro-copy">
+      <section class="hero" aria-labelledby="name">
+        <picture>
+          <source media="(max-width: 760px)" srcset="./images/pulses-phone.webp" width="1200" height="802">
+          <img class="art" src="./images/pulses-1440.webp" srcset="./images/pulses-1440.webp 1440w, ./images/pulses-2880.webp 2880w" sizes="100vw" width="1440" height="794" fetchpriority="high"
+            alt="Illustration: electrons travel along an undulator and emit two X-ray pulses, one with flat wavefronts and one with a helical wavefront" data-alt-zh="示意图：电子束穿过波荡器，先后发出两个 X 射线脉冲，一个波前平整，一个波前呈螺旋形">
+        </picture>
+        <div class="wrap hero-copy">
           <h1 id="name"><span lang="en">Jiawei Yan</span> <span lang="zh-CN">颜佳伟</span></h1>
-          <p class="position" data-zh="DESY 科学家，德国汉堡">Scientist at DESY, Hamburg, Germany</p>
-          <p class="lead" data-zh="我研究硬 X 射线阿秒脉冲的产生与调控。在欧洲 XFEL，我和同事们通过整形电子束，获得了峰值功率达太瓦量级、脉宽仅几百阿秒的 X 射线脉冲。">I study how to generate and shape attosecond pulses of hard X‑rays. At the European XFEL, my colleagues and I produce these pulses at terawatt peak powers.</p>
-          <div class="intro-links">
-            <button type="button" class="mail" data-email-trigger>
-              <svg width="19" height="16" viewBox="0 0 22 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                <rect x="1.5" y="2" width="19" height="14" rx="1.2"/><path d="m2 3 9 7 9-7"/>
+          <p class="position" data-zh="DESY 科学家，德国汉堡">Scientist at DESY, Hamburg</p>
+          <div class="statement">
+            <p data-zh="&lt;span&gt;从加速器物理和自由电子激光物理出发，&lt;/span&gt;&lt;span&gt;实现对 X 射线脉冲的完全操控。&lt;/span&gt;">I start from the physics of accelerators and free-electron lasers, and work towards full control of X‑ray pulses.</p>
+            <p data-zh="&lt;span&gt;用性能推到极限的 XFEL 脉冲&lt;/span&gt;&lt;span&gt;探索前沿科学，&lt;/span&gt;&lt;span&gt;尤其是阿秒科学。&lt;/span&gt;">With XFEL pulses pushed to their limits, I explore new science, above all attosecond science.</p>
+          </div>
+          <p class="links">
+            <a href="#contact" data-email data-zh="电子邮件">Email</a>
+            <a href="https://scholar.google.com/citations?user=3v1JM90AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+            <a href="https://www.linkedin.com/in/jiawei-yan-67090a227/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </p>
+        </div>
+      </section>
+
+      <section id="control" class="direction" aria-labelledby="control-title">
+        <div class="wrap split">
+          <div class="overview">
+            <h2 id="control-title" data-zh="X 射线脉冲的完全操控">Full control of X&#8209;ray pulses</h2>
+            <p data-zh="X 射线激光脉冲的脉宽、功率、光谱和波前，都由电子束决定。我研究如何通过操控电子束，把这四个量逐一掌握在手中。">The electron beam decides what an X‑ray laser pulse looks like: its duration, power, spectrum and wavefront. I shape the beam to gain control over all four.</p>
+            <figure>
+              <img src="./images/attosecond-generation.webp" width="1800" height="1191" loading="lazy" alt="Artist’s view of an electron bunch compressed into a short spike that emits an intense X-ray pulse" data-alt-zh="艺术示意图：电子束团被压缩成极短的尖峰，发出强 X 射线脉冲">
+              <figcaption data-zh="电子束团被压缩成极短的尖峰，由此产生阿秒脉冲。">A bunch compressed into a short spike emits an attosecond pulse.</figcaption>
+            </figure>
+          </div>
+          <div class="works">
+            <article>
+              <h3 data-zh="太瓦级阿秒脉冲">Terawatt attosecond pulses</h3>
+              <p data-zh="在欧洲 XFEL，我们把电子束团中的一小段压缩成极短的电流尖峰，以高重复频率产生 9 keV 的硬 X 射线脉冲。平均单脉冲能量约 180 µJ，估算平均脉宽约 200 阿秒，峰值功率达太瓦量级。">At the European XFEL we compressed a short slice of the electron bunch into a current spike and produced 9 keV pulses at high repetition rate. They carry about 180 µJ on average, last an estimated 200 attoseconds and reach terawatt peak power.</p>
+              <p class="refs"><a href="#terawatt"><cite>Nature Photonics</cite> 2024</a> <a href="#read-terawatt" data-zh="通俗讲解">In plain words</a></p>
+            </article>
+            <article>
+              <h3 data-zh="阿秒 XFEL 的统一物理图像">One physical picture for attosecond XFELs</h3>
+              <p data-zh="过去十年提出的阿秒 XFEL 方案各不相同，但大多依靠一段极短的强流电子束。我们证明它们遵循同一套物理：电子束的有效出光长度同时决定峰值功率和脉宽，也决定了在功率、脉宽和单尖峰概率之间如何取舍。">A decade of attosecond XFEL schemes look different, yet most rely on a short, high-current spike. We showed that they share the same physics. The effective lasing length of the beam sets both peak power and pulse duration, and with them the trade-off between power, shortness and a clean single spike.</p>
+              <p class="refs"><a href="#prab-2026"><cite>Phys. Rev. Accel. Beams</cite> 2026</a> <a href="#read-prab-2026" data-zh="通俗讲解">In plain words</a></p>
+            </article>
+            <article>
+              <h3 data-zh="携带轨道角动量的脉冲与脉冲对">Vortex pulses and pulse pairs</h3>
+              <p data-zh="我们提出用自种子方案直接产生带螺旋波前的 X 射线，并进一步在模拟中得到成对的阿秒脉冲：两个脉冲的拓扑荷不同，间隔可调，最长达数百阿秒。">We proposed a self-seeding scheme that gives X‑rays a helical wavefront at the source. In simulations we took it further, to pairs of attosecond pulses that carry different topological charges and sit up to several hundred attoseconds apart.</p>
+              <p class="refs"><a href="#pulse-pair"><cite>Phys. Rev. Lett.</cite> 2026</a> <a href="#oam"><cite>Adv. Photonics Nexus</cite> 2023</a> <a href="#read-pulse-pair" data-zh="通俗讲解">In plain words</a></p>
+            </article>
+            <article class="with-covers">
+              <div>
+                <h3 data-zh="高重复频率种子型激光">Seeded lasers at high repetition rate</h3>
+                <p data-zh="外种子方案需要很强的种子激光，这限制了重复频率。我们在实验中证明，电子束可以自己放大微弱的种子调制；激光也可以在一块普通的二极磁铁中调制电子束。">External seeding needs a powerful laser, and that limits the repetition rate. We showed in experiments that the electron beam can amplify a weak seed modulation by itself, and that a laser can modulate the beam inside a simple dipole magnet.</p>
+                <p class="refs"><a href="#seeded-fel"><cite>Phys. Rev. Lett.</cite> 2021</a> <a href="#dipole"><cite>Adv. Photonics</cite> 2021</a> <a href="#self-modulation"><cite>Adv. Photonics Nexus</cite> 2023</a> <a href="#read-seeded-fel" data-zh="通俗讲解">In plain words</a></p>
+              </div>
+              <img src="./images/self-modulation-hghg.webp" width="927" height="1200" loading="lazy" alt="Cover of Advanced Photonics Nexus, volume 2, issue 3, on self-modulated seeded free-electron lasers" data-alt-zh="Advanced Photonics Nexus 第 2 卷第 3 期封面，主题为自调制种子型自由电子激光">
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="science" class="direction tinted" aria-labelledby="science-title">
+        <div class="wrap split">
+          <div class="overview">
+            <h2 id="science-title" data-zh="前沿 XFEL 科学与阿秒科学">Frontier XFEL and attosecond science</h2>
+            <p data-zh="硬 X 射线的波长与原子间距相当，阿秒则是电子运动的时间尺度。我关心的是，当两者结合，脉冲又足够强时，我们能看到什么，能进入怎样的新物理区间。">Hard X‑rays have wavelengths as short as the distance between atoms, and attoseconds are the timescale on which electrons move. I want to find out what we can see, and which new regimes we can enter, when one intense pulse offers both.</p>
+            <figure class="plot">
+              <svg viewBox="0 0 560 292" role="img" aria-label="Focal spot of 180 by 330 nanometres and pulse of 300 attoseconds, full width at half maximum" data-label-zh="180 × 330 纳米的焦斑与 300 阿秒的脉冲，均为半高全宽">
+                <defs><radialGradient id="spot"><stop offset="0.000" stop-color="rgb(255,247,236)" stop-opacity="1.000"/><stop offset="0.083" stop-color="rgb(247,243,237)" stop-opacity="1.000"/><stop offset="0.167" stop-color="rgb(223,230,239)" stop-opacity="1.000"/><stop offset="0.250" stop-color="rgb(188,212,242)" stop-opacity="0.877"/><stop offset="0.333" stop-color="rgb(146,191,246)" stop-opacity="0.711"/><stop offset="0.417" stop-color="rgb(109,168,245)" stop-opacity="0.542"/><stop offset="0.500" stop-color="rgb(88,142,225)" stop-opacity="0.389"/><stop offset="0.583" stop-color="rgb(71,121,208)" stop-opacity="0.263"/><stop offset="0.667" stop-color="rgb(58,105,196)" stop-opacity="0.168"/><stop offset="0.750" stop-color="rgb(49,93,187)" stop-opacity="0.101"/><stop offset="0.833" stop-color="rgb(44,86,181)" stop-opacity="0.057"/><stop offset="0.917" stop-color="rgb(40,81,178)" stop-opacity="0.030"/><stop offset="1.000" stop-color="rgb(38,79,176)" stop-opacity="0"/></radialGradient><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#71aef9" stop-opacity=".55"/><stop offset="1" stop-color="#71aef9" stop-opacity=".04"/></linearGradient></defs>
+                <ellipse cx="130" cy="146" rx="81.0" ry="148.5" fill="url(#spot)"/>
+                <ellipse cx="130" cy="146" rx="32.4" ry="59.4" class="half"/>
+                <path class="dim" d="M97.6 227.4v10M162.4 227.4v10M97.6 232.4H162.4M198.4 86.6h10M198.4 205.4h10M203.4 86.6V205.4"/>
+                <text x="130" y="255.4" text-anchor="middle">180 nm</text><text x="215.4" y="151">330 nm</text>
+                <path d="M275.0 236.0L279.0 236.0L283.0 236.0L287.0 236.0L291.0 236.0L295.0 235.9L299.0 235.9L303.0 235.7L307.0 235.5L311.0 235.2L315.0 234.7L319.0 233.9L323.0 232.7L327.0 230.9L331.0 228.4L335.0 224.9L339.0 220.1L343.0 213.8L347.0 205.8L351.0 195.9L355.0 184.1L359.0 170.4L363.0 155.1L367.0 138.7L371.0 121.8L375.0 105.2L379.0 89.9L383.0 76.7L387.0 66.6L391.0 60.2L395.0 58.0L399.0 60.2L403.0 66.6L407.0 76.7L411.0 89.9L415.0 105.2L419.0 121.8L423.0 138.7L427.0 155.1L431.0 170.4L435.0 184.1L439.0 195.9L443.0 205.8L447.0 213.8L451.0 220.1L455.0 224.9L459.0 228.4L463.0 230.9L467.0 232.7L471.0 233.9L475.0 234.7L479.0 235.2L483.0 235.5L487.0 235.7L491.0 235.9L495.0 235.9L499.0 236.0L503.0 236.0L507.0 236.0L511.0 236.0L515.0 236.0L515 236L275 236Z" fill="url(#fill)"/><path class="curve" d="M275.0 236.0L279.0 236.0L283.0 236.0L287.0 236.0L291.0 236.0L295.0 235.9L299.0 235.9L303.0 235.7L307.0 235.5L311.0 235.2L315.0 234.7L319.0 233.9L323.0 232.7L327.0 230.9L331.0 228.4L335.0 224.9L339.0 220.1L343.0 213.8L347.0 205.8L351.0 195.9L355.0 184.1L359.0 170.4L363.0 155.1L367.0 138.7L371.0 121.8L375.0 105.2L379.0 89.9L383.0 76.7L387.0 66.6L391.0 60.2L395.0 58.0L399.0 60.2L403.0 66.6L407.0 76.7L411.0 89.9L415.0 105.2L419.0 121.8L423.0 138.7L427.0 155.1L431.0 170.4L435.0 184.1L439.0 195.9L443.0 205.8L447.0 213.8L451.0 220.1L455.0 224.9L459.0 228.4L463.0 230.9L467.0 232.7L471.0 233.9L475.0 234.7L479.0 235.2L483.0 235.5L487.0 235.7L491.0 235.9L495.0 235.9L499.0 236.0L503.0 236.0L507.0 236.0L511.0 236.0L515.0 236.0"/>
+                <path class="axis" d="M275 236H515M295 236v6M395 236v6M495 236v6"/>
+                <path class="dim" d="M365 147H425M365 142v10M425 142v10"/>
+                <text x="437" y="152">300 as</text>
+                <text class="tick" x="295" y="260" text-anchor="middle">−500</text><text class="tick" x="395" y="260" text-anchor="middle">0</text><text class="tick" x="495" y="260" text-anchor="middle">500 as</text>
               </svg>
-              <span data-zh="电子邮件">Email</span>
-            </button>
-            <a class="external" href="https://scholar.google.com/citations?user=3v1JM90AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-            <a class="external" href="https://www.linkedin.com/in/jiawei-yan-67090a227/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <figcaption data-zh="焦斑与脉冲的形状，按论文给出的半高全宽以高斯分布绘制。">Focal spot and pulse shape, drawn as Gaussians from the widths (FWHM) given in the paper.</figcaption>
+            </figure>
           </div>
-        </div>
-        <figure class="frontispiece">
-          <canvas width="1600" height="1000" role="img" aria-label="Illustration of two twisting X-ray pulses, not to scale" data-label-zh="两个扭转的 X 射线脉冲示意图，非实测数据"></canvas>
-          <figcaption>
-            <a href="#pulse-pair"><span data-zh="阿秒 X 射线脉冲对">Attosecond X-ray pulse pair</span></a>
-          </figcaption>
-        </figure>
-      </section>
-
-      <section id="research" class="section wrap" aria-labelledby="research-title">
-        <h2 id="research-title" data-zh="研究方向">Research</h2>
-        <div class="research-grid">
-          <div class="topics">
-            <article class="topic" data-current>
-              <h3>
-                <button type="button" aria-expanded="true" aria-controls="topic-terawatt" data-zh="硬 X 射线阿秒脉冲">Attosecond hard X-rays</button>
-              </h3>
-              <div id="topic-terawatt" class="topic-text">
-                <p data-zh="在欧洲 XFEL，我们压缩电子束团中的一小段，产生了光子能量为 9 keV 的硬 X 射线脉冲。平均每个脉冲的能量约为 180 µJ，估算的平均脉宽约为 200 阿秒（半高全宽）。">We compressed a short slice of an electron bunch at the European XFEL. The resulting 9 keV X-ray pulses had a mean energy of about 180 µJ. We estimated their average duration at 200 attoseconds (FWHM).</p>
-                <a class="external" href="https://www.nature.com/articles/s41566-024-01566-0" target="_blank" rel="noopener noreferrer"><em>Nature Photonics</em> (2024)</a>
-              </div>
+          <div class="works">
+            <article>
+              <h3 data-zh="强度最高的硬 X 射线阿秒脉冲">The most intense attosecond hard X‑ray pulses</h3>
+              <p data-zh="我们把欧洲 XFEL 的阿秒脉冲聚焦到纳米尺度，创下这类脉冲峰值强度和能量密度的纪录。铜原子的放大自发辐射出现饱和，独立印证了 10&lt;sup&gt;20&lt;/sup&gt; W/cm&lt;sup&gt;2&lt;/sup&gt; 的强度量级。">We focused attosecond pulses from the European XFEL to the nanoscale and set records for their peak intensity and fluence. Amplified spontaneous emission from copper atoms saturated, which independently confirms an intensity on the order of 10<sup>20</sup> W/cm<sup>2</sup>.</p>
+              <dl class="values">
+                <div class="main"><dt data-zh="峰值强度">Peak intensity</dt><dd>2.1 × 10<sup>20</sup> W/cm<sup>2</sup></dd></div>
+                <div><dt data-zh="能量密度">Fluence</dt><dd>6.7 × 10<sup>4</sup> J/cm<sup>2</sup></dd></div>
+                <div><dt data-zh="脉宽">Pulse duration</dt><dd>300 as</dd></div>
+                <div><dt data-zh="光子能量">Photon energy</dt><dd>10 keV</dd></div>
+              </dl>
+              <p class="refs"><a href="#optica-2026"><cite>Optica</cite> 2026</a> <a href="#press" data-zh="媒体报道">Press coverage</a> <a href="#read-optica-2026" data-zh="通俗讲解">In plain words</a></p>
             </article>
-            <article class="topic">
-              <h3>
-                <button type="button" aria-expanded="true" aria-controls="topic-oam" data-zh="携带轨道角动量的 X 射线">X-rays with orbital angular momentum</button>
-              </h3>
-              <div id="topic-oam" class="topic-text">
-                <p data-zh="光的波前可以绕传播轴旋转。我们研究如何在自由电子激光中直接产生这样的 X 射线。模拟表明，相隔几百阿秒的两个脉冲可以携带不同的拓扑荷。">We study how to make the wavefront of an X-ray pulse twist as it travels. Our simulations show how two pulses separated by a few hundred attoseconds can carry different topological charges.</p>
-                <a class="external" href="https://doi.org/10.1117/1.APN.2.3.036001" target="_blank" rel="noopener noreferrer"><em>Advanced Photonics Nexus</em> (2023)</a>
-                <a class="external" href="https://doi.org/10.1103/4pgc-gvwm" target="_blank" rel="noopener noreferrer"><em>Physical Review Letters</em> <span data-zh="（已接收）">(accepted)</span></a>
-              </div>
+            <article>
+              <h3 data-zh="强场下的 X 射线与物质">Matter under extreme X‑rays</h3>
+              <p data-zh="在这样的强度下，可以研究 X 射线与物质的高阶非线性相互作用，也可以赶在辐射损伤发生之前测定结构。">At these intensities it becomes possible to study higher-order nonlinear interactions between X‑rays and matter, and to determine structures before radiation damage sets in.</p>
             </article>
-            <article class="topic">
-              <h3>
-                <button type="button" aria-expanded="true" aria-controls="topic-self-modulation" data-zh="高重复频率种子型自由电子激光">Seeding at high repetition rates</button>
-              </h3>
-              <div id="topic-self-modulation" class="topic-text">
-                <p data-zh="高重复频率运行时，种子激光器的平均功率往往是限制因素。我们在实验中验证，电子束可以利用自身的辐射，放大种子激光在束流中引入的微弱能量调制。">At high repetition rates, the power required from the seed laser can limit operation. We showed how the electron beam can amplify the weak energy modulation that the seed laser imprints on it.</p>
-                <a class="external" href="https://doi.org/10.1117/1.APN.2.3.036004" target="_blank" rel="noopener noreferrer"><em>Advanced Photonics Nexus</em> (2023)</a>
-                <a class="external" href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.126.084801" target="_blank" rel="noopener noreferrer"><em>Physical Review Letters</em> (2021)</a>
-              </div>
+            <article>
+              <h3 data-zh="追踪电子的运动">Following electrons as they move</h3>
+              <p data-zh="用一对阿秒脉冲，前一个激发体系，后一个在几百阿秒之后记录电子的响应。我们提出的脉冲对方案，正是在为原子分辨的硬 X 射线泵浦–探测实验做准备。">With a pair of attosecond pulses, the first can excite a system and the second can record how its electrons respond a few hundred attoseconds later. Our pulse-pair scheme is a step towards such pump–probe experiments with hard X‑rays.</p>
+              <p class="refs"><a href="#pulse-pair"><cite>Phys. Rev. Lett.</cite> 2026</a></p>
             </article>
-            <article class="topic">
-              <h3>
-                <button type="button" aria-expanded="true" aria-controls="topic-dipole" data-zh="激光与电子束相互作用">Laser–electron interactions</button>
-              </h3>
-              <div id="topic-dipole" class="topic-text">
-                <p data-zh="二极磁铁能改变电子束的运动方向。我们在实验中观察到，电子束经过磁铁时，激光可以调制电子的能量。">A dipole magnet bends an electron beam. We showed experimentally that a laser can also modulate the energy of the electrons as they pass through the bend.</p>
-                <a class="external" href="https://www.spiedigitallibrary.org/journals/advanced-photonics/volume-3/issue-04/045003/First-observation-of-laser-beam-interaction-in-a-dipole-magnet/10.1117/1.AP.3.4.045003.full" target="_blank" rel="noopener noreferrer"><em>Advanced Photonics</em> (2021)</a>
-              </div>
+            <article>
+              <h3 data-zh="未来：阿秒量子相干操控">Next: attosecond quantum coherent control</h3>
+              <p data-zh="这是我最感兴趣的未来方向。阿秒脉冲可以在电子的量子相干性消失之前激发它，第二个脉冲再以精确的延时和相位到达，让不同的量子路径相互干涉，从而选择增强哪一种结果。这样，我们就能从观察电子走向操控电子的量子态。要做到这一点，脉冲的强度、延时和相位都必须受控，这也正是我研究脉冲操控的长远目标。">This is the future that interests me most. An attosecond pulse can excite electrons before their quantum coherence is lost. If a second pulse then arrives with a precisely set delay and phase, the quantum paths interfere and we can choose which outcome is enhanced. That would take us from watching electrons to steering their quantum states. It requires control over the intensity, delay and phase of the pulses, and this is the long-term goal of my work on pulse control.</p>
             </article>
-          </div>
-          <div id="visuals" class="plates">
-            <figure class="plate">
-              <button type="button" class="enlarge" aria-label="Enlarge illustration" data-label-zh="放大查看">
-                <img src="./images/attosecond-generation.webp" alt="Attosecond X-ray generation" data-alt-zh="阿秒 X 射线的产生">
-              </button>
-              <figcaption>
-                <span data-zh="阿秒 X 射线的产生">Attosecond X-ray generation</span>
-                <cite>Nature Photonics, 2024</cite>
-              </figcaption>
-            </figure>
-            <figure class="plate">
-              <button type="button" class="enlarge" aria-label="Enlarge illustration" data-label-zh="放大查看">
-                <img src="./images/self-seeded-oam.webp" alt="Self-seeding and orbital angular momentum" data-alt-zh="自种子自由电子激光与轨道角动量" loading="lazy">
-              </button>
-              <figcaption>
-                <span data-zh="自种子自由电子激光与轨道角动量">Self-seeding and orbital angular momentum</span>
-                <cite>Advanced Photonics Nexus, 2023</cite>
-              </figcaption>
-            </figure>
-            <figure class="plate cover">
-              <button type="button" class="enlarge" aria-label="Enlarge illustration" data-label-zh="放大查看">
-                <img src="./images/self-modulation-hghg.webp" alt="Self-modulated seeded free-electron lasers" data-alt-zh="自调制种子型自由电子激光" loading="lazy">
-              </button>
-              <figcaption>
-                <span data-zh="自调制种子型自由电子激光">Self-modulated seeded free-electron lasers</span>
-                <cite>Advanced Photonics Nexus, 2023</cite>
-              </figcaption>
-            </figure>
-            <figure class="plate cover">
-              <button type="button" class="enlarge" aria-label="Enlarge illustration" data-label-zh="放大查看">
-                <img src="./images/laser-beam-interaction.webp" alt="Interaction in a dipole magnet" data-alt-zh="二极磁铁中的激光与电子束相互作用" loading="lazy">
-              </button>
-              <figcaption>
-                <span data-zh="二极磁铁中的激光与电子束相互作用">Interaction in a dipole magnet</span>
-                <cite>Advanced Photonics, 2021</cite>
-              </figcaption>
-            </figure>
           </div>
         </div>
       </section>
 
-      <section class="section wrap" id="papers" aria-labelledby="papers-title">
-        <div class="section-heading">
-          <h2 id="papers-title" data-zh="代表论文">Selected publications</h2>
-          <a class="external" href="https://scholar.google.com/citations?user=3v1JM90AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" data-zh="在 Google Scholar 查看全部论文">Full list on Google Scholar</a>
-        </div>
-        <ol class="paper-list" role="list">
-          <li id="pulse-pair" class="first-in-year">
-            <span class="paper-year">2026</span>
-            <div class="citation" lang="en">
-              <h3 class="paper-title"><a href="https://doi.org/10.1103/4pgc-gvwm" target="_blank" rel="noopener noreferrer">Attosecond x-ray pulse pairs carrying distinct topological charges</a></h3>
-              <p class="authors"><span>C.&nbsp;Xu, <strong>J.&nbsp;Yan</strong>, G.&nbsp;Geloni, C.&nbsp;Lechner, H.&nbsp;Deng</span> <a class="preprint" href="https://arxiv.org/abs/2508.19020" target="_blank" rel="noopener noreferrer">arXiv:2508.19020</a></p>
-            </div>
-            <p class="journal">
-              <em lang="en">Physical Review Letters</em>
-              <time datetime="2026-12-01" data-zh="已于 2026 年 12 月 1 日接收">Accepted 1 December 2026</time>
-            </p>
-          </li>
-          <li id="attoshine">
-            <span class="paper-year">2026</span>
-            <div class="citation" lang="en">
-              <h3 class="paper-title"><a href="https://spj.science.org/doi/10.34133/ultrafastscience.0143" target="_blank" rel="noopener noreferrer">AttoSHINE: Generation of continuous-wave terawatt-scale attosecond X-ray pulses at SHINE</a></h3>
-              <p class="authors"><span>B.&nbsp;Yan, C.&nbsp;Xu, S.&nbsp;Chen, D.&nbsp;Gu, Y.&nbsp;Chen, <strong>J.&nbsp;Yan</strong>, H.&nbsp;Deng</span></p>
-            </div>
-            <p class="journal">
-              <em lang="en">Ultrafast Science</em>
-            </p>
-          </li>
-          <li id="terawatt" class="first-in-year">
-            <span class="paper-year">2024</span>
-            <div class="citation" lang="en">
-              <h3 class="paper-title"><a href="https://www.nature.com/articles/s41566-024-01566-0" target="_blank" rel="noopener noreferrer">Terawatt-attosecond hard X-ray free-electron laser at high repetition rate</a></h3>
-              <p class="authors"><span><strong>J.&nbsp;Yan</strong> et al.</span></p>
-            </div>
-            <p class="journal">
-              <em lang="en">Nature Photonics</em>
-              <span>18, 1293–1298</span>
-            </p>
-          </li>
-          <li id="harmonic-amplification">
-            <span class="paper-year">2024</span>
-            <div class="citation" lang="en">
-              <h3 class="paper-title"><a href="https://www.sciencedirect.com/science/article/pii/S2667325824002048" target="_blank" rel="noopener noreferrer">Self-enhanced coherent harmonic amplification in seeded free-electron lasers</a></h3>
-              <p class="authors"><span>H.&nbsp;Yang, <strong>J.&nbsp;Yan</strong>, H.&nbsp;Deng</span></p>
-            </div>
-            <p class="journal">
-              <em lang="en">Fundamental Research</em>
-            </p>
-          </li>
-          <li id="oam" class="first-in-year">
-            <span class="paper-year">2023</span>
-            <div class="citation" lang="en">
-              <h3 class="paper-title"><a href="https://doi.org/10.1117/1.APN.2.3.036001" target="_blank" rel="noopener noreferrer">Self-seeded free-electron lasers with orbital angular momentum</a></h3>
-              <p class="authors"><span><strong>J.&nbsp;Yan</strong> and G.&nbsp;Geloni</span></p>
-            </div>
-            <p class="journal">
-              <em lang="en">Advanced Photonics Nexus</em>
-              <span>2(3), 036001</span>
-            </p>
-          </li>
-          <li id="self-modulation">
-            <span class="paper-year">2023</span>
-            <div class="citation" lang="en">
-              <h3 class="paper-title"><a href="https://doi.org/10.1117/1.APN.2.3.036004" target="_blank" rel="noopener noreferrer">High-repetition-rate seeded free-electron laser enhanced by self-modulation</a></h3>
-              <p class="authors"><span>H.&nbsp;Yang, <strong>J.&nbsp;Yan</strong>, H.&nbsp;Deng</span></p>
-            </div>
-            <p class="journal">
-              <em lang="en">Advanced Photonics Nexus</em>
-              <span>2(3), 036004</span>
-            </p>
-          </li>
-          <li id="cascaded">
-            <span class="paper-year">2023</span>
-            <div class="citation" lang="en">
-              <h3 class="paper-title"><a href="https://www.nature.com/articles/s41566-023-01305-x" target="_blank" rel="noopener noreferrer">Cascaded hard X-ray self-seeded free-electron laser at megahertz repetition rate</a></h3>
-              <p class="authors"><span>S.&nbsp;Liu et al.</span></p>
-            </div>
-            <p class="journal">
-              <em lang="en">Nature Photonics</em>
-              <span>17, 984–991</span>
-            </p>
-          </li>
-          <li id="seeded-fel" class="first-in-year">
-            <span class="paper-year">2021</span>
-            <div class="citation" lang="en">
-              <h3 class="paper-title"><a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.126.084801" target="_blank" rel="noopener noreferrer">Self-Amplification of Coherent Energy Modulation in Seeded Free-Electron Lasers</a></h3>
-              <p class="authors"><span><strong>J.&nbsp;Yan</strong> et al.</span></p>
-            </div>
-            <p class="journal">
-              <em lang="en">Physical Review Letters</em>
-              <span>126, 084801</span>
-            </p>
-          </li>
-          <li id="dipole">
-            <span class="paper-year">2021</span>
-            <div class="citation" lang="en">
-              <h3 class="paper-title"><a href="https://www.spiedigitallibrary.org/journals/advanced-photonics/volume-3/issue-04/045003/First-observation-of-laser-beam-interaction-in-a-dipole-magnet/10.1117/1.AP.3.4.045003.full" target="_blank" rel="noopener noreferrer">First observation of laser-beam interaction in a dipole magnet</a></h3>
-              <p class="authors"><span><strong>J.&nbsp;Yan</strong> et al.</span></p>
-            </div>
-            <p class="journal">
-              <em lang="en">Advanced Photonics</em>
-              <span>3(4), 045003</span>
-            </p>
-          </li>
-          <li id="multi-energy" class="first-in-year">
-            <span class="paper-year">2019</span>
-            <div class="citation" lang="en">
-              <h3 class="paper-title"><a href="https://journals.aps.org/prab/abstract/10.1103/PhysRevAccelBeams.22.090701" target="_blank" rel="noopener noreferrer">Multi-beam-energy operation for the continuous-wave x-ray free electron laser</a></h3>
-              <p class="authors"><span><strong>J.&nbsp;Yan</strong> and H.&nbsp;Deng</span></p>
-            </div>
-            <p class="journal">
-              <em lang="en">Physical Review Accelerators and Beams</em>
-              <span>22, 090701</span>
-            </p>
-          </li>
-        </ol>
-      </section>
-
-      <section id="about" class="section wrap profile" aria-labelledby="about-title">
-        <img class="portrait" src="./images/jiawei-yan.png" width="1024" height="1024" alt="Jiawei Yan" data-alt-zh="颜佳伟" loading="lazy">
-        <div class="bio">
-          <h2 id="about-title" data-zh="个人简介">About me</h2>
-          <p data-zh="我在德国汉堡的 DESY MXL 组从事自由电子激光研究。我的工作从束流动力学建模和数值模拟延伸到加速器实验。">I’m a scientist in the MXL group at DESY in Hamburg, Germany. My work takes me from the theory of free-electron lasers and numerical simulations to experiments at the accelerator.</p>
-          <p data-zh="我尤其关心怎样测量阿秒 X 射线脉冲的宽度，以及怎样调节加速器才能得到实验所需的脉冲。我也在研究如何用贝叶斯优化和机器学习缩短调机时间。">I’m interested in how we measure the duration of an X-ray pulse and how we tune the accelerator to produce it. I use Bayesian optimization and machine learning to find useful machine settings in fewer trials.</p>
-        </div>
-        <div class="editorial">
-          <h3 data-zh="期刊任职">Editorial service</h3>
-          <dl>
-            <dt data-zh="编委">Editorial board</dt>
-            <dd><em>Scientific Reports</em></dd>
-            <dt data-zh="青年编委">Early career editorial board</dt>
-            <dd><em>Advanced Photonics</em></dd>
-            <dd><em>PhotoniX Life</em></dd>
-          </dl>
-        </div>
-      </section>
-
-      <section id="awards" class="section wrap honors" aria-labelledby="honors-title">
+      <section id="papers" class="wrap block aside" aria-labelledby="papers-title">
+        <h2 id="papers-title" data-zh="论文">Publications</h2>
         <div>
-          <h2 id="honors-title" data-zh="荣誉与奖励">Honors</h2>
-          <ul class="award-list" role="list">
-            <li><time>2025</time><span data-zh="中国核学会自然科学一等奖">First Prize, Chinese Nuclear Society Natural Science Award</span></li>
-            <li><time>2024</time><span data-zh="欧洲 XFEL 青年科学家奖">European XFEL Young Scientist Award</span></li>
-            <li><time>2022</time><span data-zh="Young Investigator FEL Prize">Young Investigator FEL Prize</span></li>
-            <li><time>2022</time><span data-zh="中国科学院优秀博士学位论文奖">CAS Excellent Doctoral Dissertation Award</span></li>
-            <li><time>2022</time><span data-zh="中国光学十大进展">China’s Top 10 Optical Breakthroughs</span></li>
-            <li><time>2021</time><span data-zh="中国科学院院长特别奖">CAS President’s Special Award</span></li>
-          </ul>
+          <ol class="paper-list" role="list">
+            <li id="terawatt">
+              <div lang="en">
+                <h3><a href="https://doi.org/10.1038/s41566-024-01566-0" target="_blank" rel="noopener noreferrer">Terawatt-attosecond hard X-ray free-electron laser at high repetition rate</a></h3>
+                <p class="authors"><strong>J.&nbsp;Yan</strong>, W.&nbsp;Qin, Y.&nbsp;Chen, …, G.&nbsp;Geloni</p>
+                <p class="source"><cite>Nature Photonics</cite> <span>18, 1293–1298 (2024)</span> <span class="role" data-zh="第一作者兼通讯作者">First and corresponding author</span></p>
+              </div>
+              <p class="read"><a href="#read-terawatt"><span data-zh="通俗讲解">In plain words</span> <b data-zh="一次只亮 200 阿秒的<wbr>闪光灯">A camera flash that lasts 200 attoseconds</b></a></p>
+            </li>
+            <li id="optica-2026">
+              <div lang="en">
+                <h3><a href="https://doi.org/10.1364/OPTICA.613284" target="_blank" rel="noopener noreferrer">Generation of high-fluence and high-intensity hard X-ray attosecond pulses at the European XFEL</a></h3>
+                <p class="authors">I.&nbsp;Inoue, U.&nbsp;Boesenberg, R.&nbsp;Rysov, …, <strong>J.&nbsp;Yan</strong></p>
+                <p class="source"><cite>Optica</cite> <span>13(10), 2159–2162 (2026)</span> <a class="arxiv" href="https://arxiv.org/abs/2607.26505" target="_blank" rel="noopener noreferrer">arXiv:2607.26505</a> <span class="role" data-zh="共同通讯作者">Co-corresponding author</span></p>
+              </div>
+              <p class="read"><a href="#read-optica-2026"><span data-zh="通俗讲解">In plain words</span> <b data-zh="让铜原子来证明<wbr>一项强度纪录">Copper atoms confirm a record intensity</b></a></p>
+            </li>
+            <li id="prab-2026">
+              <div lang="en">
+                <h3><a href="https://doi.org/10.1103/hqjn-r9k9" target="_blank" rel="noopener noreferrer">High-power attosecond x-ray free-electron lasers: Physics and design strategy</a></h3>
+                <p class="authors">C.&nbsp;Xu, <strong>J.&nbsp;Yan</strong>, Y.&nbsp;Chen, W.&nbsp;Decking, M.&nbsp;Guetg, T.&nbsp;Long, B.&nbsp;Yan, H.&nbsp;Deng</p>
+                <p class="source"><cite>Physical Review Accelerators and Beams</cite> <span>29, 103406 (2026)</span> <a class="arxiv" href="https://arxiv.org/abs/2604.18447" target="_blank" rel="noopener noreferrer">arXiv:2604.18447</a> <span class="role" data-zh="共同通讯作者">Co-corresponding author</span></p>
+              </div>
+              <p class="read"><a href="#read-prab-2026"><span data-zh="通俗讲解">In plain words</span> <b data-zh="十年间的各种阿秒方案，<wbr>一个解释">Ten years of attosecond schemes, one explanation</b></a></p>
+            </li>
+            <li id="pulse-pair">
+              <div lang="en">
+                <h3><a href="https://doi.org/10.1103/4pgc-gvwm" target="_blank" rel="noopener noreferrer">Attosecond x-ray pulse pairs carrying distinct topological charges</a></h3>
+                <p class="authors">C.&nbsp;Xu, <strong>J.&nbsp;Yan</strong>, G.&nbsp;Geloni, C.&nbsp;Lechner, H.&nbsp;Deng</p>
+                <p class="source"><cite>Physical Review Letters</cite> <span data-zh="2026 年 12 月 1 日接收">accepted 1 December 2026</span> <a class="arxiv" href="https://arxiv.org/abs/2508.19020" target="_blank" rel="noopener noreferrer">arXiv:2508.19020</a> <span class="role" data-zh="共同通讯作者">Co-corresponding author</span></p>
+              </div>
+              <p class="read"><a href="#read-pulse-pair"><span data-zh="通俗讲解">In plain words</span> <b data-zh="相隔约 700 阿秒、<wbr>形状不同的两次闪光">Two flashes of different shape, 700 attoseconds apart</b></a></p>
+            </li>
+            <li id="seeded-fel">
+              <div lang="en">
+                <h3><a href="https://doi.org/10.1103/PhysRevLett.126.084801" target="_blank" rel="noopener noreferrer">Self-amplification of coherent energy modulation in seeded free-electron lasers</a></h3>
+                <p class="authors"><strong>J.&nbsp;Yan</strong>, Z.&nbsp;Gao, Z.&nbsp;Qi, …, Z.&nbsp;Zhao</p>
+                <p class="source"><cite>Physical Review Letters</cite> <span>126, 084801 (2021)</span> <a class="arxiv" href="https://arxiv.org/abs/2011.01080" target="_blank" rel="noopener noreferrer">arXiv:2011.01080</a> <span class="role" data-zh="第一作者">First author</span></p>
+              </div>
+              <p class="read"><a href="#read-seeded-fel"><span data-zh="通俗讲解">In plain words</span> <b data-zh="让电子束<wbr>替激光出力">Letting the electrons do the laser’s work</b></a></p>
+            </li>
+            <li id="attoshine">
+              <div lang="en">
+                <h3><a href="https://doi.org/10.34133/ultrafastscience.0143" target="_blank" rel="noopener noreferrer">AttoSHINE: Generation of continuous-wave terawatt-scale attosecond X-ray pulses at SHINE</a></h3>
+                <p class="authors">B.&nbsp;Yan, C.&nbsp;Xu, S.&nbsp;Chen, D.&nbsp;Gu, Y.&nbsp;Chen, <strong>J.&nbsp;Yan</strong>, H.&nbsp;Deng</p>
+                <p class="source"><cite>Ultrafast Science</cite> <span>6, 0143 (2026)</span> <a class="arxiv" href="https://arxiv.org/abs/2506.07213" target="_blank" rel="noopener noreferrer">arXiv:2506.07213</a> <span class="role" data-zh="共同通讯作者">Co-corresponding author</span></p>
+              </div>
+              <p class="read"><a href="#read-attoshine"><span data-zh="通俗讲解">In plain words</span> <b data-zh="让阿秒脉冲从一阵一阵<wbr>变成连续不断">From bursts to a steady stream of attosecond pulses</b></a></p>
+            </li>
+            <li id="oam">
+              <div lang="en">
+                <h3><a href="https://doi.org/10.1117/1.APN.2.3.036001" target="_blank" rel="noopener noreferrer">Self-seeded free-electron lasers with orbital angular momentum</a></h3>
+                <p class="authors"><strong>J.&nbsp;Yan</strong>, G.&nbsp;Geloni</p>
+                <p class="source"><cite>Advanced Photonics Nexus</cite> <span>2(3), 036001 (2023)</span> <a class="arxiv" href="https://arxiv.org/abs/2208.09081" target="_blank" rel="noopener noreferrer">arXiv:2208.09081</a> <span class="role" data-zh="第一作者兼共同通讯作者">First and co-corresponding author</span></p>
+              </div>
+              <p class="read"><a href="#read-oam"><span data-zh="通俗讲解">In plain words</span> <b data-zh="趁 X 射线还弱时，<wbr>先把它拧成螺旋">Twisting X-rays while they are still weak</b></a></p>
+            </li>
+            <li id="dipole">
+              <div lang="en">
+                <h3><a href="https://doi.org/10.1117/1.AP.3.4.045003" target="_blank" rel="noopener noreferrer">First observation of laser–beam interaction in a dipole magnet</a></h3>
+                <p class="authors"><strong>J.&nbsp;Yan</strong>, N.&nbsp;Huang, H.&nbsp;Deng, B.&nbsp;Liu, D.&nbsp;Wang, Z.&nbsp;Zhao</p>
+                <p class="source"><cite>Advanced Photonics</cite> <span>3(4), 045003 (2021)</span> <a class="arxiv" href="https://arxiv.org/abs/2012.05452" target="_blank" rel="noopener noreferrer">arXiv:2012.05452</a> <span class="role" data-zh="第一作者">First author</span></p>
+              </div>
+              <p class="read"><a href="#read-dipole"><span data-zh="通俗讲解">In plain words</span> <b data-zh="光与电子交换能量的<wbr>最简单场所">The simplest place where light and electrons trade energy</b></a></p>
+            </li>
+            <li id="harmonic-amplification">
+              <div lang="en">
+                <h3><a href="https://doi.org/10.1016/j.fmre.2024.03.030" target="_blank" rel="noopener noreferrer">Self-enhanced coherent harmonic amplification in seeded free-electron lasers</a></h3>
+                <p class="authors">H.&nbsp;Yang, <strong>J.&nbsp;Yan</strong>, H.&nbsp;Deng</p>
+                <p class="source"><cite>Fundamental Research</cite> <span>6(2), 705–712 (2026)</span> <a class="arxiv" href="https://arxiv.org/abs/2306.14769" target="_blank" rel="noopener noreferrer">arXiv:2306.14769</a> <span class="role" data-zh="共同通讯作者">Co-corresponding author</span></p>
+              </div>
+              <p class="read"><a href="#read-harmonic-amplification"><span data-zh="通俗讲解">In plain words</span> <b data-zh="用一束温和的激光<wbr>抵达“水窗”">Reaching the water window with a gentle laser</b></a></p>
+            </li>
+            <li id="multi-energy">
+              <div lang="en">
+                <h3><a href="https://doi.org/10.1103/PhysRevAccelBeams.22.090701" target="_blank" rel="noopener noreferrer">Multi-beam-energy operation for the continuous-wave x-ray free electron laser</a></h3>
+                <p class="authors"><strong>J.&nbsp;Yan</strong>, H.&nbsp;Deng</p>
+                <p class="source"><cite>Physical Review Accelerators and Beams</cite> <span>22, 090701 (2019)</span> <a class="arxiv" href="https://arxiv.org/abs/1907.04176" target="_blank" rel="noopener noreferrer">arXiv:1907.04176</a> <span class="role" data-zh="第一作者">First author</span></p>
+              </div>
+              <p class="read"><a href="#read-multi-energy"><span data-zh="通俗讲解">In plain words</span> <b data-zh="一台加速器，<wbr>同时供应多种能量">One accelerator, several beam energies</b></a></p>
+            </li>
+            <li id="unet">
+              <div lang="en">
+                <h3><a href="https://doi.org/10.1140/epjd/s10053-026-01163-6" target="_blank" rel="noopener noreferrer">U-Net-based surrogate modeling for attosecond X-ray free-electron lasers</a></h3>
+                <p class="authors">Y.&nbsp;Wei, B.&nbsp;Yan, C.&nbsp;Xu, <strong>J.&nbsp;Yan</strong>, H.&nbsp;Deng</p>
+                <p class="source"><cite>European Physical Journal D</cite> <span>80, 53 (2026)</span> <a class="arxiv" href="https://arxiv.org/abs/2601.10898" target="_blank" rel="noopener noreferrer">arXiv:2601.10898</a> <span class="role" data-zh="共同通讯作者">Co-corresponding author</span></p>
+              </div>
+              <p class="read"><a href="#read-unet"><span data-zh="通俗讲解">In plain words</span> <b data-zh="教神经网络<wbr>“看见”电子束">Teaching a neural network to see the electron beam</b></a></p>
+            </li>
+            <li id="large-bandwidth">
+              <div lang="en">
+                <h3><a href="https://doi.org/10.1103/PhysRevAccelBeams.22.020703" target="_blank" rel="noopener noreferrer">Generation of large-bandwidth x-ray free electron laser with evolutionary many-objective optimization algorithm</a></h3>
+                <p class="authors"><strong>J.&nbsp;Yan</strong>, H.&nbsp;Deng</p>
+                <p class="source"><cite>Physical Review Accelerators and Beams</cite> <span>22, 020703 (2019)</span> <a class="arxiv" href="https://arxiv.org/abs/1806.04993" target="_blank" rel="noopener noreferrer">arXiv:1806.04993</a> <span class="role" data-zh="第一作者">First author</span></p>
+              </div>
+              <p class="read"><a href="#read-large-bandwidth"><span data-zh="通俗讲解">In plain words</span> <b data-zh="让 X 射线激光<wbr>同时带上多种“颜色”">An X-ray laser with many colours at once</b></a></p>
+            </li>
+            <li id="triple-bend">
+              <div lang="en">
+                <h3><a href="https://doi.org/10.3390/photonics12030275" target="_blank" rel="noopener noreferrer">Multi-beam-energy control unit based on triple-bend achromats</a></h3>
+                <p class="authors">L.&nbsp;Wu, Z.&nbsp;Zhu, B.&nbsp;Yan, <strong>J.&nbsp;Yan</strong>, H.&nbsp;Deng</p>
+                <p class="source"><cite>Photonics</cite> <span>12(3), 275 (2025)</span> <a class="arxiv" href="https://arxiv.org/abs/2501.19295" target="_blank" rel="noopener noreferrer">arXiv:2501.19295</a> <span class="role" data-zh="共同通讯作者">Co-corresponding author</span></p>
+              </div>
+              <p class="read"><a href="#read-triple-bend"><span data-zh="通俗讲解">In plain words</span> <b data-zh="给电子束一条<wbr>更平稳的弯路">A gentler detour for electrons</b></a></p>
+            </li>
+            <li>
+              <div lang="en">
+                <h3><a href="https://doi.org/10.1103/msdb-klg5" target="_blank" rel="noopener noreferrer">Sub-femtosecond hard x-ray pulse generation by additional bunch compression with tunable longitudinal dispersion</a></h3>
+                <p class="authors">K.&nbsp;Yasutome, E.&nbsp;Iwai, T.&nbsp;Osaka, …, <strong>J.&nbsp;Yan</strong>, …, T.&nbsp;Hara</p>
+                <p class="source"><cite>Physical Review Research</cite> <span data-zh="2026 年 11 月 16 日发表">published 16 November 2026</span></p>
+              </div>
+            </li>
+            <li>
+              <div lang="en">
+                <h3><a href="https://doi.org/10.1364/OPTICA.610411" target="_blank" rel="noopener noreferrer">Fundamental-mode lasing at 30 keV in an X-ray free-electron laser</a></h3>
+                <p class="authors">Y.&nbsp;Chen, F.&nbsp;Brinker, T.&nbsp;Long, …, <strong>J.&nbsp;Yan</strong>, …, L.&nbsp;Winkelmann</p>
+                <p class="source"><cite>Optica</cite> <span>13(11), 2271 (2026)</span></p>
+              </div>
+            </li>
+            <li>
+              <div lang="en">
+                <h3><a href="https://doi.org/10.1103/gfpd-6bvp" target="_blank" rel="noopener noreferrer">Self-seeded x-ray free-electron laser with high spectral density and photon energy</a></h3>
+                <p class="authors">L.&nbsp;Cao, T.&nbsp;Long, W.&nbsp;Decking, …, <strong>J.&nbsp;Yan</strong>, …, G.&nbsp;Geloni</p>
+                <p class="source"><cite>Physical Review Applied</cite> <span>26, 034071 (2026)</span></p>
+              </div>
+            </li>
+            <li>
+              <div lang="en">
+                <h3><a href="https://doi.org/10.1103/PhysRevApplied.23.044038" target="_blank" rel="noopener noreferrer">Control of bandwidth and signal-to-noise ratio for hard-x-ray self-seeded free-electron lasers</a></h3>
+                <p class="authors">T.&nbsp;Long, Y.&nbsp;Chen, W.&nbsp;Decking, …, <strong>J.&nbsp;Yan</strong></p>
+                <p class="source"><cite>Physical Review Applied</cite> <span>23, 044038 (2025)</span></p>
+              </div>
+            </li>
+            <li>
+              <div lang="en">
+                <h3><a href="https://doi.org/10.1080/08940886.2025.2472607" target="_blank" rel="noopener noreferrer">Updates on the hard X-ray self-seeding at the European XFEL</a></h3>
+                <p class="authors">S.&nbsp;Liu, G.&nbsp;Geloni, T.&nbsp;Long, …, <strong>J.&nbsp;Yan</strong>, …, W.&nbsp;Decking</p>
+                <p class="source"><cite>Synchrotron Radiation News</cite> <span>38(2), 11–16 (2025)</span></p>
+              </div>
+            </li>
+            <li>
+              <div lang="en">
+                <h3><a href="https://doi.org/10.1103/PhysRevResearch.7.011001" target="_blank" rel="noopener noreferrer">Opportunities for gas-phase science at short-wavelength free-electron lasers with undulator-based polarization control</a></h3>
+                <p class="authors">M.&nbsp;Ilchen, E.&nbsp;Allaria, P.&nbsp;Rebernik&nbsp;Ribič, …, <strong>J.&nbsp;Yan</strong>, …, P.&nbsp;Walter</p>
+                <p class="source"><cite>Physical Review Research</cite> <span>7, 011001 (2025)</span></p>
+              </div>
+            </li>
+            <li id="cascaded">
+              <div lang="en">
+                <h3><a href="https://doi.org/10.1038/s41566-023-01305-x" target="_blank" rel="noopener noreferrer">Cascaded hard X-ray self-seeded free-electron laser at megahertz repetition rate</a></h3>
+                <p class="authors">S.&nbsp;Liu, C.&nbsp;Grech, M.&nbsp;Guetg, …, <strong>J.&nbsp;Yan</strong>, …, G.&nbsp;Geloni</p>
+                <p class="source"><cite>Nature Photonics</cite> <span>17, 984–991 (2023)</span></p>
+              </div>
+            </li>
+            <li>
+              <div lang="en">
+                <h3><a href="https://doi.org/10.1107/S1600577523003090" target="_blank" rel="noopener noreferrer">Harmonic radiation contribution and X-ray transmission at the Small Quantum Systems instrument of European XFEL</a></h3>
+                <p class="authors">T.&nbsp;M.&nbsp;Baumann, R.&nbsp;Boll, A.&nbsp;De&nbsp;Fanis, …, <strong>J.&nbsp;Yan</strong>, …, M.&nbsp;Meyer</p>
+                <p class="source"><cite>Journal of Synchrotron Radiation</cite> <span>30, 662–670 (2023)</span></p>
+              </div>
+            </li>
+            <li id="self-modulation">
+              <div lang="en">
+                <h3><a href="https://doi.org/10.1117/1.APN.2.3.036004" target="_blank" rel="noopener noreferrer">High-repetition-rate seeded free-electron laser enhanced by self-modulation</a></h3>
+                <p class="authors">H.&nbsp;Yang, <strong>J.&nbsp;Yan</strong>, H.&nbsp;Deng</p>
+                <p class="source"><cite>Advanced Photonics Nexus</cite> <span>2(3), 036004 (2023)</span> <a class="arxiv" href="https://arxiv.org/abs/2206.02195" target="_blank" rel="noopener noreferrer">arXiv:2206.02195</a></p>
+              </div>
+            </li>
+            <li>
+              <div lang="en">
+                <h3><a href="https://doi.org/10.1007/s41365-022-01151-6" target="_blank" rel="noopener noreferrer">The MING proposal at SHINE: megahertz cavity enhanced X-ray generation</a></h3>
+                <p class="authors">N.-S.&nbsp;Huang, Z.-P.&nbsp;Liu, B.-J.&nbsp;Deng, …, <strong>J.&nbsp;Yan</strong>, …, Z.-T.&nbsp;Zhao</p>
+                <p class="source"><cite>Nuclear Science and Techniques</cite> <span>34, 6 (2023)</span></p>
+              </div>
+            </li>
+            <li>
+              <div lang="en">
+                <h3><a href="https://doi.org/10.1016/j.nima.2022.167065" target="_blank" rel="noopener noreferrer">Optimization and stability analysis of the cascaded EEHG-HGHG free-electron laser</a></h3>
+                <p class="authors">H.&nbsp;Yang, <strong>J.&nbsp;Yan</strong>, Z.&nbsp;Zhu, H.&nbsp;Deng</p>
+                <p class="source"><cite>Nuclear Instruments and Methods A</cite> <span>1039, 167065 (2022)</span> <a class="arxiv" href="https://arxiv.org/abs/2205.01831" target="_blank" rel="noopener noreferrer">arXiv:2205.01831</a></p>
+              </div>
+            </li>
+            <li>
+              <div lang="en">
+                <h3><a href="https://doi.org/10.1016/j.nima.2021.166172" target="_blank" rel="noopener noreferrer">Inhibition of current-spike formation based on longitudinal phase space manipulation for high-repetition-rate X-ray FEL</a></h3>
+                <p class="authors">Z.&nbsp;Zhu, D.&nbsp;Gu, <strong>J.&nbsp;Yan</strong>, Z.&nbsp;Wang, H.&nbsp;Yang, M.&nbsp;Zhang, H.&nbsp;Deng, Q.&nbsp;Gu</p>
+                <p class="source"><cite>Nuclear Instruments and Methods A</cite> <span>1026, 166172 (2022)</span> <a class="arxiv" href="https://arxiv.org/abs/2112.04357" target="_blank" rel="noopener noreferrer">arXiv:2112.04357</a></p>
+              </div>
+            </li>
+            <li>
+              <div lang="en">
+                <h3><a href="https://doi.org/10.1016/j.nima.2021.165410" target="_blank" rel="noopener noreferrer">Energy recovery operation for continuous-wave X-ray free-electron lasers</a></h3>
+                <p class="authors">G.&nbsp;Wang, <strong>J.&nbsp;Yan</strong>, N.&nbsp;Huang, …, Z.&nbsp;Zhao</p>
+                <p class="source"><cite>Nuclear Instruments and Methods A</cite> <span>1005, 165410 (2021)</span> <a class="arxiv" href="https://arxiv.org/abs/2007.13362" target="_blank" rel="noopener noreferrer">arXiv:2007.13362</a></p>
+              </div>
+            </li>
+            <li>
+              <div lang="en">
+                <h3><a href="https://doi.org/10.1107/S1600577518015175" target="_blank" rel="noopener noreferrer">Proposal of X-ray absorption spectroscopy and magnetic circular dichroism using broadband free-electron lasers</a></h3>
+                <p class="authors">B.&nbsp;Deng, <strong>J.&nbsp;Yan</strong>, Q.&nbsp;Zhang, Y.&nbsp;Sang, H.&nbsp;Deng</p>
+                <p class="source"><cite>Journal of Synchrotron Radiation</cite> <span>26, 1–10 (2019)</span> <a class="arxiv" href="https://arxiv.org/abs/1807.00963" target="_blank" rel="noopener noreferrer">arXiv:1807.00963</a></p>
+              </div>
+            </li>
+            <li>
+              <div lang="en">
+                <h3><a href="https://doi.org/10.1103/PhysRevAccelBeams.21.070701" target="_blank" rel="noopener noreferrer">Atomic inner-shell radiation seeded free-electron lasers</a></h3>
+                <p class="authors">H.&nbsp;Zhang, K.&nbsp;Li, <strong>J.&nbsp;Yan</strong>, H.&nbsp;Deng, B.&nbsp;Sun</p>
+                <p class="source"><cite>Physical Review Accelerators and Beams</cite> <span>21, 070701 (2018)</span> <a class="arxiv" href="https://arxiv.org/abs/1803.07765" target="_blank" rel="noopener noreferrer">arXiv:1803.07765</a></p>
+              </div>
+            </li>
+            <li>
+              <div lang="en">
+                <h3><a href="https://doi.org/10.1103/PhysRevAccelBeams.21.040702" target="_blank" rel="noopener noreferrer">High brightness fully coherent x-ray amplifier seeded by a free-electron laser oscillator</a></h3>
+                <p class="authors">K.&nbsp;Li, <strong>J.&nbsp;Yan</strong>, C.&nbsp;Feng, M.&nbsp;Zhang, H.&nbsp;Deng</p>
+                <p class="source"><cite>Physical Review Accelerators and Beams</cite> <span>21, 040702 (2018)</span> <a class="arxiv" href="https://arxiv.org/abs/1711.01028" target="_blank" rel="noopener noreferrer">arXiv:1711.01028</a></p>
+              </div>
+            </li>
+            <li>
+              <div lang="en">
+                <h3><a href="https://doi.org/10.1016/j.nima.2017.12.005" target="_blank" rel="noopener noreferrer">Bandwidth broadening of X-ray free electron laser pulses with the natural gradient of planar undulator</a></h3>
+                <p class="authors">M.&nbsp;Song, <strong>J.&nbsp;Yan</strong>, K.&nbsp;Li, C.&nbsp;Feng, H.&nbsp;Deng</p>
+                <p class="source"><cite>Nuclear Instruments and Methods A</cite> <span>884, 11–17 (2018)</span> <a class="arxiv" href="https://arxiv.org/abs/1701.04546" target="_blank" rel="noopener noreferrer">arXiv:1701.04546</a></p>
+              </div>
+            </li>
+          </ol>
+        <details class="more">
+          <summary><span data-zh="会议论文与预印本">Conference papers and preprints</span> 11</summary>
+          <ol role="list">
+            <li>
+              <div lang="en">
+                <h3><a href="https://arxiv.org/abs/2611.26377" target="_blank" rel="noopener noreferrer">High-power short-wavelength free electron laser frequency combs</a></h3>
+                <p class="authors">C.&nbsp;Xu, B.&nbsp;Yan, H.&nbsp;Yang, <strong>J.&nbsp;Yan</strong>, K.&nbsp;Li, H.&nbsp;Deng</p>
+                <p class="source"><span>arXiv (2026)</span></p>
+              </div>
+            </li>
+            <li>
+              <div lang="en">
+                <h3><a href="https://arxiv.org/abs/2506.06908" target="_blank" rel="noopener noreferrer">Generation of high-power attosecond x-ray FEL pulses carrying orbital angular momentum</a></h3>
+                <p class="authors">C.&nbsp;Xu, <strong>J.&nbsp;Yan</strong>, G.&nbsp;Geloni, C.&nbsp;Lechner, H.&nbsp;Deng</p>
+                <p class="source"><span>arXiv (2025)</span></p>
+              </div>
+            </li>
+            <li>
+              <div lang="en">
+                <h3><a href="https://doi.org/10.1117/12.3058327" target="_blank" rel="noopener noreferrer">Towards data-driven surrogate models of the European XFEL</a></h3>
+                <p class="authors">F.&nbsp;Bishara, D.&nbsp;E.&nbsp;Ferreira&nbsp;de&nbsp;Lima, T.&nbsp;Mazza, …, <strong>J.&nbsp;Yan</strong>, L.&nbsp;Gelisio</p>
+                <p class="source"><span>Proc. SPIE 13536, 1353608 (2025)</span></p>
+              </div>
+            </li>
+            <li>
+              <div lang="en">
+                <h3><a href="https://doi.org/10.18429/JACoW-IPAC2024-MOPG48" target="_blank" rel="noopener noreferrer">Overview of R&amp;D activities in the production of high energy photon beams for future user experiments beyond 25 keV at the EuXFEL</a></h3>
+                <p class="authors">Y.&nbsp;Chen, F.&nbsp;Brinker, I.&nbsp;Inoue, <strong>J.&nbsp;Yan</strong>, T.&nbsp;Long, W.&nbsp;Decking, Z.&nbsp;Zhu</p>
+                <p class="source"><span>IPAC’24, MOPG48 (2024)</span></p>
+              </div>
+            </li>
+            <li>
+              <div lang="en">
+                <h3><a href="https://arxiv.org/abs/2405.00245" target="_blank" rel="noopener noreferrer">Flexible multi-bunch-length operation for continuous-wave x-ray free-electron lasers</a></h3>
+                <p class="authors">Z.&nbsp;Zhu, <strong>J.&nbsp;Yan</strong>, H.&nbsp;Yang, D.&nbsp;Gu, B.&nbsp;Faatz, H.&nbsp;Deng, …</p>
+                <p class="source"><span>arXiv (2024)</span></p>
+              </div>
+            </li>
+            <li>
+              <div lang="en">
+                <h3><a href="https://doi.org/10.18429/JACoW-FLS2023-TH4A4" target="_blank" rel="noopener noreferrer">A proposal for generating fully coherent X-ray FEL with femtosecond pulse based on fresh-slice</a></h3>
+                <p class="authors">Z.&nbsp;Gao, <strong>J.&nbsp;Yan</strong></p>
+                <p class="source"><span>FLS’23, TH4A4 (2023)</span></p>
+              </div>
+            </li>
+            <li>
+              <div lang="en">
+                <h3><a href="https://doi.org/10.1088/1742-6596/2687/3/032010" target="_blank" rel="noopener noreferrer">Enhanced harmonic generation for high-repetition-rate soft x-ray free-electron laser</a></h3>
+                <p class="authors">H.&nbsp;Yang, <strong>J.&nbsp;Yan</strong>, H.&nbsp;Deng</p>
+                <p class="source"><span>J. Phys.: Conf. Ser. 2687, 032010 (2024)</span></p>
+              </div>
+            </li>
+            <li>
+              <div lang="en">
+                <h3><a href="https://doi.org/10.18429/JACoW-IPAC2023-TUPL039" target="_blank" rel="noopener noreferrer">Bayesian optimization for high-power X-ray vortex generation</a></h3>
+                <p class="authors"><strong>J.&nbsp;Yan</strong>, G.&nbsp;Geloni</p>
+                <p class="source"><span>IPAC’23, TUPL039 (2023)</span> <span class="role" data-zh="第一作者兼通讯作者">First and corresponding author</span></p>
+              </div>
+            </li>
+            <li>
+              <div lang="en">
+                <h3><a href="https://doi.org/10.18429/JACoW-IPAC2021-THPAB119" target="_blank" rel="noopener noreferrer">Many-objective beam dynamics optimization for high-repetition-rate XFEL photoinjector</a></h3>
+                <p class="authors">Z.&nbsp;Zhu, D.&nbsp;Gu, Q.&nbsp;Gu, <strong>J.&nbsp;Yan</strong></p>
+                <p class="source"><span>IPAC’21, THPAB119 (2021)</span></p>
+              </div>
+            </li>
+            <li>
+              <div lang="en">
+                <h3><a href="https://doi.org/10.18429/JACoW-FEL2019-THP018" target="_blank" rel="noopener noreferrer">Transverse deflecting structure dynamics for time-resolved machine studies of SHINE</a></h3>
+                <p class="authors"><strong>J.&nbsp;Yan</strong>, H.&nbsp;Deng, B.&nbsp;Liu, D.&nbsp;Wang</p>
+                <p class="source"><span>FEL’19, THP018 (2019)</span> <span class="role" data-zh="第一作者">First author</span></p>
+              </div>
+            </li>
+            <li>
+              <div lang="en">
+                <h3><a href="https://doi.org/10.18429/JACoW-LINAC2018-MOPO042" target="_blank" rel="noopener noreferrer">Evolutionary many-objective optimization algorithm for large-bandwidth free-electron-laser generation</a></h3>
+                <p class="authors"><strong>J.&nbsp;Yan</strong>, H.&nbsp;Deng</p>
+                <p class="source"><span>LINAC’18, MOPO042 (2018)</span> <span class="role" data-zh="第一作者">First author</span></p>
+              </div>
+            </li>
+          </ol>
+        </details>
         </div>
-        <div id="press">
-          <h2 data-zh="媒体报道">In the press</h2>
-          <ul class="press-list" role="list" lang="en">
-            <li>
-              <a href="https://www.nature.com/articles/s41566-024-01575-z" target="_blank" rel="noopener noreferrer">
-                <span>Attosecond X-ray laser vision</span><small>Nature Photonics, 2024</small>
-              </a>
-            </li>
-            <li>
-              <a href="https://phys.org/news/2024-11-scientists-high-power-attosecond-ray.html" target="_blank" rel="noopener noreferrer">
-                <span>Scientists produce high-power attosecond X-ray pulses at megahertz repetition rates</span><small>Phys.org, 2024</small>
-              </a>
-            </li>
-            <li>
-              <a href="https://www.xfel.eu/news_and_events/news/index_eng.html?openDirectAnchor=2290&amp;two_columns=0" target="_blank" rel="noopener noreferrer">
-                <span>European XFEL Young Scientist Award for Jiawei Yan</span><small>European XFEL, 2024</small>
-              </a>
-            </li>
-            <li>
-              <a href="https://www.xfel.eu/news_and_events/news/index_eng.html?openDirectAnchor=1994" target="_blank" rel="noopener noreferrer">
-                <span>European XFEL scientists awarded FEL Prize</span><small>European XFEL, 2022</small>
-              </a>
-            </li>
-            <li>
-              <a href="https://phys.org/news/2021-03-scientists-self-modulation-scheme-seeded-free-electron.html" target="_blank" rel="noopener noreferrer">
-                <span>Scientists propose novel self-modulation scheme in seeded free-electron lasers</span><small>Phys.org, 2021</small>
-              </a>
-            </li>
-            <li>
-              <a href="https://www.eurekalert.org/news-releases/925603" target="_blank" rel="noopener noreferrer">
-                <span>Free electron laser insight: laser-beam interaction in a dipole magnet</span><small>EurekAlert!, 2021</small>
-              </a>
-            </li>
-          </ul>
+      </section>
+
+      <section id="about" class="wrap block about" aria-labelledby="about-title">
+        <img class="portrait" src="./images/jiawei-yan.webp" width="720" height="720" alt="Jiawei Yan" data-alt-zh="颜佳伟" loading="lazy">
+        <div class="bio">
+          <h2 id="about-title" data-zh="简介">About</h2>
+          <p data-zh="我是汉堡 DESY MXL 组的科学家，研究自由电子激光物理与阿秒科学。加入 DESY 之前，我在欧洲 XFEL 的 FEL 物理组任物理学家，博士毕业于中国科学院上海应用物理研究所。">I am a scientist in the MXL group at DESY in Hamburg, working on free-electron laser physics and attosecond science. Before joining DESY I was a physicist in the FEL Physics group at the European XFEL. I did my doctorate at the Shanghai Institute of Applied Physics.</p>
+          <p data-zh="我的工作兼顾束流动力学模拟和加速器实验，也用贝叶斯优化和机器学习缩短调机时间。">My work combines beam dynamics simulations with accelerator experiments. I also use Bayesian optimization and machine learning to shorten machine tuning.</p>
+        </div>
+        <dl class="facts">
+          <div><dt data-zh="经历">Positions</dt>
+            <dd><b data-zh="DESY 科学家">Scientist, DESY</b><span data-zh="2025 年至今">since 2025</span></dd>
+            <dd><b data-zh="欧洲 XFEL 物理学家">Physicist, European XFEL</b><span>2021–2025</span></dd>
+            <dd><b data-zh="中国科学院大学博士">PhD, University of Chinese Academy of Sciences</b><span>2016–2021</span></dd></div>
+          <div><dt data-zh="期刊编委">Editorial boards</dt>
+            <dd><cite>Scientific Reports</cite></dd>
+            <dd><cite>Advanced Photonics</cite><span data-zh="青年编委">early career</span></dd>
+            <dd><cite>PhotoniX Life</cite><span data-zh="青年编委">early career</span></dd></div>
+          <div id="awards"><dt data-zh="荣誉">Honors</dt>
+            <dd><b data-zh="中国核学会自然科学一等奖">First Prize, Chinese Nuclear Society Natural Science Award</b><span>2025</span></dd>
+            <dd><b data-zh="欧洲 XFEL 青年科学家奖">European XFEL Young Scientist Award</b><span>2024</span></dd>
+            <dd><b data-zh="国际自由电子激光青年科学家奖">Young Investigator FEL Prize</b><span>2022</span></dd>
+            <dd><b data-zh="中国科学院优秀博士学位论文">CAS Excellent Doctoral Dissertation Award</b><span>2022</span></dd>
+            <dd><b data-zh="中国光学十大进展">China’s Top 10 Optical Breakthroughs</b><span>2022</span></dd>
+            <dd><b data-zh="中国科学院院长特别奖">CAS President’s Special Award</b><span>2021</span></dd></div>
+        </dl>
+      </section>
+
+      <section id="press" class="wrap block aside press" aria-labelledby="press-title">
+        <h2 id="press-title" data-zh="媒体报道">Press</h2>
+        <div class="press-list">
+          <div class="story">
+            <h3 data-zh="硬 X 射线阿秒脉冲强度新纪录，2026">Record intensity for attosecond hard X‑rays, 2026</h3>
+            <ul role="list">
+              <li><a href="https://physicsworld.com/a/attosecond-hard-x-ray-pulses-reach-record-high-intensities/" target="_blank" rel="noopener noreferrer">Physics World</a></li>
+              <li><a href="https://www.optica-opn.org/home/newsroom/2026/october/attosecond_x-ray_pulses_hit_record_intensity/" target="_blank" rel="noopener noreferrer">Optics &amp; Photonics News</a></li>
+              <li><a href="https://www.laserfocusworld.com/resources/article/55422131/what-wowed-laser-focus-worlds-editorial-board-most-during-2026" target="_blank" rel="noopener noreferrer">Laser Focus World</a></li>
+              <li><a href="https://phys.org/news/2026-10-world-intensity-attosecond-hard-ray.html" target="_blank" rel="noopener noreferrer">Phys.org</a></li>
+              <li><a href="https://www.cui-advanced.uni-hamburg.de/en/research/wissenschaftsnews/26-10-16-xfel-pulses.html" target="_blank" rel="noopener noreferrer" data-zh="汉堡大学">University of Hamburg</a></li>
+              <li><a href="https://www.stdaily.com/web/gjxw/2026-10/20/content_598933.html" hreflang="zh-CN" target="_blank" rel="noopener noreferrer" data-zh="科技日报">Science and Technology Daily</a></li>
+            </ul>
+          </div>
+          <div class="story">
+            <h3 data-zh="太瓦级阿秒脉冲，2024">Terawatt attosecond pulses, 2024</h3>
+            <ul role="list">
+              <li><a href="https://www.nature.com/articles/s41566-024-01575-z" target="_blank" rel="noopener noreferrer">Nature Photonics News &amp; Views</a></li>
+              <li><a href="https://phys.org/news/2024-11-scientists-high-power-attosecond-ray.html" target="_blank" rel="noopener noreferrer">Phys.org</a></li>
+            </ul>
+          </div>
+          <div class="story">
+            <h3 data-zh="奖项，2022 与 2024">Prizes, 2022 and 2024</h3>
+            <ul role="list">
+              <li><a href="https://www.xfel.eu/news_and_events/news/index_eng.html?openDirectAnchor=2290&amp;two_columns=0" target="_blank" rel="noopener noreferrer" data-zh="欧洲 XFEL 青年科学家奖">European XFEL Young Scientist Award</a></li>
+              <li><a href="https://www.xfel.eu/news_and_events/news/index_eng.html?openDirectAnchor=1994" target="_blank" rel="noopener noreferrer" data-zh="FEL 奖">FEL Prize</a></li>
+            </ul>
+          </div>
+          <div class="story">
+            <h3 data-zh="种子型激光与激光–电子束相互作用，2021">Seeding and laser–beam interaction, 2021</h3>
+            <ul role="list">
+              <li><a href="https://phys.org/news/2021-03-scientists-self-modulation-scheme-seeded-free-electron.html" target="_blank" rel="noopener noreferrer">Phys.org</a></li>
+              <li><a href="https://www.eurekalert.org/news-releases/925603" target="_blank" rel="noopener noreferrer">EurekAlert!</a></li>
+            </ul>
+          </div>
         </div>
       </section>
     </main>
 
     <footer id="contact">
       <div class="wrap">
-        <div class="contact-grid">
-          <div>
-            <h2 data-zh="联系我">Contact</h2>
-            <p data-zh="德国汉堡，DESY MXL 组">MXL Group, DESY · Hamburg, Germany</p>
-            <button type="button" class="external" data-email-trigger data-zh="发送邮件">Email me</button>
-          </div>
-          <div class="profiles">
-            <a class="external" href="https://scholar.google.com/citations?user=3v1JM90AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-            <a class="external" href="https://www.researchgate.net/profile/Jiawei-Yan-11" target="_blank" rel="noopener noreferrer">ResearchGate</a>
-            <a class="external" href="https://www.linkedin.com/in/jiawei-yan-67090a227/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a class="external" href="https://www.jwyan.com/" target="_blank" rel="noopener noreferrer">jwyan.com</a>
-          </div>
+        <div>
+          <h2 data-zh="联系">Contact</h2>
+          <p data-zh="德国汉堡 DESY，MXL 组">MXL group, DESY, Hamburg, Germany</p>
+          <p><a class="address" href="#contact" data-email data-email-text data-zh="发送邮件">Send an email</a></p>
         </div>
-        <div class="colophon">
-          <span>© <span data-year>2026</span> Jiawei Yan</span>
-          <a href="#home" data-zh="回到顶部">Back to top</a>
-        </div>
+        <ul role="list">
+          <li><a href="https://scholar.google.com/citations?user=3v1JM90AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a></li>
+          <li><a href="https://www.researchgate.net/profile/Jiawei-Yan-11" target="_blank" rel="noopener noreferrer">ResearchGate</a></li>
+          <li><a href="https://www.linkedin.com/in/jiawei-yan-67090a227/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://www.jwyan.com/" target="_blank" rel="noopener noreferrer">jwyan.com</a></li>
+        </ul>
+        <p class="copyright">© <span data-year>2026</span> Jiawei Yan</p>
       </div>
     </footer>
-    <dialog class="viewer" aria-labelledby="viewer-label">
-      <button type="button" class="close" aria-label="Close" data-label-zh="关闭" autofocus></button>
-      <img alt="">
-      <p id="viewer-label"></p>
+
+    <dialog id="read-terawatt" aria-labelledby="read-terawatt-title">
+      <button class="close" type="button" aria-label="Close" data-label-zh="关闭"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+      <article>
+        <h2 id="read-terawatt-title" data-zh="一次只亮 200 阿秒的<wbr>闪光灯">A camera flash that lasts 200 attoseconds</h2>
+        <figure><img src="./images/attosecond-generation.webp" width="1800" height="1191" loading="lazy" alt=""></figure>
+        <h3 data-zh="为什么做这项工作">Why this work</h3>
+        <p data-zh="要拍清快速运动的东西，闪光必须足够短。原子和分子里的电子在阿秒尺度上运动，而 1 阿秒之于 1 秒，就像 1 秒之于两倍多的宇宙年龄。X 射线则提供分辨单个原子所需的“视力”。在这项工作之前，硬 X 射线阿秒闪光已经存在，但很弱，每秒最多约一百次，对许多实验来说太暗也太少。">To photograph something fast you need a short flash. Electrons in atoms and molecules move within attoseconds, and one attosecond is to a second what a second is to more than twice the age of the universe. X‑rays add the sharp vision needed to resolve single atoms. Attosecond flashes of hard X‑rays existed before this work, but they were weak and came at most about a hundred times per second, too few and too faint for many experiments.</p>
+        <h3 data-zh="我们做了什么">What we did</h3>
+        <p data-zh="X 射线激光的光来自一团接近光速飞行的电子。如果只让其中极小的一段发光，闪光就会很短。我们先让电子束团的前端形成一个密集的尖峰。尖峰里的电子互相排斥，前面的能量升高，后面的能量降低。加速器通常要设法压制这种效应，我们却利用了它：欧洲 XFEL 有一段原本只用来转弯的束线，正好能把这种能量差变成进一步的压缩。整个过程不需要新增硬件。">An X‑ray laser gets its light from a bunch of electrons flying at nearly the speed of light. If only a tiny slice of the bunch shines, the flash is short. We shaped the bunch so that it had a dense spike at its front. The electrons in this spike repel each other, so its front speeds up in energy and its back loses some. Accelerators usually fight this effect. We used it: a bend in the beamline of the European XFEL, built only to steer electrons, turned the energy difference into further compression. No new hardware was needed.</p>
+        <h3 data-zh="得到了什么结果">What we found</h3>
+        <p data-zh="这些脉冲平均携带约 180 微焦能量，是此前硬 X 射线阿秒脉冲的十倍以上。估算的平均脉宽约 200 阿秒，在这段时间里光只能走 60 纳米，峰值功率达到太瓦量级。在加速器给出的每一串脉冲内，重复频率可达每秒 225 万次。">The pulses carried about 180 microjoules on average, more than ten times the energy of earlier attosecond hard X‑ray pulses. They lasted an estimated 200 attoseconds, a time in which light travels only 60 nanometres, and their peak power reached the terawatt scale. We also produced them at a rate of 2.25 million per second within the bursts that the machine delivers.</p>
+        <h3 data-zh="对领域的意义">What it means</h3>
+        <p data-zh="硬 X 射线阿秒脉冲从此足够强、也足够多，可以成为实用的实验工具。这么短的脉冲能赶在样品里的电子被 X 射线扰乱之前完成记录，这对蛋白质等脆弱样品的成像很重要。后来创下强度纪录的实验，用的也是这种光源。">Attosecond hard X‑rays became strong and frequent enough to be a practical tool. A pulse this short can record a sample before its electrons have time to rearrange under the X‑rays, which matters for imaging delicate objects such as proteins. The method also became the light source for our later record-intensity experiment.</p>
+        <div class="cited">
+          <p lang="en"><a href="https://doi.org/10.1038/s41566-024-01566-0" target="_blank" rel="noopener noreferrer">Terawatt-attosecond hard X-ray free-electron laser at high repetition rate</a></p>
+          <p class="source" lang="en"><cite>Nature Photonics</cite> <span>18, 1293–1298 (2024)</span> <span class="role" data-zh="第一作者兼通讯作者">First and corresponding author</span></p>
+          <p class="next"><span data-zh="下一篇">Next</span> <a href="#read-optica-2026"><span data-zh="让铜原子来证明<wbr>一项强度纪录">Copper atoms confirm a record intensity</span></a></p>
+        </div>
+      </article>
+    </dialog>
+    <dialog id="read-optica-2026" aria-labelledby="read-optica-2026-title">
+      <button class="close" type="button" aria-label="Close" data-label-zh="关闭"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+      <article>
+        <h2 id="read-optica-2026-title" data-zh="让铜原子来证明<wbr>一项强度纪录">Copper atoms confirm a record intensity</h2>
+        <figure class="plot"><svg viewBox="0 0 560 292" role="img" aria-label="Focal spot of 180 by 330 nanometres and pulse of 300 attoseconds, full width at half maximum" data-label-zh="180 × 330 纳米的焦斑与 300 阿秒的脉冲，均为半高全宽">
+                <defs><radialGradient id="spot-2"><stop offset="0.000" stop-color="rgb(255,247,236)" stop-opacity="1.000"/><stop offset="0.083" stop-color="rgb(247,243,237)" stop-opacity="1.000"/><stop offset="0.167" stop-color="rgb(223,230,239)" stop-opacity="1.000"/><stop offset="0.250" stop-color="rgb(188,212,242)" stop-opacity="0.877"/><stop offset="0.333" stop-color="rgb(146,191,246)" stop-opacity="0.711"/><stop offset="0.417" stop-color="rgb(109,168,245)" stop-opacity="0.542"/><stop offset="0.500" stop-color="rgb(88,142,225)" stop-opacity="0.389"/><stop offset="0.583" stop-color="rgb(71,121,208)" stop-opacity="0.263"/><stop offset="0.667" stop-color="rgb(58,105,196)" stop-opacity="0.168"/><stop offset="0.750" stop-color="rgb(49,93,187)" stop-opacity="0.101"/><stop offset="0.833" stop-color="rgb(44,86,181)" stop-opacity="0.057"/><stop offset="0.917" stop-color="rgb(40,81,178)" stop-opacity="0.030"/><stop offset="1.000" stop-color="rgb(38,79,176)" stop-opacity="0"/></radialGradient><linearGradient id="fill-2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#71aef9" stop-opacity=".55"/><stop offset="1" stop-color="#71aef9" stop-opacity=".04"/></linearGradient></defs>
+                <ellipse cx="130" cy="146" rx="81.0" ry="148.5" fill="url(#spot-2)"/>
+                <ellipse cx="130" cy="146" rx="32.4" ry="59.4" class="half"/>
+                <path class="dim" d="M97.6 227.4v10M162.4 227.4v10M97.6 232.4H162.4M198.4 86.6h10M198.4 205.4h10M203.4 86.6V205.4"/>
+                <text x="130" y="255.4" text-anchor="middle">180 nm</text><text x="215.4" y="151">330 nm</text>
+                <path d="M275.0 236.0L279.0 236.0L283.0 236.0L287.0 236.0L291.0 236.0L295.0 235.9L299.0 235.9L303.0 235.7L307.0 235.5L311.0 235.2L315.0 234.7L319.0 233.9L323.0 232.7L327.0 230.9L331.0 228.4L335.0 224.9L339.0 220.1L343.0 213.8L347.0 205.8L351.0 195.9L355.0 184.1L359.0 170.4L363.0 155.1L367.0 138.7L371.0 121.8L375.0 105.2L379.0 89.9L383.0 76.7L387.0 66.6L391.0 60.2L395.0 58.0L399.0 60.2L403.0 66.6L407.0 76.7L411.0 89.9L415.0 105.2L419.0 121.8L423.0 138.7L427.0 155.1L431.0 170.4L435.0 184.1L439.0 195.9L443.0 205.8L447.0 213.8L451.0 220.1L455.0 224.9L459.0 228.4L463.0 230.9L467.0 232.7L471.0 233.9L475.0 234.7L479.0 235.2L483.0 235.5L487.0 235.7L491.0 235.9L495.0 235.9L499.0 236.0L503.0 236.0L507.0 236.0L511.0 236.0L515.0 236.0L515 236L275 236Z" fill="url(#fill-2)" style="fill:url(#fill-2)"/><path class="curve" d="M275.0 236.0L279.0 236.0L283.0 236.0L287.0 236.0L291.0 236.0L295.0 235.9L299.0 235.9L303.0 235.7L307.0 235.5L311.0 235.2L315.0 234.7L319.0 233.9L323.0 232.7L327.0 230.9L331.0 228.4L335.0 224.9L339.0 220.1L343.0 213.8L347.0 205.8L351.0 195.9L355.0 184.1L359.0 170.4L363.0 155.1L367.0 138.7L371.0 121.8L375.0 105.2L379.0 89.9L383.0 76.7L387.0 66.6L391.0 60.2L395.0 58.0L399.0 60.2L403.0 66.6L407.0 76.7L411.0 89.9L415.0 105.2L419.0 121.8L423.0 138.7L427.0 155.1L431.0 170.4L435.0 184.1L439.0 195.9L443.0 205.8L447.0 213.8L451.0 220.1L455.0 224.9L459.0 228.4L463.0 230.9L467.0 232.7L471.0 233.9L475.0 234.7L479.0 235.2L483.0 235.5L487.0 235.7L491.0 235.9L495.0 235.9L499.0 236.0L503.0 236.0L507.0 236.0L511.0 236.0L515.0 236.0"/>
+                <path class="axis" d="M275 236H515M295 236v6M395 236v6M495 236v6"/>
+                <path class="dim" d="M365 147H425M365 142v10M425 142v10"/>
+                <text x="437" y="152">300 as</text>
+                <text class="tick" x="295" y="260" text-anchor="middle">−500</text><text class="tick" x="395" y="260" text-anchor="middle">0</text><text class="tick" x="495" y="260" text-anchor="middle">500 as</text>
+              </svg></figure>
+        <h3 data-zh="为什么做这项工作">Why this work</h3>
+        <p data-zh="光强到一定程度，物质的反应方式就会改变，几个 X 射线光子可以几乎同时作用在一个原子上。要进入这个区间，必须把很多能量在极短的时间里送进极小的一点。阿秒 X 射线脉冲已经足够短，但直到不久前能量还太低，而且要聚焦它又不把它拉长，也很困难。">When light becomes intense enough, matter responds in new ways: several X‑ray photons can act on an atom almost at once. Reaching that regime takes a lot of energy, in a tiny spot, in a very short time. Attosecond X‑ray pulses had the short time, but until recently too little energy, and focusing them without stretching them is difficult.</p>
+        <h3 data-zh="我们做了什么">What we did</h3>
+        <p data-zh="我们用形状特殊的反射镜聚焦欧洲 XFEL 的高功率阿秒脉冲。反射镜对不同“颜色”的 X 射线一视同仁，因此脉冲不会被拉长。焦斑大小为 180 × 330 纳米，比头发丝细几百倍。这么高的强度没有探测器能直接读出来，于是我们在焦点放了一片薄铜箔，让原子来当裁判：X 射线足够强时，铜会放大自己发出的 X 射线荧光；强度再高，这种放大就会达到饱和。">We took the powerful attosecond pulses of the European XFEL and focused them with specially shaped mirrors. Mirrors treat all X‑ray colours alike, so the pulse stays short. The focal spot measured 180 by 330 nanometres, hundreds of times narrower than a human hair. No detector can directly read an intensity this high, so we placed a thin copper foil in the focus and let the atoms judge. Under strong enough X‑rays, copper starts to amplify its own X‑ray glow, and at still higher intensity that amplification levels off.</p>
+        <h3 data-zh="得到了什么结果">What we found</h3>
+        <p data-zh="估算的峰值强度为每平方厘米 2.1 × 10<sup>20</sup> 瓦，约为此前 X 射线激光阿秒脉冲报道值的十倍。随着脉冲能量增加，铜的信号先急剧上升，随后趋于平稳。理论预计这种饱和出现在 1.7 × 10<sup>20</sup> 左右，铜原子由此独立印证了我们估算的量级。">The estimated peak intensity is 2.1 × 10<sup>20</sup> watts per square centimetre, about ten times higher than reported before for attosecond pulses from X-ray lasers. The copper signal rose steeply with pulse energy and then levelled off. That saturation is expected at around 1.7 × 10<sup>20</sup>, so the atoms independently confirmed the scale of our estimate.</p>
+        <h3 data-zh="对领域的意义">What it means</h3>
+        <p data-zh="阿秒 X 射线除了用来观察物质，现在还能驱动物质产生强烈的非线性响应。由此可以研究多个 X 射线光子如何共同作用，在辐射损伤发展起来之前记录结构，更长远地，还可能用 X 射线操控电子的量子态。">Attosecond X‑rays can now drive strong, nonlinear responses in matter as well as observe it. This opens a way to study how several X‑ray photons act together, to record structures before radiation damage develops, and in the longer run to steer the quantum states of electrons with X‑rays.</p>
+        <div class="cited">
+          <p lang="en"><a href="https://doi.org/10.1364/OPTICA.613284" target="_blank" rel="noopener noreferrer">Generation of high-fluence and high-intensity hard X-ray attosecond pulses at the European XFEL</a></p>
+          <p class="source" lang="en"><cite>Optica</cite> <span>13(10), 2159–2162 (2026)</span> <span class="role" data-zh="共同通讯作者">Co-corresponding author</span></p>
+          <p class="next"><span data-zh="下一篇">Next</span> <a href="#read-prab-2026"><span data-zh="十年间的各种阿秒方案，<wbr>一个解释">Ten years of attosecond schemes, one explanation</span></a></p>
+        </div>
+      </article>
+    </dialog>
+    <dialog id="read-prab-2026" aria-labelledby="read-prab-2026-title">
+      <button class="close" type="button" aria-label="Close" data-label-zh="关闭"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+      <article>
+        <h2 id="read-prab-2026-title" data-zh="十年间的各种阿秒方案，<wbr>一个解释">Ten years of attosecond schemes, one explanation</h2>
+        <h3 data-zh="为什么做这项工作">Why this work</h3>
+        <p data-zh="过去十年，各个 X 射线激光团队提出了许多产生阿秒脉冲的方法，有的借助额外的激光来塑造电子束，有的只靠加速器本身。每种方法都有自己的一套分析，一些基本问题反而难以回答：电子束的哪些性质真正重要？新装置应该以什么为目标？">Over the past decade, X‑ray laser groups have invented many ways to make attosecond pulses. Some use an extra laser to shape the electrons, others use the accelerator alone. Each came with its own analysis, so it was hard to answer simple questions. Which properties of the electron beam really matter? What should a new facility aim for?</p>
+        <h3 data-zh="我们做了什么">What we did</h3>
+        <p data-zh="我们注意到，这些方法大多殊途同归：都是造出一个又短又密的电子尖峰，只有这个尖峰发出 X 射线。于是我们不再管尖峰是怎么来的，专门研究接下来发生的事。我们结合理论和大量模拟，逐一改变尖峰的长度、能散、横向尺寸和倾斜，看结果如何变化。">We noticed that most of these schemes end up doing the same thing: they create a short, dense spike of electrons, and only that spike produces the X‑rays. So we set aside how the spike is made and studied what happens next. With theory and many simulated shots, we varied its length, energy spread, size and tilt one at a time.</p>
+        <h3 data-zh="得到了什么结果">What we found</h3>
+        <p data-zh="结果表明，尖峰的长度是最主要的控制量。光比电子略快，会在电子束中慢慢向前滑动；到了后期，它一边继续吸收能量，一边变得更窄。因此，稍长一些的电子尖峰反而能产生更短的 X 射线脉冲。在一个硬 X 射线算例中，把尖峰从 500 阿秒加长到 1 飞秒，X 射线主峰从 122 阿秒缩短到 89 阿秒，平均峰值功率升到约 680 吉瓦。代价是更容易出现多余的小峰。">The length of the spike turned out to be the main control. Light travels slightly faster than the electrons and slides forward through them. Late in the process it keeps drawing energy while its peak becomes narrower. A somewhat longer electron spike can therefore give a shorter X‑ray pulse. In one hard X‑ray example, stretching the spike from 500 attoseconds to 1 femtosecond shortened the X‑ray peak from 122 to 89 attoseconds and raised the mean peak power to about 680 gigawatts. The price is a higher chance of unwanted extra peaks.</p>
+        <h3 data-zh="对领域的意义">What it means</h3>
+        <p data-zh="不同方案从此可以用同一种语言来比较，设计者也有了取舍的依据：需要尽可能多光子的实验，应选长一些的尖峰；需要单个干净闪光的实验，应选短一些的。这些规律同样适用于将来的新方案，以及专为阿秒科学建造的装置。">Different schemes can now be compared in one language, and beam designers have a guide to choose by. An experiment that needs the most photons should use a longer spike, and one that needs a single clean flash should use a shorter one. The same rules apply to future schemes and to facilities built specifically for attosecond science.</p>
+        <div class="cited">
+          <p lang="en"><a href="https://doi.org/10.1103/hqjn-r9k9" target="_blank" rel="noopener noreferrer">High-power attosecond x-ray free-electron lasers: Physics and design strategy</a></p>
+          <p class="source" lang="en"><cite>Physical Review Accelerators and Beams</cite> <span>29, 103406 (2026)</span> <span class="role" data-zh="共同通讯作者">Co-corresponding author</span></p>
+          <p class="next"><span data-zh="下一篇">Next</span> <a href="#read-pulse-pair"><span data-zh="相隔约 700 阿秒、<wbr>形状不同的两次闪光">Two flashes of different shape, 700 attoseconds apart</span></a></p>
+        </div>
+      </article>
+    </dialog>
+    <dialog id="read-pulse-pair" aria-labelledby="read-pulse-pair-title">
+      <button class="close" type="button" aria-label="Close" data-label-zh="关闭"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+      <article>
+        <h2 id="read-pulse-pair-title" data-zh="相隔约 700 阿秒、<wbr>形状不同的两次闪光">Two flashes of different shape, 700 attoseconds apart</h2>
+        <figure class="whole"><img src="./images/pulses-phone.webp" width="1200" height="802" loading="lazy" alt=""></figure>
+        <h3 data-zh="为什么做这项工作">Why this work</h3>
+        <p data-zh="一次闪光只能拍下一张快照。要追踪一个过程，需要两次闪光：第一次触发，第二次稍后观察。对电子来说，这个“稍后”就是几百阿秒。光还可以带有“扭转”，波前像螺旋楼梯一样旋进，它与物质的作用方式也因此不同，例如能够区分左手和右手分子。我们想得到这样一对 X 射线闪光，两次的扭转各不相同。">One flash gives you a snapshot. To follow a process you need two: the first starts it, the second looks a moment later. For electrons that moment is a few hundred attoseconds. Light can also carry a twist, with a wavefront that winds like a spiral staircase, and twisted light interacts with matter in its own way, for example with left- and right-handed molecules. We wanted a pair of X‑ray flashes in which each one has a different twist.</p>
+        <h3 data-zh="我们做了什么">What we did</h3>
+        <p data-zh="我们为 X 射线激光设计了一个两级方案，并用三维模拟检验。第一级产生阿秒脉冲；随后一片厚度呈螺旋变化的薄片给它加上扭转；第二级用新鲜的电子把它放大。关键在于让第二级略微“失谐”：带扭转和不带扭转的光对失谐的反应不同，在放大过程中又都会相对电子向前滑动。">We designed a two-stage scheme for an X‑ray laser and tested it in three-dimensional simulations. The first stage makes an attosecond pulse. A thin plate with a spiral thickness then gives it a twist, and a second stage amplifies it with fresh electrons. The key is to set the second stage slightly out of tune. Twisted and plain light respond differently to this mistuning, and both slip forward relative to the electrons as they grow.</p>
+        <h3 data-zh="得到了什么结果">What we found</h3>
+        <p data-zh="最终出现两个分开的尖峰：先到的一个更强，以带扭转的光为主；后到的一个以普通光为主。在 6 keV、计入真实噪声的模拟中，两者平均相隔约 700 阿秒。改变失谐量可以调节间隔，而且这种结构在每一发的随机涨落下仍能保持。">Two separate spikes appear. The first and stronger one is dominated by twisted light, the second by plain light. In simulations at 6 keV with realistic noise they were about 700 attoseconds apart on average. The spacing can be adjusted through the amount of mistuning, and the pattern survived the random fluctuations between shots.</p>
+        <h3 data-zh="对领域的意义">What it means</h3>
+        <p data-zh="这目前还是一个方案，下一步是实验验证。它说明，阿秒 X 射线脉冲的时间结构和空间形状可以在光源内部同时设定，而靠激光之后的光学元件很难做到。研究电子运动的实验将因此多出一个可调的选项：哪一种扭转先到，又先到多久。">This is a proposal, and an experiment is the next step. It shows that the timing and the shape of attosecond X‑ray pulses can be set together inside the source, where optics placed after the laser would struggle. Such pairs would give experiments on electron motion a new control: which twist arrives first, and how long before the other.</p>
+        <div class="cited">
+          <p lang="en"><a href="https://doi.org/10.1103/4pgc-gvwm" target="_blank" rel="noopener noreferrer">Attosecond x-ray pulse pairs carrying distinct topological charges</a></p>
+          <p class="source" lang="en"><cite>Physical Review Letters</cite> <span data-zh="2026 年 12 月 1 日接收">accepted 1 December 2026</span> <span class="role" data-zh="共同通讯作者">Co-corresponding author</span></p>
+          <p class="next"><span data-zh="下一篇">Next</span> <a href="#read-seeded-fel"><span data-zh="让电子束<wbr>替激光出力">Letting the electrons do the laser’s work</span></a></p>
+        </div>
+      </article>
+    </dialog>
+    <dialog id="read-seeded-fel" aria-labelledby="read-seeded-fel-title">
+      <button class="close" type="button" aria-label="Close" data-label-zh="关闭"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+      <article>
+        <h2 id="read-seeded-fel-title" data-zh="让电子束<wbr>替激光出力">Letting the electrons do the laser’s work</h2>
+        <h3 data-zh="为什么做这项工作">Why this work</h3>
+        <p data-zh="大多数 X 射线激光从随机噪声起步，每个脉冲都略有不同。更干净的办法是先用一束普通激光（称为种子激光）在电子束上印出规则的花纹，让电子按这个节拍发出波长短得多的光。问题在于种子激光必须很强，而强激光的光学元件会发热，无法高频率工作。现代加速器每秒能提供上百万个电子束团，种子激光却跟不上。">Most X‑ray lasers start from random noise, so every pulse is a little different. A cleaner way is to imprint a regular pattern on the electrons with an ordinary laser, called a seed, and let them emit at much shorter wavelengths in step with it. The trouble is that the seed laser must be very powerful, and powerful lasers cannot fire often because their optics heat up. Modern accelerators can deliver a million bunches per second. The seed laser cannot keep up.</p>
+        <h3 data-zh="我们做了什么">What we did</h3>
+        <p data-zh="我们想知道能不能让电子自己完成大部分工作。在上海软 X 射线自由电子激光装置的实验中，先用一束弱激光在电子束上留下很浅的花纹，再让它通过一段额外的短磁铁。在那里，带有浅花纹的电子会步调一致地发光，这些光又反过来作用于电子，把花纹加深。">We asked whether the electrons could do most of the work. In experiments at the Shanghai soft X‑ray FEL facility, a weak laser first left a faint pattern on the beam. We then sent the beam through a short extra magnet section. There the slightly patterned electrons emit light in step, and that light acts back on them and deepens the pattern.</p>
+        <h3 data-zh="得到了什么结果">What we found</h3>
+        <p data-zh="在不增加激光功率的情况下，花纹加深到原来的约三倍。用远弱于常规的种子激光，单级装置就能产生波长为种子七分之一的激光，两级装置可达三十分之一，即 8.9 纳米。所需的激光功率降低了十倍以上。">The pattern became about three times deeper without any extra laser power. A seed far weaker than usual was enough to produce laser light at one seventh of the seed wavelength in one stage, and at one thirtieth, 8.9 nanometres, in two stages. The required laser power falls by more than a factor of ten.</p>
+        <h3 data-zh="对领域的意义">What it means</h3>
+        <p data-zh="它为种子型 X 射线激光走向高重复频率扫除了一个主要障碍。最受益的是需要大量干净、一致脉冲的实验，例如对电子和磁性材料的精细谱学测量。我们后来的工作也沿着这个思路继续推进。">It removes a main obstacle between seeded X‑ray lasers and high repetition rates. Experiments that need many identical, clean pulses, such as precise spectroscopy of electronic and magnetic materials, stand to gain most. The same idea has since been developed further in our later work.</p>
+        <div class="cited">
+          <p lang="en"><a href="https://doi.org/10.1103/PhysRevLett.126.084801" target="_blank" rel="noopener noreferrer">Self-amplification of coherent energy modulation in seeded free-electron lasers</a></p>
+          <p class="source" lang="en"><cite>Physical Review Letters</cite> <span>126, 084801 (2021)</span> <span class="role" data-zh="第一作者">First author</span></p>
+          <p class="next"><span data-zh="下一篇">Next</span> <a href="#read-attoshine"><span data-zh="让阿秒脉冲从一阵一阵<wbr>变成连续不断">From bursts to a steady stream of attosecond pulses</span></a></p>
+        </div>
+      </article>
+    </dialog>
+    <dialog id="read-attoshine" aria-labelledby="read-attoshine-title">
+      <button class="close" type="button" aria-label="Close" data-label-zh="关闭"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+      <article>
+        <h2 id="read-attoshine-title" data-zh="让阿秒脉冲从一阵一阵<wbr>变成连续不断">From bursts to a steady stream of attosecond pulses</h2>
+        <h3 data-zh="为什么做这项工作">Why this work</h3>
+        <p data-zh="许多阿秒实验寻找的是罕见事件，需要海量的脉冲。欧洲 XFEL 每秒给出十串脉冲，串与串之间有很长的停顿。上海的 X 射线激光装置 SHINE 则按不间断运行设计，每秒最多可有一百万个均匀分布的脉冲。这样的机器能不能也产生很强的阿秒脉冲？">Many attosecond experiments look for rare events, so they need a huge number of pulses. The European XFEL delivers its pulses in ten short bursts per second, with long pauses in between. SHINE, the X‑ray laser in Shanghai, is designed to run without pauses, up to a million evenly spaced pulses every second. Could such a machine make strong attosecond pulses too?</p>
+        <h3 data-zh="我们做了什么">What we did</h3>
+        <p data-zh="我们在汉堡已经演示过一种方法：让密集的电子尖峰借助自身的场来压缩自己。这一次，我们研究如何把它用到 SHINE 上。我们模拟了从电子源到 X 射线脉冲的整台机器，也计入了真实加速器会有的微小相位和电压误差，并且只使用设计中已有的设备。">We took the method we had demonstrated in Hamburg, in which a dense electron spike compresses itself with the help of its own fields, and worked out how to use it at SHINE. We simulated the whole machine from the electron source to the X‑ray pulse, including the small timing and voltage errors a real accelerator has. We used only equipment that is already part of its design.</p>
+        <h3 data-zh="得到了什么结果">What we found</h3>
+        <p data-zh="在 6 keV 光子能量下，模拟得到的脉冲约 300 阿秒，平均峰值功率 0.79 太瓦；在 1 keV 下约 470 阿秒，平均峰值功率超过 0.8 太瓦。这说明该方法对硬 X 射线和软 X 射线都适用。">At a photon energy of 6 keV the simulated pulses last about 300 attoseconds with an average peak power of 0.79 terawatts. At 1 keV they last about 470 attoseconds and exceed 0.8 terawatts. So the method works for both hard and soft X‑rays.</p>
+        <h3 data-zh="对领域的意义">What it means</h3>
+        <p data-zh="这项研究为 SHINE 的阿秒运行给出了具体方案，也说明这种方法并不依赖某一台加速器。如果强阿秒脉冲能够连续不断地到来，数据积累会快得多，也就能以好得多的统计精度追踪复杂材料中的电子。">The study gives SHINE a concrete recipe for attosecond operation, and it shows that the method is not tied to one accelerator. A steady stream of strong attosecond pulses would let researchers gather data far faster, and follow electrons in complex materials with much better statistics.</p>
+        <div class="cited">
+          <p lang="en"><a href="https://doi.org/10.34133/ultrafastscience.0143" target="_blank" rel="noopener noreferrer">AttoSHINE: Generation of continuous-wave terawatt-scale attosecond X-ray pulses at SHINE</a></p>
+          <p class="source" lang="en"><cite>Ultrafast Science</cite> <span>6, 0143 (2026)</span> <span class="role" data-zh="共同通讯作者">Co-corresponding author</span></p>
+          <p class="next"><span data-zh="下一篇">Next</span> <a href="#read-oam"><span data-zh="趁 X 射线还弱时，<wbr>先把它拧成螺旋">Twisting X‑rays while they are still weak</span></a></p>
+        </div>
+      </article>
+    </dialog>
+    <dialog id="read-oam" aria-labelledby="read-oam-title">
+      <button class="close" type="button" aria-label="Close" data-label-zh="关闭"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+      <article>
+        <h2 id="read-oam-title" data-zh="趁 X 射线还弱时，<wbr>先把它拧成螺旋">Twisting X‑rays while they are still weak</h2>
+        <figure><img src="./images/self-seeded-oam.webp" width="1800" height="968" loading="lazy" alt=""></figure>
+        <h3 data-zh="为什么做这项工作">Why this work</h3>
+        <p data-zh="光可以带有扭转：波前像开瓶器一样绕着光束旋进，中心是暗的。扭转的 X 射线能感知手性和某些磁结构，而普通 X 射线对它们几乎不敏感。常用的产生办法是让光束穿过一片特制的薄片，但 X 射线激光满功率时太强，可能会损坏这种薄片。">Light can carry a twist: its wavefront winds around the beam like a corkscrew, leaving a dark centre. Twisted X‑rays are sensitive to handedness and to magnetic patterns that ordinary X‑rays hardly notice. The usual way to make them is to send the beam through a special plate. The full beam of an X‑ray laser is so intense that it threatens to damage such a plate.</p>
+        <h3 data-zh="我们做了什么">What we did</h3>
+        <p data-zh="我们提出把顺序倒过来：不去扭转已经放大完的光束，而是把薄片放在激光装置的中段，那里的光还很弱。薄片先给弱光加上扭转，电子则绕一小段弯路，抹去之前留下的花纹，再与这束光会合，在后半段把它放大。">We proposed changing the order. Instead of twisting the finished beam, place the plate in the middle of the laser, where the light is still weak. The plate gives the weak light its twist. A second section of the laser then amplifies it with the same electrons, after a small detour that wipes out the pattern they had before.</p>
+        <h3 data-zh="得到了什么结果">What we found</h3>
+        <p data-zh="理论和 9 keV 的模拟表明，扭转光被放大了一百倍以上，峰值功率达到数十吉瓦，而且扭转得以保持：在接近满功率时，九成以上的光仍处于所需的扭转形态。">In theory and simulations at 9 keV, the twisted light grew by more than a hundred times, to peak powers of tens of gigawatts, and kept its twist: over 90 percent of the light was in the desired twisted form near the point of full power.</p>
+        <h3 data-zh="对领域的意义">What it means</h3>
+        <p data-zh="薄片承受的热量小得多，因此这种方法适合高功率、高重复频率的装置，适用的波长范围也很宽。它为研究手性和磁性提供了一条获得强扭转 X 射线的可行途径，也是我们后来提出“扭转不同的阿秒脉冲对”的起点。">The plate sees far less heat, so the approach suits lasers with high power and many pulses per second, over a wide range of wavelengths. It offers a practical path to intense twisted X‑rays for studying chirality and magnetism. It is also the starting point for our later proposal of attosecond pulse pairs with different twists.</p>
+        <div class="cited">
+          <p lang="en"><a href="https://doi.org/10.1117/1.APN.2.3.036001" target="_blank" rel="noopener noreferrer">Self-seeded free-electron lasers with orbital angular momentum</a></p>
+          <p class="source" lang="en"><cite>Advanced Photonics Nexus</cite> <span>2(3), 036001 (2023)</span> <span class="role" data-zh="第一作者兼共同通讯作者">First and co-corresponding author</span></p>
+          <p class="next"><span data-zh="下一篇">Next</span> <a href="#read-dipole"><span data-zh="光与电子交换能量的<wbr>最简单场所">The simplest place where light and electrons trade energy</span></a></p>
+        </div>
+      </article>
+    </dialog>
+    <dialog id="read-dipole" aria-labelledby="read-dipole-title">
+      <button class="close" type="button" aria-label="Close" data-label-zh="关闭"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+      <article>
+        <h2 id="read-dipole-title" data-zh="光与电子交换能量的<wbr>最简单场所">The simplest place where light and electrons trade energy</h2>
+        <figure class="whole"><img src="./images/laser-beam-interaction.webp" width="1080" height="1200" loading="lazy" alt=""></figure>
+        <h3 data-zh="为什么做这项工作">Why this work</h3>
+        <p data-zh="所有 X 射线激光都依赖同一个过程：光与高速电子在磁场中交换能量。通常这发生在波荡器里，也就是由成百上千块磁极交替排列的磁铁组成的长阵列。理论上，只要一块弯转磁铁，即其中最基本的单元，就应该足够，但此前没有人在那里观察到这一过程。">Every X‑ray laser relies on one process: light and fast electrons exchange energy inside a magnetic field. Normally this happens in an undulator, a row of hundreds or thousands of magnets with alternating poles. Theory says that a single bending magnet, the basic building block, should be enough. Nobody had seen it happen there.</p>
+        <h3 data-zh="我们做了什么">What we did</h3>
+        <p data-zh="我们让一束紫外激光与 800 MeV 的电子束同时穿过一块普通的二极磁铁。这个效应非常微弱，所以我们让电子束来放大它：微弱的能量花纹在后面一段磁铁中转化为光，再由这些光反推出花纹原来的大小。">We sent an ultraviolet laser and a beam of 800 MeV electrons together through one ordinary dipole magnet. The effect is tiny, so we let the beam amplify it: the faint energy pattern was turned into light in a later section, and from that light we could work back to its original size.</p>
+        <h3 data-zh="得到了什么结果">What we found</h3>
+        <p data-zh="激光使电子能量改变了 40 keV，只有总能量的两万分之一，与计算一致。花纹虽小，却足以启动一台波长为原激光六分之一的自由电子激光。这是首次在纯二极磁铁中观察到这种相互作用。">The laser changed the electrons’ energy by 40 keV, only one part in twenty thousand, in agreement with calculation. Small as it is, the pattern was enough to start a laser at one sixth of the original wavelength. It was the first observation of this interaction in a pure dipole magnet.</p>
+        <h3 data-zh="对领域的意义">What it means</h3>
+        <p data-zh="这个实验把 X 射线激光背后最基本的一步单独呈现了出来。它也有实际用途：每台加速器本来就有二极磁铁，可以用作简单而宽容的电子束调控工具。它同时是一个提醒：强激光可能会在人们没有留意的磁铁里扰动电子束。">The experiment shows the most elementary step behind X‑ray lasers on its own. It is useful in practice too. Every accelerator already has dipole magnets, so they could serve as simple, tolerant tools for shaping electron beams. It is also a warning: strong lasers may disturb a beam in magnets where nobody expected it.</p>
+        <div class="cited">
+          <p lang="en"><a href="https://doi.org/10.1117/1.AP.3.4.045003" target="_blank" rel="noopener noreferrer">First observation of laser–beam interaction in a dipole magnet</a></p>
+          <p class="source" lang="en"><cite>Advanced Photonics</cite> <span>3(4), 045003 (2021)</span> <span class="role" data-zh="第一作者">First author</span></p>
+          <p class="next"><span data-zh="下一篇">Next</span> <a href="#read-harmonic-amplification"><span data-zh="用一束温和的激光<wbr>抵达“水窗”">Reaching the water window with a gentle laser</span></a></p>
+        </div>
+      </article>
+    </dialog>
+    <dialog id="read-harmonic-amplification" aria-labelledby="read-harmonic-amplification-title">
+      <button class="close" type="button" aria-label="Close" data-label-zh="关闭"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+      <article>
+        <h2 id="read-harmonic-amplification-title" data-zh="用一束温和的激光<wbr>抵达“水窗”">Reaching the water window with a gentle laser</h2>
+        <h3 data-zh="为什么做这项工作">Why this work</h3>
+        <p data-zh="波长约 2 到 4 纳米之间有一段 X 射线，叫作“水窗”。水在这里比较透明，碳却不透明，非常适合观察生命物质。要在这个波段高频率地产生干净的激光脉冲并不容易，因为通常需要很强的种子激光在电子束上印出花纹。">Between about 2 and 4 nanometres lies a range of X‑rays called the water window. Water is fairly transparent there while carbon is not, which makes it ideal for looking at living matter. Clean, laser-like pulses in this range are hard to make at high rates, because they normally need a very powerful seed laser to imprint a pattern on the electrons.</p>
+        <h3 data-zh="我们做了什么">What we did</h3>
+        <p data-zh="我们把此前“让电子自己加深花纹”的思路又推进了一步。加深后的花纹用来直接跳到短得多的波长，产生的闪光随后被移到电子束团中还没用过的一段，在那里一边向前滑动，一边继续吸收能量。我们针对上海的装置做了模拟，并用实验检验了第一步。">We extended our earlier idea of letting electrons deepen their own pattern. The strengthened pattern is used to jump directly to a much shorter wavelength. The resulting flash is then moved onto a fresh part of the electron bunch, where it sweeps forward and keeps collecting energy. We simulated the scheme for the Shanghai facility and tested its first step in an experiment.</p>
+        <h3 data-zh="得到了什么结果">What we found</h3>
+        <p data-zh="模拟表明，一束弱种子激光就足以在水窗波段产生约 2 吉瓦、约 17 飞秒的脉冲，所需种子功率约为此前同类方案的百分之一。在实验中，自行加深的花纹给出了清晰的相干信号，波长最短达到种子的十五分之一。">In simulation, a weak seed was enough to produce pulses of about 2 gigawatts lasting some 17 femtoseconds in the water window. The seed needs roughly a hundred times less power than in a comparable earlier scheme. In the experiment, the self-deepened pattern gave clean signals down to one fifteenth of the seed wavelength.</p>
+        <h3 data-zh="对领域的意义">What it means</h3>
+        <p data-zh="激光功率要求降低，种子激光就能更频繁地工作。生物、化学和材料研究也就离稳定、高重复频率、完全相干的软 X 射线更近了一步。这种布局比较简单，可以加装到现有的种子型装置上。">Lower laser power means the seed can fire more often. That brings steady, high-rate, fully coherent soft X‑rays closer for biology, chemistry and materials science. The layout is simple enough to be added to existing seeded facilities.</p>
+        <div class="cited">
+          <p lang="en"><a href="https://doi.org/10.1016/j.fmre.2024.03.030" target="_blank" rel="noopener noreferrer">Self-enhanced coherent harmonic amplification in seeded free-electron lasers</a></p>
+          <p class="source" lang="en"><cite>Fundamental Research</cite> <span>6(2), 705–712 (2026)</span> <span class="role" data-zh="共同通讯作者">Co-corresponding author</span></p>
+          <p class="next"><span data-zh="下一篇">Next</span> <a href="#read-multi-energy"><span data-zh="一台加速器，<wbr>同时供应多种能量">One accelerator, several beam energies</span></a></p>
+        </div>
+      </article>
+    </dialog>
+    <dialog id="read-multi-energy" aria-labelledby="read-multi-energy-title">
+      <button class="close" type="button" aria-label="Close" data-label-zh="关闭"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+      <article>
+        <h2 id="read-multi-energy-title" data-zh="一台加速器，<wbr>同时供应多种能量">One accelerator, several beam energies</h2>
+        <h3 data-zh="为什么做这项工作">Why this work</h3>
+        <p data-zh="X 射线激光是一台由许多实验共用的大型机器。一台加速器要供应好几条束线，而每条束线都希望有自己的 X 射线波长。波长在很大程度上取决于电子的能量，如果大家拿到的电子能量都一样，每个实验的选择就很有限。">An X‑ray laser is a large machine shared by many experiments. A single accelerator feeds several beamlines, and each would like its own X‑ray wavelength. The wavelength depends strongly on the energy of the electrons. If everyone receives electrons of the same energy, the choice for each experiment is limited.</p>
+        <h3 data-zh="我们做了什么">What we did</h3>
+        <p data-zh="电子靠“骑”在无线电波上获得能量，有点像冲浪。在波峰上到达，获得的能量最多；晚一点到，获得的就少，甚至会损失能量。我们在最后一段加速器之前设计了一段绕行线路，用快速开关把选中的束团引进去，让它们晚一点赶上波。改变绕行的长度，就能设定它们最终的能量。">Electrons gain energy by riding a radio wave, much as a surfer rides an ocean wave. Arrive at the crest and you gain the most; arrive a little later and you gain less, or even lose energy. We designed a detour before the last accelerator section. Fast switches send selected bunches through it, so they arrive later on the wave. Changing the length of the detour sets their final energy.</p>
+        <h3 data-zh="得到了什么结果">What we found</h3>
+        <p data-zh="基于上海 SHINE 设计参数的模拟表明，单个束团的能量可以在 1.48 到 8.74 GeV 之间任意设定，同时束流品质仍足以产生激光。">Simulations based on the design of SHINE in Shanghai showed that the energy of individual bunches could be set anywhere from 1.48 to 8.74 GeV, while the beam stayed good enough for lasing.</p>
+        <h3 data-zh="对领域的意义">What it means</h3>
+        <p data-zh="这样，一台连续运行的加速器就能同时服务于所需波长差别很大的实验，而不必另建一条低能电子的输运线。造价高昂的大装置，也就能让更多人用得上。">One continuously running accelerator could then serve experiments with very different X‑ray wavelengths at the same time, without a separate transport line for low-energy electrons. A machine that costs so much to build becomes useful to more people.</p>
+        <div class="cited">
+          <p lang="en"><a href="https://doi.org/10.1103/PhysRevAccelBeams.22.090701" target="_blank" rel="noopener noreferrer">Multi-beam-energy operation for the continuous-wave x-ray free electron laser</a></p>
+          <p class="source" lang="en"><cite>Physical Review Accelerators and Beams</cite> <span>22, 090701 (2019)</span> <span class="role" data-zh="第一作者">First author</span></p>
+          <p class="next"><span data-zh="下一篇">Next</span> <a href="#read-unet"><span data-zh="教神经网络<wbr>“看见”电子束">Teaching a neural network to see the electron beam</span></a></p>
+        </div>
+      </article>
+    </dialog>
+    <dialog id="read-unet" aria-labelledby="read-unet-title">
+      <button class="close" type="button" aria-label="Close" data-label-zh="关闭"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+      <article>
+        <h2 id="read-unet-title" data-zh="教神经网络<wbr>“看见”电子束">Teaching a neural network to see the electron beam</h2>
+        <h3 data-zh="为什么做这项工作">Why this work</h3>
+        <p data-zh="阿秒 X 射线脉冲要求电子束团具有恰到好处的形状。直接测量会破坏束团，因此不能在实验进行时做；模拟虽然准确，却很慢。调机的人希望每动一个旋钮，就能马上知道电子束变成了什么样。">Attosecond X‑ray pulses depend on an electron bunch with exactly the right shape. Measuring this shape directly spoils the bunch, so it cannot be done while an experiment is running. Simulating it is accurate but slow. Operators would like to know at once what the beam looks like when they turn a knob.</p>
+        <h3 data-zh="我们做了什么">What we did</h3>
+        <p data-zh="我们训练了一个神经网络，它的结构最初是为医学图像开发的。输入三个加速器参数，它就能画出束团的完整图像：电子分布在哪里，各有多少能量。训练材料是约一万次针对 SHINE 阿秒模式的精细模拟。">We trained a neural network of a type first developed for medical images. It takes three accelerator settings and draws the full picture of the bunch: where the electrons are and what energy they have. It learned from about ten thousand detailed simulations of the attosecond mode planned for SHINE.</p>
+        <h3 data-zh="得到了什么结果">What we found</h3>
+        <p data-zh="在 200 个从未见过的算例上，预测的峰值电流与完整模拟平均只差约 1%，电流尖峰的宽度平均差约 2%。">On 200 cases it had never seen, the predicted peak current differed from the full simulation by about 1 percent on average, and the width of the current spike by about 2 percent.</p>
+        <h3 data-zh="对领域的意义">What it means</h3>
+        <p data-zh="这样的模型可以充当“虚拟仪器”，不碰电子束就显示它的样子，也能帮助快速找到合适的参数。目前它只覆盖较窄的参数范围，而且只与模拟做过比较，下一步是用真实机器的数据来检验。">Such a model could act as a virtual instrument that shows the beam without touching it, and help find good settings quickly. For now it covers a narrow range of settings and has been tested only against simulations. Training it on data from a real machine is the next step.</p>
+        <div class="cited">
+          <p lang="en"><a href="https://doi.org/10.1140/epjd/s10053-026-01163-6" target="_blank" rel="noopener noreferrer">U-Net-based surrogate modeling for attosecond X-ray free-electron lasers</a></p>
+          <p class="source" lang="en"><cite>European Physical Journal D</cite> <span>80, 53 (2026)</span> <span class="role" data-zh="共同通讯作者">Co-corresponding author</span></p>
+          <p class="next"><span data-zh="下一篇">Next</span> <a href="#read-large-bandwidth"><span data-zh="让 X 射线激光<wbr>同时带上多种“颜色”">An X‑ray laser with many colours at once</span></a></p>
+        </div>
+      </article>
+    </dialog>
+    <dialog id="read-large-bandwidth" aria-labelledby="read-large-bandwidth-title">
+      <button class="close" type="button" aria-label="Close" data-label-zh="关闭"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+      <article>
+        <h2 id="read-large-bandwidth-title" data-zh="让 X 射线激光<wbr>同时带上多种“颜色”">An X‑ray laser with many colours at once</h2>
+        <h3 data-zh="为什么做这项工作">Why this work</h3>
+        <p data-zh="激光通常只有一种很纯的颜色，X 射线激光也以此为目标。但有些实验恰恰相反：在谱学和晶体学中，如果一次闪光包含较宽的波长范围，单次就能获得更多信息。">Laser light usually has one very pure colour, and X‑ray lasers are built with that aim. Some experiments want the opposite. Spectroscopy and crystallography can learn more from a single flash if it contains a broad band of wavelengths.</p>
+        <h3 data-zh="我们做了什么">What we did</h3>
+        <p data-zh="X 射线的颜色由电子能量决定，因此前后能量不同的束团会发出较宽的波段。把束团压缩到前后对调，就能制造这种能量差，难点是不能同时损害束流的其他品质。我们把它看作一个有多个相互竞争目标的搜索问题，用进化算法让参数一代代“繁殖”和筛选，找出最好的折中。">The colour of the X‑rays follows the energy of the electrons, so a bunch whose front and back differ in energy gives a broad band. Compressing the bunch so strongly that its front and back swap places can create this difference. The hard part is doing so without spoiling the beam in other ways. We treated it as a search with several competing goals and let an evolutionary algorithm, which breeds and selects settings over many generations, find the best compromises.</p>
+        <h3 data-zh="得到了什么结果">What we found</h3>
+        <p data-zh="在针对上海软 X 射线装置的模拟中，最佳方案在 2 纳米波长处得到 4.6% 的全带宽，而普通 X 射线激光的带宽约为 0.1% 或更低。">In simulations for the Shanghai soft X‑ray facility, the best solution gave X‑rays at 2 nanometres with a full bandwidth of 4.6 percent. Ordinary X‑ray lasers have a bandwidth of about 0.1 percent or less.</p>
+        <h3 data-zh="对领域的意义">What it means</h3>
+        <p data-zh="这项工作说明，现有的加速器只靠调整参数就可能提供宽带模式。这也是该算法首次用于束流动力学优化，适合处理需要同时权衡四个以上目标的问题。">It showed that an existing accelerator could offer a broadband mode through its settings alone. It was also the first use of this algorithm in beam dynamics, for problems with four or more goals that must be balanced together.</p>
+        <div class="cited">
+          <p lang="en"><a href="https://doi.org/10.1103/PhysRevAccelBeams.22.020703" target="_blank" rel="noopener noreferrer">Generation of large-bandwidth x-ray free electron laser with evolutionary many-objective optimization algorithm</a></p>
+          <p class="source" lang="en"><cite>Physical Review Accelerators and Beams</cite> <span>22, 020703 (2019)</span> <span class="role" data-zh="第一作者">First author</span></p>
+          <p class="next"><span data-zh="下一篇">Next</span> <a href="#read-triple-bend"><span data-zh="给电子束一条<wbr>更平稳的弯路">A gentler detour for electrons</span></a></p>
+        </div>
+      </article>
+    </dialog>
+    <dialog id="read-triple-bend" aria-labelledby="read-triple-bend-title">
+      <button class="close" type="button" aria-label="Close" data-label-zh="关闭"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+      <article>
+        <h2 id="read-triple-bend-title" data-zh="给电子束一条<wbr>更平稳的弯路">A gentler detour for electrons</h2>
+        <h3 data-zh="为什么做这项工作">Why this work</h3>
+        <p data-zh="在更早的工作中，我们提出过一段绕行线路，让一台加速器能为不同实验提供不同能量的电子。但对密集的电子束团来说，转弯是有风险的：电子在弯道里会发出辐射，推挤旁边的电子，出来时束团就没那么整齐了。束团越好，X 射线才越好。">In earlier work we proposed a detour that lets one accelerator deliver electrons of different energies to different experiments. Bends are risky for dense electron bunches, though. In a curve the electrons emit radiation that pushes on their neighbours, and the bunch comes out less tidy. Better bunches mean better X‑rays.</p>
+        <h3 data-zh="我们做了什么">What we did</h3>
+        <p data-zh="我们重新设计了这段绕行线路，每个弯道用三块弯转磁铁代替原来的两块。转弯被分成更多、更缓的几步，也有了更大的余地来抵消不需要的畸变。随后我们用上海 SHINE 的参数做了从头到尾的模拟。">We redesigned the detour with three bending magnets in each arc instead of two. The turn is spread over more, gentler steps, and there is more freedom to cancel unwanted distortions. We then simulated the design from start to end with the parameters of SHINE in Shanghai.</p>
+        <h3 data-zh="得到了什么结果">What we found</h3>
+        <p data-zh="束流品质的损失只有原设计的约 17% 到 50%，具体取决于绕行长度。每个束团的能量可以在 1.39 到 8.0 GeV 之间选择。">The loss of beam quality was only about 17 to 50 percent of that in the earlier design, depending on the length of the detour. The energy of each bunch could be chosen between 1.39 and 8.0 GeV.</p>
+        <h3 data-zh="对领域的意义">What it means</h3>
+        <p data-zh="有了这样的能量范围，每条束线都能逐个束团地覆盖软 X 射线和硬 X 射线。同样的布局还可以顺带压缩电子束，将来或许有助于连续运行的 X 射线激光实现阿秒模式和种子模式。">With this range, each beamline could cover both soft and hard X‑rays, bunch by bunch. The same layout can also compress the beam a little, which may help future attosecond and seeded modes at continuously running X‑ray lasers.</p>
+        <div class="cited">
+          <p lang="en"><a href="https://doi.org/10.3390/photonics12030275" target="_blank" rel="noopener noreferrer">Multi-beam-energy control unit based on triple-bend achromats</a></p>
+          <p class="source" lang="en"><cite>Photonics</cite> <span>12(3), 275 (2025)</span> <span class="role" data-zh="共同通讯作者">Co-corresponding author</span></p>
+          <p class="next"><span data-zh="下一篇">Next</span> <a href="#read-terawatt"><span data-zh="一次只亮 200 阿秒的<wbr>闪光灯">A camera flash that lasts 200 attoseconds</span></a></p>
+        </div>
+      </article>
     </dialog>
   </body>
 </html>
