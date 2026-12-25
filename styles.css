@@ -169,7 +169,6 @@ dialog .whole img { aspect-ratio: auto; max-height: 420px; object-fit: contain; 
 .text .onward { margin-top: 12px; font-size: 17px; }
 .text > :not(.onward) + .onward { margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--line); }
 .onward span { margin-right: 8px; color: var(--quiet); }
-.index .lead { font-size: 19px; }
 .cover img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; }
 .posts li { padding-block: 28px; border-top: 1px solid var(--line); }
 .posts li:first-child { border: 0; }
